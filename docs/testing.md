@@ -1,6 +1,6 @@
 # Tests
 
-Host checks. These commands do not flash the board. GitHub Actions on `main` and PRs runs these same commands (firmware, packages, and PCB). On-device hardware: [hardware/testing.md](hardware/testing.md).
+Host checks. These commands do not flash the board. GitHub Actions on `main` and PRs runs these same commands (firmware and packages). On-device hardware: [hardware/testing.md](hardware/testing.md).
 
 ## Firmware
 
@@ -24,12 +24,9 @@ node scripts/expressions/generate.js --check
 node scripts/expressions/test-assets.js
 pio test -e native
 pio run -e expression-demo
-pio run -e pcba-test
-python3 scripts/test_pcba_test.py
-node scripts/test_pcba_web.mjs
 ```
 
-The `expression-demo` environment builds a separate OLED-only application without changing the default robot build. `pcba-test` builds the PCBA session the same way. Bench steps: [hardware/pcba-test.md](hardware/pcba-test.md). For a later expression-demo bench test, follow the [wiring and upload notes](../lib/TinyEngineerExpressions/README.md#standalone-oled-demo), leave the separate servo supply off, and observe all 16 faces through a complete 48-second cycle. Report physical display results separately from host tests and compilation.
+The `expression-demo` environment builds a separate OLED-only application without changing the default robot build. For a later expression-demo bench test, follow the [wiring and upload notes](../lib/TinyEngineerExpressions/README.md#standalone-oled-demo), leave the separate servo supply off, and observe all 16 faces through a complete 48-second cycle. Report physical display results separately from host tests and compilation.
 
 ## Web UI
 
@@ -70,13 +67,3 @@ node scripts/assembly/check_clipping.mjs artifacts/assembly/sg90/assembly.json w
 ```
 
 `scripts/assembly/build.sh` runs the extraction, places the M2 screws and nuts (`fasteners.py`, which fails when a line of `fasteners.json` finds another count), the step and clipping checks, and the SG90 GLB build.
-
-## PCB
-
-KiCad 10 (`kicad-cli`). Stdlib Python only — no pip packages. ERC (errors), DRC (errors + schematic parity), and `expected-nets.yml` for every board under `hardware/boards/`.
-
-```bash
-python3 scripts/check_pcb.py
-```
-
-Optional: `python3 scripts/check_pcb.py main-control-board --report-dir artifacts/pcb`. Details: [pcb.md](pcb.md). On-device hardware: [hardware/testing.md](hardware/testing.md).

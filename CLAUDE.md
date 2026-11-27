@@ -17,7 +17,6 @@ Tiny Engineer is an open-source ESP32-C3 Wi-Fi desk robot: 3D-printed mechanics,
 | `.claude-plugin/` | Claude Code plugin marketplace; the `tiny-engineer` plugin ships `skills/` plus inline Claude Code hooks — scope `integrations` |
 | `3d_models/` | CAD and printables (CERN-OHL-S) |
 | `mods/` | Optional mods; models under `mods/<name>/3d_models/` (CERN-OHL-S) |
-| `hardware/` | KiCad boards (CERN-OHL-S) |
 | `docs/` | Human docs; depth lives here |
 
 Physical module: **Waveshare ESP32-C3-Zero**. PlatformIO `board = esp32-c3-devkitm-1` is the build target name.
@@ -35,7 +34,6 @@ node scripts/expressions/test-assets.js
 npm test --prefix packages/tiny-engineer-cli
 npm run lint --prefix ui
 npm test --prefix ui
-python3 scripts/check_pcb.py
 python3 scripts/assembly/test_assembly.py
 python3 scripts/assembly/test_fasteners.py
 python3 scripts/assembly/test_boards.py
@@ -44,7 +42,7 @@ node scripts/assembly/test_viewer.mjs
 node scripts/assembly/test_clipping.mjs
 ```
 
-`pio test -e native` is not `pio run -e native`. PCB checks need KiCad 10 (`python3 scripts/check_pcb.py`). The 3D assembly model needs Python 3.13 and `scripts/assembly/requirements.txt` ([docs/3d/assembly-viewer.md](docs/3d/assembly-viewer.md)). Details: [docs/testing.md](docs/testing.md).
+`pio test -e native` is not `pio run -e native`. The 3D assembly model needs Python 3.13 and `scripts/assembly/requirements.txt` ([docs/3d/assembly-viewer.md](docs/3d/assembly-viewer.md)). Details: [docs/testing.md](docs/testing.md).
 
 Do **not** flash (`pio run -t upload`, `-t uploadfs`, `pio run -e ota -t upload`, `-t ota`, or `-t otafs`) unless the user asks.
 
@@ -85,26 +83,9 @@ Breaking rules, SemVer mapping, and examples: [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Integrations** — add/extend package tests; prefer short timeouts and ignore network errors so a missing robot does not stall the agent.
 - **CAD** — edit `.f3d` **and** export affected `3mf`. Save the `.f3d` at the SG90 preset: CI checks the assembly model against `parts/sg90/` ([docs/3d/assembly-viewer.md](docs/3d/assembly-viewer.md)). CERN-OHL-S. Do not swap `AiEmblem.3mf` as branding. New parts: [docs/3d/adding-parts.md](docs/3d/adding-parts.md).
 - **Mods** — optional add-ons under `mods/<mod_name>/`. Models live in `3d_models/{cad,parts}/`. Commit `type(mods)` and name the mod in the summary. `feat(mods)` / `fix(mods)` do not version stock CAD. See [mods/README.md](mods/README.md).
-- **PCB** — [docs/pcb.md](docs/pcb.md) checklist + KiCad review rules below. Run `python3 scripts/check_pcb.py` (KiCad 10). New board paths need `REUSE.toml`. CERN-OHL-S.
 - **Motion** — poses −1..1 mapped to saved min/max; see [docs/robot-movement.md](docs/robot-movement.md). Do not widen NVS servo clamps without testing on a real robot.
 - **OLED eye styles** — add/register under [`src/display/eyes/styles/`](src/display/eyes/styles/README.md). Keep `draw` cheap so I2S audio does not underrun (slow/gappy speech, clipped welcome); see **Keep audio fed** in that README.
 - **Secrets** — no `.env`, tokens, or Wi-Fi passwords in logs or screenshots.
-
-## KiCad / PCB review
-
-Truth order (do not skip ahead for connectivity claims):
-
-1. `kicad-cli` netlist export
-2. ERC / DRC
-3. board `expected-nets.yml` (compare to netlist)
-4. [`docs/hardware/pinout.md`](docs/hardware/pinout.md) / [`include/pins.h`](include/pins.h)
-5. board `README.md`
-
-**Forbidden:** infer nets from `.kicad_sch` / `.kicad_pcb` X/Y, geometry, or coordinate heuristics.
-
-**Required:** netlist ↔ `expected-nets.yml` comparison for connectivity. No `kicad-cli` → say so and **skip** connectivity claims (layout/docs review only).
-
-Contribute/review process: [docs/pcb.md](docs/pcb.md). `expected-nets.yml`: [docs/pcb.md#expected-netsyml](docs/pcb.md#expected-netsyml).
 
 ## Bench safety
 
@@ -122,6 +103,5 @@ Contribute/review process: [docs/pcb.md](docs/pcb.md). `expected-nets.yml`: [doc
 | Servo axes / ranges | [docs/robot-movement.md](docs/robot-movement.md) |
 | OLED eye styles / audio underrun | [src/display/eyes/styles/README.md](src/display/eyes/styles/README.md#keep-audio-fed-i2s-underrun) |
 | Tests | [docs/testing.md](docs/testing.md) |
-| PCB / KiCad | [docs/pcb.md](docs/pcb.md) |
 | Humans contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Docs index | [docs/README.md](docs/README.md) |
