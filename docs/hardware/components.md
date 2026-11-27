@@ -13,9 +13,6 @@ Constants cited below match [`include/pins.h`](../../include/pins.h).
 | Waveshare ESP32-C3-Zero | https://docs.waveshare.com/ESP32-C3-Zero |
 | Adafruit PCA9685 breakout (advanced path) | https://www.adafruit.com/product/815 |
 | Tower Pro SG90 (or equivalent) | Widely available hobby servo — no single canonical SKU |
-| Feetech FS0307 | See vendor listing for FS0307 analog micro |
-| EMAX ES9051 | See vendor listing for ES9051 analog micro |
-| PowerHD HD-1370A (backward compatibility) | https://www.chd.hk/Product_Detail.aspx?id=30 |
 | MAX98357A breakout (advanced path) | https://www.aliexpress.us/item/3256805196806369.html |
 | [Adafruit Mini Oval Speaker - 8 Ohm 1 Watt](https://www.adafruit.com/product/3923) | https://www.adafruit.com/product/3923 |
 | Waveshare 0.91inch OLED Module | https://www.waveshare.com/0.91inch-oled-module.htm |
@@ -79,7 +76,7 @@ Shared for every preset:
 
 Firmware uses **per-servo safe ranges** in [`include/servos.h`](../../include/servos.h) (`SERVO_SPECS`). Tune after assembly if needed. Do not command full 0–180° / 800–2200 µs on the assembled robot. See [servos.md](servos.md).
 
-### Tower Pro SG90 (recommended)
+### Tower Pro SG90
 
 Easiest to buy. Larger body → larger printed robot (~**13 × 15 × 12 cm** H×W×D assembled); electronics are easier to fit in the desk.
 
@@ -88,50 +85,9 @@ Easiest to buy. Larger body → larger printed robot (~**13 × 15 × 12 cm** H×
 | Exact model | Tower Pro SG90 analog micro (or equivalent 9 g class) |
 | `servo_id` | `sg90` |
 | Assembled robot (approx.) | ~13 × 15 × 12 cm (**H×W×D** = height × width × depth) |
-| Size | Larger than FS0307 / ES9051 / HD-1370A — see [`servos.json`](../../3d_models/fusion/TinyEngineerTools/servos.json) |
+| Size | See [`servos.json`](../../3d_models/fusion/TinyEngineerTools/servos.json) |
 
 Print [`3d_models/parts/sg90/3mf/`](../../3d_models/parts/sg90/3mf/).
-
-### Feetech FS0307
-
-More compact (~**11 × 13 × 10 cm** H×W×D assembled). Less common than Tower Pro SG90 — offered with EMAX ES9051 as similar-size alternatives. Use this if you want a smaller robot that looks tighter on the desk.
-
-| Field | Value |
-| --- | --- |
-| Exact model | Feetech FS0307 analog micro servo |
-| `servo_id` | `fs0307` |
-| Assembled robot (approx.) | ~11 × 13 × 10 cm (**H×W×D**) |
-
-Print [`3d_models/parts/fs0307/3mf/`](../../3d_models/parts/fs0307/3mf/).
-
-### EMAX ES9051
-
-Compact alternative to Feetech FS0307 (~**11 × 13 × 10 cm** H×W×D assembled — similar smaller robot, slightly taller body). Less common than Tower Pro SG90; buy whichever compact model you can source. Do not mix with FS0307.
-
-| Field | Value |
-| --- | --- |
-| Exact model | EMAX ES9051 analog micro servo |
-| `servo_id` | `es9051` |
-| Assembled robot (approx.) | ~11 × 13 × 10 cm (**H×W×D**) |
-
-Print [`3d_models/parts/es9051/3mf/`](../../3d_models/parts/es9051/3mf/).
-
-### PowerHD HD-1370A (backward compatibility)
-
-Still supported. Not the pick for a new build.
-
-Print [`3d_models/parts/hd1370a/3mf/`](../../3d_models/parts/hd1370a/3mf/).
-
-| Field | Value |
-| --- | --- |
-| Exact model | PowerHD HD-1370A analog micro servo |
-| `servo_id` | `hd1370a` |
-| Current (datasheet stall) | ~260 mA @ 4.8 V, ~320 mA @ 6.0 V |
-| No-load current | ~110 mA @ 4.8 V, ~120 mA @ 6.0 V |
-| Idle current | ~4 mA @ 4.8 V, ~5 mA @ 6.0 V |
-| Torque / speed | 0.4 kg·cm / 0.12 s/60° @ 4.8 V; 0.6 kg·cm / 0.10 s/60° @ 6.0 V |
-| Size / mass | ~20.2 × 8.5 × 17.6 mm, ~3.7 g |
-| Limits | Manufacturer sheet also lists **~130°** travel over 800–2200 µs, while many retailers say 0–180°. Treat 0–180° as **nominal**, not a mechanical guarantee. |
 
 ## MAX98357A I2S class-D mono amplifier
 

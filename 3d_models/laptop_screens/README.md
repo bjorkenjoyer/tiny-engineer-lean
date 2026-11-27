@@ -7,9 +7,6 @@ Paper inserts that turn the plain black `LaptopScreen` into a terminal, an IDE, 
 | Preset | PDF |
 | --- | --- |
 | `sg90` | [`laptop-screens-sg90.pdf`](laptop-screens-sg90.pdf) |
-| `fs0307` | [`laptop-screens-fs0307.pdf`](laptop-screens-fs0307.pdf) |
-| `es9051` | [`laptop-screens-es9051.pdf`](laptop-screens-es9051.pdf) |
-| `hd1370a` | [`laptop-screens-hd1370a.pdf`](laptop-screens-hd1370a.pdf) |
 
 Each is A4 with one page per print style, every design on each:
 
@@ -46,9 +43,6 @@ Measured from the exported meshes (`LaptopScreen.stl` for the insert, the lid po
 | Preset | Insert (W × H) | Visible window (W × H) | Window offset |
 | --- | --- | --- | --- |
 | `sg90` | 45.6 × 34.4 mm | 45.2 × 25.9 mm | 0.2 / 1.7 mm |
-| `fs0307` | 33.8 × 26.0 mm | 33.4 × 17.5 mm | 0.2 / 1.7 mm |
-| `es9051` | 37.2 × 28.4 mm | 36.8 × 19.9 mm | 0.2 / 1.7 mm |
-| `hd1370a` | 32.7 × 25.2 mm | 32.3 × 16.7 mm | 0.2 / 1.7 mm |
 
 ## Make your own
 

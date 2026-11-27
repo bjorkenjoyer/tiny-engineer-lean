@@ -12,10 +12,7 @@ Assembled outer size is **height × width × depth** (H×W×D), not L×W×H.
 
 | Choice | Robot size (approx. H×W×D) | When | Print folder |
 | --- | --- | --- | --- |
-| **Tower Pro SG90** (recommended) | ~13 × 15 × 12 cm | Easy to find. Bigger desk — electronics are easier to fit. Best first build. Official: [Tower Pro HK](https://torqpro.com/product/sg90-analog/) | [`parts/sg90/`](../3d_models/parts/sg90/3mf/) |
-| **Feetech FS0307** | ~11 × 13 × 10 cm | Compact robot. Less common than SG90 — one of two similar-size alternatives. Buy: [Pololu 3420](https://www.pololu.com/product/3420) | [`parts/fs0307/`](../3d_models/parts/fs0307/3mf/) |
-| **EMAX ES9051** | ~11 × 13 × 10 cm | Compact alternative to FS0307 (similar footprint, slightly taller). Buy whichever you can source; do not mix with FS0307. Official: [EMAX store](https://shop.emaxmodel.com/products/emax-es9051-4-3g-digital-mini-servo-for-rc-model) | [`parts/es9051/`](../3d_models/parts/es9051/3mf/) |
-| **PowerHD HD-1370A** | — | Backward compatibility only — skip for a new build | [`parts/hd1370a/`](../3d_models/parts/hd1370a/3mf/) |
+| **Tower Pro SG90** | ~13 × 15 × 12 cm | Easy to find. Bigger desk — electronics are easier to fit. Best first build. Official: [Tower Pro HK](https://torqpro.com/product/sg90-analog/) | [`parts/sg90/`](../3d_models/parts/sg90/3mf/) |
 
 Non-preset servo: measure it, add a preset, export parts — [parametric design](3d/parametric-design.md).
 
@@ -31,11 +28,9 @@ Buy the assembled board from [Elecrow](https://www.elecrow.com/tiny-engineer-mai
 | --- | --- | --- |
 | Tiny Engineer main control board | 1 | Assembled board: [Elecrow](https://www.elecrow.com/tiny-engineer-main-board-open-source-ai-coding-companion.html). Open-source PCB ([CERN-OHL-S](../3d_models/LICENSE)); sources in [`hardware/boards/main-control-board/`](../hardware/boards/main-control-board/). Self-order: [hardware/order-main-control-board.md](hardware/order-main-control-board.md). |
 | Waveshare ESP32-C3-Zero | 1 | https://docs.waveshare.com/ESP32-C3-Zero. Needs two 1×9 2.54 mm male pin headers soldered on (often in the box), or buy the ESP32-C3-Zero-M with them fitted |
-| Tower Pro SG90 (or equivalent 9 g analog micro) | 5 | Official [Tower Pro HK SG90](https://torqpro.com/product/sg90-analog/) — buy ×5 of one model; compact: Feetech [Pololu FS0307](https://www.pololu.com/product/3420) or [EMAX ES9051](https://shop.emaxmodel.com/products/emax-es9051-4-3g-digital-mini-servo-for-rc-model) on [Shop](https://jamro.github.io/tiny-engineer/shop/) |
+| Tower Pro SG90 (or equivalent 9 g analog micro) | 5 | Official [Tower Pro HK SG90](https://torqpro.com/product/sg90-analog/) — buy ×5 |
 | [Adafruit Mini Oval Speaker - 8 Ohm 1 Watt](https://www.adafruit.com/product/3923) | 1 | https://www.adafruit.com/product/3923 |
 | [Waveshare 0.91inch OLED Module](https://www.waveshare.com/0.91inch-oled-module.htm) (SSD1306, 128×32, I2C) | 1 | https://www.waveshare.com/0.91inch-oled-module.htm |
-
-Compact build: swap the five SG90 for **Feetech FS0307** or **EMAX ES9051** (same qty). Do not mix models.
 
 The board already includes the PCA9685, the MAX98357A, and USB-C.
 
