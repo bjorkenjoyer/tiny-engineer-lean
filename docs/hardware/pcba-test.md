@@ -35,7 +35,7 @@ The other path is the web tester: [https://tinyengineer.dev/pcba_test](https://t
 
 ## Testing board
 
-![Testing board](../../hardware/boards/main-control-board-servo-tester/servo-tester-preview.png)
+The testing board design is not included in this fork. It lives upstream in [`hardware/boards/main-control-board-servo-tester/`](https://github.com/jamro/tiny-engineer/tree/main/hardware/boards/main-control-board-servo-tester).
 
 The testing board seats on one servo column at a time. The top pin is yellow (SIG). The middle pin is red (5 V). The bottom pin is GND. Before each plug, read the pin labels on both boards and make sure they match: PWM to PWM, 5 V to 5 V, and GND to GND.
 
