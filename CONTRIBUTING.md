@@ -37,7 +37,7 @@ New hardware paths need a matching `[[annotations]]` block in [REUSE.toml](REUSE
 
 ## Setup and checks
 
-Coding agents: read [AGENTS.md](AGENTS.md) first (tool-agnostic project brief).
+Coding agents: read [CLAUDE.md](CLAUDE.md) first (tool-agnostic project brief).
 
 PlatformIO from the repo root. Node 18+ for packages. GitHub Actions on `main` and PRs runs the same commands ([.github/workflows/ci.yml](.github/workflows/ci.yml)). Host only — CI never flashes.
 
