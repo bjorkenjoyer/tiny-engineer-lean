@@ -21,8 +21,6 @@ Use **SemVer** only for the CLI surface users depend on:
 
 CLI `0.1.0` need not match firmware `v0.2.0`. Do not bump npm because of CAD, PCB, or firmware-only changes.
 
-Deprecated per-IDE packages (`tiny-engineer-cursor`, etc.) are **not** published to npm.
-
 ## Prerequisites
 
 - npm account with 2FA; `npm login` / `npm whoami` locally

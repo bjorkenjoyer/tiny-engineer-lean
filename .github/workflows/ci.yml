@@ -92,12 +92,6 @@ jobs:
         run: |
           npm ci --prefix packages/tiny-engineer-cli
           npm test --prefix packages/tiny-engineer-cli
-      - name: Cursor package tests
-        run: npm test --prefix packages/tiny-engineer-cursor
-      - name: Antigravity package tests
-        run: npm test --prefix packages/tiny-engineer-antigravity
-      - name: Claude Code package tests
-        run: npm test --prefix packages/tiny-engineer-claude-code
 
   assembly:
     # The 3D assembly viewer's SG90 model: read part placements from the Fusion
