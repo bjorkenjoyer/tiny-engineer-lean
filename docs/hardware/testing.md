@@ -1,7 +1,5 @@
 # Hardware testing
 
-A produced main control board is checked with the [PCBA session](pcba-test.md), not this product boot. The golden module stays with the tester.
-
 Firmware is [`src/main.cpp`](../../src/main.cpp). Boot **inits** hardware and starts HTTP. Demos (OLED, tones, servo sweep) run on demand via REST. Helpers:
 
 - [`src/hardware/rgb.cpp`](../../src/hardware/rgb.cpp)
@@ -173,4 +171,4 @@ All five servos move together on `POST /test/movement`. A weak USB port often di
 - Speaker power rating vs max amp output
 - I2C at high speed
 
-Related: [main-control-board.md](main-control-board.md), [pinout.md](pinout.md), [servos.md](servos.md). Advanced harness: [wiring.md](wiring.md).
+Related: [wiring.md](wiring.md), [pinout.md](pinout.md), [servos.md](servos.md).

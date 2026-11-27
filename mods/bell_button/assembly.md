@@ -1,6 +1,6 @@
 # Bell button assembly
 
-How to print, assemble, and wire the Bell button mod. Needs a working Tiny Engineer with the main control board **Extension port** free (GND + one GPIO).
+How to print, assemble, and wire the Bell button mod. Needs a working Tiny Engineer with one free ESP32 GPIO and a **GND** connection.
 
 ### Shopping list
 
@@ -108,14 +108,14 @@ The rim of `Bell` takes **twelve short M2 screws** for looks only. Then the dome
 
 
 
-## 7. Seat `Button` and wire the Extension port
+## 7. Seat `Button` and wire it to the ESP32
 
-Drop the printed plunger into the chimney, then plug the jumpers into the main control board.
+Drop the printed plunger into the chimney, then connect the jumpers to the ESP32.
 
 ![Finished bell button](./assembly_visuals/top_button.jpg)
 
 1. Place `Button` into the center opening (chimney) of `ButtonPocket` so it rests on the micro-switch plunger and sticks up through `Bell`.
-2. On the main control board **Extension port**, connect one jumper to **GND** and the other to a GPIO. Default firmware pin is **GP20** — use that unless you pick another allowed pin.
+2. Connect one jumper to an ESP32-C3-Zero **GND** pad and the other to a free GPIO ([pinout](../../docs/hardware/pinout.md#free--default-function-pads)). Default firmware pin is **GP20** — use that unless you pick another allowed pin.
 3. In the web UI open **Extensions**, turn **Push button** **on**, confirm the pin (default **GP20**; also allowed: GP6, GP7, GP21), and save. Without that toggle the switch does nothing. Change the pin there any time — move the signal wire to match.
 4. Open **Actions** and add two rules for **`button.down`** (fire-all: both run on every press):
 

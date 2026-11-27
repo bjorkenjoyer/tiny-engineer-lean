@@ -2,7 +2,7 @@
 
 Tool-agnostic brief for coding agents working **on this repository**.
 
-Driving the robot from an IDE or script is a separate concern — use [docs/integration.md](docs/integration.md) and [docs/api.md](docs/api.md) (`POST /anim`). This file is about changing firmware, packages, docs, CAD, and PCB.
+Driving the robot from an IDE or script is a separate concern — use [docs/integration.md](docs/integration.md) and [docs/api.md](docs/api.md) (`POST /anim`). This file is about changing firmware, packages, docs, and CAD.
 
 ## Project
 

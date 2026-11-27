@@ -1,6 +1,6 @@
 # Flash firmware
 
-Flash **after connect, before assembly**. Overview order: [getting-started.md](getting-started.md). Centering (Move all to 90°) happens on the desk with the main control board; do not finish the Wi-Fi wizard until [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi).
+Flash **after connect, before assembly**. Overview order: [getting-started.md](getting-started.md). Centering (Move all to 90°) happens on the desk with the wired harness; do not finish the Wi-Fi wizard until [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi).
 
 Physical module is a **Waveshare ESP32-C3-Zero**.
 
@@ -9,7 +9,7 @@ Physical module is a **Waveshare ESP32-C3-Zero**.
 Stock firmware from the browser — no toolchain install, no repo clone.
 
 1. Open **[jamro.github.io/tiny-engineer/flash/](https://jamro.github.io/tiny-engineer/flash/)** in **Chrome or Edge**.
-2. Follow the on-page **Prepare the board** guide first (seat the ESP32 on the main board using the USB mark; plug the data cable into the **board** USB-C, not the module).
+2. The on-page **Prepare the board** guide shows the main control board, which this build does not use. Instead: wire the harness first ([hardware/wiring.md](hardware/wiring.md)) and plug the data cable into the **Adafruit 5993** USB-C, not the module's onboard USB-C.
 3. Use a USB-C **data** cable (charge-only cables fail).
 4. Pick a release (latest is fine) → **Connect & install**.
 
@@ -17,7 +17,7 @@ The stock image includes app firmware and LittleFS (WAV audio). The site ships e
 
 ### Done when (web path)
 
-Flash with the ESP32-C3-Zero **seated on the main control board** (PCA9685 present). A bare module alone is not enough for these checks.
+Flash with the ESP32-C3-Zero **wired to the harness** (PCA9685 present). A bare module alone is not enough for these checks.
 
 - Onboard RGB is **dim green** during init (not a repeating red blink).
 - Setup AP `TinyEngineer-XXXX` appears; open `http://192.168.4.1/config`, choose **Assembly support**, press **Move all to 90°** (servos move).
@@ -26,14 +26,14 @@ Fatal init hangs and blinks the RGB **red**. Count flashes before the long gap:
 
 | Blinks | Meaning |
 | --- | --- |
-| 1 | PCA9685 not found on I2C `0x40` — ESP32 not on main board, or wiring / address |
+| 1 | PCA9685 not found on I2C `0x40` — PCA9685 not wired, or wiring / address |
 | 2 | MAX98357A / I2S init failed |
 
 Details: [hardware/testing.md — boot-failure blink codes](hardware/testing.md#boot-failure-blink-codes).
 
 ### If something looks wrong
 
-- **Bare ESP32-C3-Zero only:** the installer can still succeed. Firmware then halts looking for the PCA9685 (1 blink, ~3 s gap). No `TinyEngineer-XXXX` Wi‑Fi until the module is on the main board. That is expected, not a bad flash.
+- **Bare ESP32-C3-Zero only:** the installer can still succeed. Firmware then halts looking for the PCA9685 (1 blink, ~3 s gap). No `TinyEngineer-XXXX` Wi‑Fi until the module is wired to the PCA9685. That is expected, not a bad flash.
 - **Serial monitor:** older builds may print Preferences `NOT_FOUND` on first boot (empty settings). That is not a failed flash. With `serial_log` off (default), most boot lines stay quiet. A fatal halt always prints `HALT: …` and `LED blinks: N` — see [boot-failure blink codes](hardware/testing.md#boot-failure-blink-codes).
 
 **Stop here.** Do not complete the setup wizard (home Wi-Fi, ranges, OLED, LED, speaker) until the robot is assembled — [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi). Then return to [getting-started](getting-started.md) and assemble.
@@ -51,7 +51,7 @@ Firmware is Arduino on [PlatformIO](https://platformio.org/) ([pioarduino](https
 1. Install [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation.html) (or the PlatformIO IDE extension).
    Also install [Node.js](https://nodejs.org/) 20.19+ on 20.x, or 22.12+: `pio run` builds the web UI in [`ui/`](../ui/) with npm and embeds it in the firmware.
 2. Use a USB-C **data** cable. Charge-only cables fail upload and serial.
-3. Plug the data cable into the **main control board USB-C** once the ESP32 is seated on its headers. Advanced breakout build: use the Adafruit 5993, or the C3-Zero onboard USB-C before that breakout is wired — [hardware/wiring.md](hardware/wiring.md).
+3. Plug the data cable into the **Adafruit 5993** USB-C once its D+/D− are wired, or the C3-Zero onboard USB-C before that — [hardware/wiring.md](hardware/wiring.md).
 
 ### Build, upload, serial
 
@@ -84,7 +84,7 @@ also lists Bluetooth serial ports, which are not the board.
 
 ### Download release binaries
 
-Tagged releases publish stock bins on [GitHub Releases](https://github.com/jamro/tiny-engineer/releases). Offsets are defined per release in that tag’s `partitions.csv` and copied into `manifest.json` by [`.github/workflows/release.yml`](../.github/workflows/release.yml). On current `main`:
+Tagged releases publish stock bins on [GitHub Releases](https://github.com/jamro/tiny-engineer/releases). Offsets are defined per release in that tag’s `partitions.csv` and copied into `manifest.json` by the upstream [`release.yml`](https://github.com/jamro/tiny-engineer/blob/main/.github/workflows/release.yml) workflow. On current `main`:
 
 | Asset | Flash offset |
 | --- | --- |
@@ -157,7 +157,7 @@ Do **not** reuse current-`main` offsets for an old tag.
 
 ### Done when (PlatformIO path)
 
-Same checks as [Done when (web path)](#done-when-web-path) (ESP32 on the main board). With serial:
+Same checks as [Done when (web path)](#done-when-web-path) (ESP32 wired to the harness). With serial:
 
 - Monitor shows a normal boot (`TINY ENGINEER` … `PCA9685 found` … no hang). Preferences / empty NVS messages are not a flash failure.
 - Onboard RGB is **dim green** during init

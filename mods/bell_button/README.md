@@ -22,13 +22,13 @@ Screw holes use the stock M2 parameters (`screw_thread_diameter`, `screw_head_di
 
 ## Hookup
 
-Wire **GND** + one Extension-port GPIO (default **GP20**), enable **Push button** in the web UI **Extensions** page, then on **Actions** add two rules for **`button.down`**:
+Wire **GND** + one free ESP32 GPIO (default **GP20**), enable **Push button** in the web UI **Extensions** page, then on **Actions** add two rules for **`button.down`**:
 
 | Event | Action | Detail |
 | --- | --- | --- |
 | `button.down` | Sound | Bell |
 | `button.down` | Anim | Wakeup |
 
-That rings `bell.wav` and runs the sleep-inertia wake as soon as you press. Full wiring, pin options, events, and a CLI `rules add` example: [assembly §7](assembly.md#7-seat-button-and-wire-the-extension-port).
+That rings `bell.wav` and runs the sleep-inertia wake as soon as you press. Full wiring, pin options, events, and a CLI `rules add` example: [assembly §7](assembly.md#7-seat-button-and-wire-it-to-the-esp32).
 
 CAD under `3d_models/` is [CERN-OHL-S-2.0](../../3d_models/LICENSE). This file is [MIT](../../LICENSE).

@@ -15,7 +15,7 @@ A small robot on your desk. It moves, changes its face, and rings a bell as your
 | Thinks or waits | Looks up |
 | Finishes the task | Rings the bell |
 
-Open source. Print the body, plug the ESP32, servos, OLED, and speaker into the [main control board](docs/hardware/main-control-board.md), flash it, and it joins your Wi-Fi.
+Open source. Print the body, wire the ESP32, servos, OLED, and speaker to three breakout modules ([wiring](docs/hardware/wiring.md)), flash it, and it joins your Wi-Fi.
 
 **Works with** Claude Code · Cursor · Antigravity — via [`npx -y tiny-engineer setup`](docs/integration.md) — or Codex, Windsurf, and any script that can POST ([integration guide](docs/integration.md) · [HTTP API](docs/api.md)), including speech through [`POST /play`](docs/api.md#post-play).
 
@@ -23,16 +23,10 @@ Open source. Print the body, plug the ESP32, servos, OLED, and speaker into the 
 
 | | |
 | --- | --- |
-| **Parts (electronics + 5× SG90 Servos)** | [shopping list](docs/shopping.md): [main control board](docs/hardware/order-main-control-board.md) plus ESP32, servos, OLED, and speaker |
+| **Parts (electronics + 5× SG90 Servos)** | [shopping list](docs/shopping.md): PCA9685, MAX98357A, and USB-C breakouts plus ESP32, servos, OLED, and speaker |
 | **Also needed** | 3D printer + filament, or [order prints](docs/3d/order-parts.md); M2 screws; **5 V / ≥2 A** USB supply |
-| **Tools** | Plug in the ESP32, servos, OLED, and speaker on the [main control board](docs/hardware/main-control-board.md). Want to add extra modules? [advanced wiring](docs/hardware/wiring.md) |
+| **Tools** | Soldering iron and wires for the breakout harness — [wiring](docs/hardware/wiring.md) |
 | **Difficulty** | **Medium** - fair first hardware project for a software engineer, not a one-LED kit. Optional primer: [From Code to Circuits](docs/hardware-for-software-engineers/README.md) |
-
-[![Main control board](docs/pcb_banner.jpg)](https://github.com/jamro/tiny-engineer/discussions/50)
-
-The default build uses the open-source main control board. Order it from any fab ([how to order](docs/hardware/order-main-control-board.md) · [KiCad](hardware/boards/main-control-board/)). 
-
-If a ~$15–20 assembled board like this would be useful to you, [Vote here 👍 →](https://github.com/jamro/tiny-engineer/discussions/50) → I’m using the interest to decide whether it’s worth developing further.
 
 **Print → Connect → Flash → Assemble** - step-by-step: **[Getting started](docs/getting-started.md)**.
 
@@ -86,6 +80,6 @@ Print it, connect it, change the CAD, or hook up another agent. Issues and PRs w
 ## License
 
 - **Software** (firmware, integrations, scripts, documentation) — [MIT](LICENSE)
-- **Hardware designs** (CAD source and printables in [`3d_models/`](3d_models/) and under [`mods/*/3d_models/`](mods/); KiCad PCBs in [`hardware/`](hardware/)) — [CERN-OHL-S-2.0](3d_models/LICENSE)
+- **Hardware designs** (CAD source and printables in [`3d_models/`](3d_models/) and under [`mods/*/3d_models/`](mods/)) — [CERN-OHL-S-2.0](3d_models/LICENSE)
 
 See [LICENSING.md](LICENSING.md) for scope and effective date. The **Tiny Engineer** name and logo are not licensed - see [TRADEMARK.md](TRADEMARK.md).

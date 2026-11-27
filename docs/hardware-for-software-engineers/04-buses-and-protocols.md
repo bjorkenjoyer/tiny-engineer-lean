@@ -68,7 +68,7 @@ ESP32 is master: it generates clocks and **pushes**. The MAX98357A receives and 
 
 > **If you've written backend code…** I2C is REST. I2S is a one-way socket pumping PCM. While audio plays, samples go out at 22050 Hz until you stop.
 
-Firmware here: **22050 Hz**, 16-bit. Amp is mono; firmware writes the same sample to both stereo slots. On the advanced breakout, GAIN and SD stay unwired and the module defaults apply — [wiring.md](../hardware/wiring.md). The main control board sets gain with a solder jumper.
+Firmware here: **22050 Hz**, 16-bit. Amp is mono; firmware writes the same sample to both stereo slots. GAIN and SD stay unwired and the module defaults apply — [wiring.md](../hardware/wiring.md).
 
 **Trap:** speaker connects **SPK+** to **SPK−** only. **SPK− is not GND.** Tying it to ground can damage the amp. #1 audio wiring mistake.
 
@@ -109,7 +109,7 @@ Joints and horns: [Ch. 05](05-servos-and-mechanical-motion.md).
 
 ## USB — one cable, two jobs
 
-The default robot USB-C is on the main control board. The advanced path uses an Adafruit 5993 on the same nets — [wiring.md](../hardware/wiring.md#usb-connector-5993). Either connector does:
+The robot USB-C is an Adafruit 5993 breakout — [wiring.md](../hardware/wiring.md#usb-connector-5993). It does:
 
 - **5 V power** — feeds the whole robot
 - **D+ / D−** — native USB to the ESP32 for flash and serial (`stdout`)

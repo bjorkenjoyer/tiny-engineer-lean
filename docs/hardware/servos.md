@@ -112,4 +112,4 @@ Blind 0–180° on the assembled robot can stall gears, tear horns, or brown out
 
 See [robot-movement.md](../robot-movement.md) for layout, axis directions, and per-servo safe angles (`include/servos.h`).
 
-Related: [main-control-board.md](main-control-board.md), [power.md](power.md), [testing.md](testing.md). Advanced harness: [wiring.md](wiring.md).
+Related: [wiring.md](wiring.md), [power.md](power.md), [testing.md](testing.md).

@@ -2,7 +2,7 @@
 
 You've read the pieces. This chapter closes the loop on the guide's goal — **from software-only to hardware-capable** — then hands you to the build checklist. Tiny Engineer is the capstone: one system where electricity, firmware, buses, print, and motion connect. The vocabulary you picked up travels with you to the next board.
 
-**Expect medium difficulty overall** — not an entry-level blinky kit, but a fair first hardware build for a software engineer who read the guide and validates electronics on the desk (connect + flash) before closing the chest. The default build is the main control board. Harness examples in this guide are the advanced path — [wiring.md](../hardware/wiring.md). Hardest areas for most SWEs: wiring density on that advanced path, servo mechanics, power under load. Easiest: REST and Wi-Fi once that smoke check is solid.
+**Expect medium difficulty overall** — not an entry-level blinky kit, but a fair first hardware build for a software engineer who read the guide and validates electronics on the desk (connect + flash) before closing the chest. The robot is a breakout harness — [wiring.md](../hardware/wiring.md). Hardest areas for most SWEs: wiring density, servo mechanics, power under load. Easiest: REST and Wi-Fi once that smoke check is solid.
 
 ---
 
@@ -92,7 +92,7 @@ flowchart TB
 | --- | --- | --- |
 | Volts, amps, GND, two domains | Ch. 01, 07 | [power.md](../hardware/power.md) |
 | ESP32-C3, GPIO, USB, antenna | Ch. 02 | [pinout.md](../hardware/pinout.md) |
-| Wires, schematic reading | Ch. 03 | [main-control-board.md](../hardware/main-control-board.md). Advanced: [wiring.md](../hardware/wiring.md), [diagram](../wiring/Tiny%20Engineer.drawio.png) |
+| Wires, schematic reading | Ch. 03 | [wiring.md](../hardware/wiring.md), [diagram](../wiring/Tiny%20Engineer.drawio.png) |
 | I2C, I2S, PWM | Ch. 04 | [interfaces.md](../hardware/interfaces.md) |
 | Servos, horns, joints | Ch. 05 | [robot-movement.md](../robot-movement.md), [servos.md](../hardware/servos.md) |
 | Print, PLA/PETG, Fusion | Ch. 06 | [3d_models/README.md](../../3d_models/README.md) |
@@ -106,9 +106,9 @@ flowchart TB
 
 Follow the checklist in [getting-started.md](../getting-started.md). Summary:
 
-1. **Shop** → [shopping.md](../shopping.md) (main control board)
+1. **Shop** → [shopping.md](../shopping.md) (breakout modules)
 2. **Print or order** (can overlap with learning) → [3d_models](../../3d_models/README.md)
-3. **Connect** + **flash** on the desk → [main-control-board.md](../hardware/main-control-board.md), then [flash.md](../flash.md). Extra modules: [wiring.md](../hardware/wiring.md)
+3. **Connect** + **flash** on the desk → [wiring.md](../hardware/wiring.md), then [flash.md](../flash.md)
 4. **Assemble** (one run: Head/Hat, centering, joins) → [assembly.md](../3d/assembly.md) §§1–19
 5. **Setup wizard** → assembly §20
 6. **Prove** (`/health`, `ring`) → [getting-started §7](../getting-started.md#7-prove-it)

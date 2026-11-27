@@ -1,6 +1,6 @@
 # Shopping list
 
-Buy this before you print or connect. Interactive cart on the site: **[Shop](https://jamro.github.io/tiny-engineer/shop/)**. Electrical spec (voltages, limits, pin notes): [hardware/components.md](hardware/components.md). Screw lengths in assembly steps: [3d_models/README.md → Screws](../3d_models/README.md#screws). Build order: [getting-started.md](getting-started.md).
+Buy this before you print or connect. Electrical spec (voltages, limits, pin notes): [hardware/components.md](hardware/components.md). Screw lengths in assembly steps: [3d_models/README.md → Screws](../3d_models/README.md#screws). Build order: [getting-started.md](getting-started.md).
 
 ## Servo size (pick first)
 
@@ -18,33 +18,19 @@ Non-preset servo: measure it, add a preset, export parts — [parametric design]
 
 ## Electronics
 
-The default build uses the **main control board**. PCA9685, the audio amp, and USB-C are on that PCB. You plug in the ESP32, OLED, five servos, and the speaker.
+The robot is wired from breakout modules: a PCA9685 servo driver, a MAX98357A amplifier, and an Adafruit 5993 USB-C breakout, plus the ESP32, OLED, five servos, and the speaker. Wiring: [hardware/wiring.md](hardware/wiring.md). Desk mounting: [assembly §12–§13](3d/assembly.md#12-electronics-inside-the-desk).
 
-Buy the assembled board from [Elecrow](https://www.elecrow.com/tiny-engineer-main-board-open-source-ai-coding-companion.html). ESP32, servos, OLED, and speaker are not included — they are the rest of this cart. Connect it: [hardware/main-control-board.md](hardware/main-control-board.md). Making the board yourself: [hardware/order-main-control-board.md](hardware/order-main-control-board.md).
-
-### Default cart
+### Cart
 
 | Part | Qty | Link / notes |
 | --- | --- | --- |
-| Tiny Engineer main control board | 1 | Assembled board: [Elecrow](https://www.elecrow.com/tiny-engineer-main-board-open-source-ai-coding-companion.html). Open-source PCB ([CERN-OHL-S](../3d_models/LICENSE)); sources in [`hardware/boards/main-control-board/`](../hardware/boards/main-control-board/). Self-order: [hardware/order-main-control-board.md](hardware/order-main-control-board.md). |
 | Waveshare ESP32-C3-Zero | 1 | https://docs.waveshare.com/ESP32-C3-Zero. Needs two 1×9 2.54 mm male pin headers soldered on (often in the box), or buy the ESP32-C3-Zero-M with them fitted |
-| Tower Pro SG90 (or equivalent 9 g analog micro) | 5 | Official [Tower Pro HK SG90](https://torqpro.com/product/sg90-analog/) — buy ×5 |
-| [Adafruit Mini Oval Speaker - 8 Ohm 1 Watt](https://www.adafruit.com/product/3923) | 1 | https://www.adafruit.com/product/3923 |
-| [Waveshare 0.91inch OLED Module](https://www.waveshare.com/0.91inch-oled-module.htm) (SSD1306, 128×32, I2C) | 1 | https://www.waveshare.com/0.91inch-oled-module.htm |
-
-The board already includes the PCA9685, the MAX98357A, and USB-C.
-
-### Advanced: extra modules
-
-Use separate breakouts when you want modules the main control board does not support. Same firmware and printed Desk. More soldering and more boards in the cavity. Wiring: [hardware/wiring.md](hardware/wiring.md). Desk mounting: [3d/assembly-modular.md](3d/assembly-modular.md).
-
-| Part | Qty | Link |
-| --- | --- | --- |
 | Adafruit PCA9685 16-channel PWM servo driver | 1 | https://www.adafruit.com/product/815 |
 | MAX98357A I2S class-D mono amplifier | 1 | https://www.aliexpress.us/item/3256805196806369.html |
 | Adafruit 5993 USB-C breakout | 1 | https://www.adafruit.com/product/5993 |
-
-These three replace the main control board. You still buy the ESP32, servos, speaker, and OLED from the default cart.
+| Tower Pro SG90 (or equivalent 9 g analog micro) | 5 | Official [Tower Pro HK SG90](https://torqpro.com/product/sg90-analog/) — buy ×5 |
+| [Adafruit Mini Oval Speaker - 8 Ohm 1 Watt](https://www.adafruit.com/product/3923) | 1 | https://www.adafruit.com/product/3923 |
+| [Waveshare 0.91inch OLED Module](https://www.waveshare.com/0.91inch-oled-module.htm) (SSD1306, 128×32, I2C) | 1 | https://www.waveshare.com/0.91inch-oled-module.htm |
 
 ### Fasteners
 

@@ -34,18 +34,17 @@ Fusion source: [`3d_models/cad/TinyEngineerLcdCabinet.f3d`](3d_models/cad/TinyEn
 
 1. Print every part under [`3d_models/parts/all/`](3d_models/parts/all/) (`3mf` or `stl`).
 2. Fit the printed parts together. Open [`TinyEngineerLcdCabinet.f3d`](3d_models/cad/TinyEngineerLcdCabinet.f3d) and use it as the reference for how the pieces stack. Seat the LCD module in `DisplayCase` and close it with `DisplayCover`.
-3. Replace the goldpin connector on the Waveshare cable with a Qwiic plug (JST SH, 4 pin, 1.0 mm) for **J3**. The module silkscreen order is not the Qwiic order. Match the signal names, not the wire colors:
+3. Connect the LCD to the shared I2C bus, the same nets as the OLED ([pinout](../../docs/hardware/pinout.md), [wiring](../../docs/hardware/wiring.md)). Match the signal names, not the wire colors:
 
-   | Waveshare pin | J3 / Qwiic pin |
+   | Waveshare pin | ESP32-C3-Zero |
    | --- | --- |
-   | GND | 1 — **GND** |
-   | VCC | 2 — **+3.3V** |
-   | SDA | 3 — **I2C SDA** |
-   | SCL | 4 — **I2C SCL** |
+   | GND | **GND** |
+   | VCC | **3V3** |
+   | SDA | **GP0** (I2C SDA) |
+   | SCL | **GP1** (I2C SCL) |
 
-   Pin 1 on a Qwiic plug is GND. Putting VCC on pin 1 swaps power and ground. J3 is 3.3 V logic; use the **+3.3V** pin, not a 5 V rail. Full header: [pinout § J3](../../docs/hardware/pinout.md#j3--i2c-extension-conn_extension-jst).
-4. Plug the cable into **J3** on the main control board.
-5. Open the Tiny Engineer web UI, go to **Extensions**, turn **LCD 1602** on, and save. The extension talks to this module at LCD address `0x3E`.
+   The bus is 3.3 V logic; use **3V3**, not the 5 V rail.
+4. Open the Tiny Engineer web UI, go to **Extensions**, turn **LCD 1602** on, and save. The extension talks to this module at LCD address `0x3E`.
 
 ## CLI
 

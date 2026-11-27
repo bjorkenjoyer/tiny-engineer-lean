@@ -102,7 +102,7 @@ The firmware dedicates most exposed GPIOs. Rough mental map:
 - **GP2–GP4** — I2S (BCLK, LRC, DIN) to audio amp
 - **GP9** — BOOT button
 - **GP10** — onboard RGB LED
-- **GP18 / GP19** — native USB D− / D+ (main control board USB-C when assembled; advanced path: Adafruit 5993 — [wiring.md](../hardware/wiring.md))
+- **GP18 / GP19** — native USB D− / D+ (Adafruit 5993 USB-C when assembled — [wiring.md](../hardware/wiring.md))
 
 Many other GPIOs are used internally for flash and aren't available. Don't reassign USB pins if you flash over that cable.
 
@@ -110,7 +110,7 @@ Full allocation: [pinout.md](../hardware/pinout.md).
 
 ### USB: onboard vs robot connector
 
-The C3-Zero has a USB-C port on the module. **When the robot is assembled**, flash and serial go through the **main control board USB-C**, which reaches GPIO18/19. One cable on the robot for power and programming. The advanced breakout path uses an Adafruit 5993 on those same pins — [wiring.md](../hardware/wiring.md).
+The C3-Zero has a USB-C port on the module. **When the robot is assembled**, flash and serial go through the **Adafruit 5993 USB-C**, wired to GPIO18/19. One cable on the robot for power and programming — [wiring.md](../hardware/wiring.md).
 
 ### The RGB LED is your boot log
 

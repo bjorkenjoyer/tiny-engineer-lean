@@ -118,7 +118,7 @@ Command each joint through safe range ([robot-movement.md](../robot-movement.md)
 
 ### USB and service access
 
-Leave the main control board USB-C reachable for reflash. You'll flash again. Trust me. The advanced path uses a 5993 in that same role — [wiring.md](../hardware/wiring.md).
+Leave the Adafruit 5993 USB-C reachable for reflash. You'll flash again. Trust me.
 
 ### Antenna clearance
 

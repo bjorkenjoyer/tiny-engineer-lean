@@ -6,7 +6,7 @@ Follow [getting-started.md](../getting-started.md) for overall build order; this
 
 Screw lengths called out below (M2×4 / ×8 / ×16) match the reference list. If you substitute nearby lengths, **test-fit** first. Totals: [3d_models/README.md → Screws](../../3d_models/README.md#screws). Buyer cart: [shopping.md](../shopping.md).
 
-**Before you start:** the main control board is connected on the desk and firmware is flashed ([main-control-board.md](../hardware/main-control-board.md), then [flash.md](../flash.md)). Print or order the set for your servo model ([3d_models/README.md](../../3d_models/README.md), [order-parts.md](order-parts.md)). All five servos are the same type; the printed pockets match that model. Breakout modules: [assembly-modular.md](assembly-modular.md) replaces §12 and §13 below.
+**Before you start:** the breakout harness is wired on the desk and firmware is flashed ([wiring.md](../hardware/wiring.md), then [flash.md](../flash.md)). Print or order the set for your servo model ([3d_models/README.md](../../3d_models/README.md), [order-parts.md](order-parts.md)). All five servos are the same type; the printed pockets match that model.
 
 **Left / right:** throughout this guide, “robot’s left” and “robot’s right” mean the **figure’s** sides — not your left/right as you face it.
 
@@ -150,29 +150,39 @@ This finishes the **main robot body**. Set it aside — next steps build the des
 
 ## 12. Electronics inside the desk
 
-Seat the **main control board** in `Desk`. This step mounts what you already connected on the desk ([getting-started](../getting-started.md) connect + flash). Electrical plugs: [main-control-board.md](../hardware/main-control-board.md). Breakout modules: [assembly-modular.md](assembly-modular.md).
+This step mounts the harness you already wired and soldered on the desk ([wiring.md](../hardware/wiring.md)) and flashed ([flash.md](../flash.md)).
 
-1. Seat the board in the desk cavity.
-2. Leave servos and the OLED unplugged until [§15](#15-connect-servos-and-oled).
-3. **Speaker** — finish the board connector or the solder pads per the connect guide (one method only). Stick or tuck the speaker inside the desk as needed.
-4. Leave the ESP32 out until [§13](#13-esp32-powerap-smoke-test-and-lampbase) — it seats from above into the board headers through the desk-top cut.
+**Leave disconnected for now:**
 
+- ESP32 — attach the gold-pin jumper cables to the ESP32 pins in [§13](#13-esp32-powerap-smoke-test-and-lampbase)
+- PCA9685 — plug servo connectors in [§15](#15-connect-servos-and-oled)
 
+Everything else in the harness stays as already soldered and assembled.
+
+1. **USB-C breakout (Adafruit 5993)** — fasten with four longer M2 screws (M2×16 mm works) and secure with M2 nuts.
+2. **PCA9685** — fasten to the rails on the inside of the desk front with four short M2 screws (M2×4 mm works).
+3. **MAX98357A** — mount on the single rail on that same inner front wall with two M2 screws (M2×4 mm works).
+4. **Speaker** — stick it to an inner wall, or leave it loose inside the desk for now.
+
+Mount in that order — USB first, then PCA9685, then MAX98357A, then the speaker — so later boards are not in the way.
+
+![Desk](./assembly_visuals/electronics_1.jpg)
 
 ## 13. ESP32, power/AP smoke test, and `LampBase`
 
 1. **Solder the pin headers** to the ESP32-C3-Zero, if it came without (the ESP32-C3-Zero-M has them): push two 9-pin 2.54 mm male headers, long pins down, into a breadboard six rows (15.24 mm) apart so they stay straight, lay the module on the short pins, component side up, and solder all 18 pins from the top.
-2. Seat the **ESP32-C3-Zero** in the desk-top opening from above so the headers' long pins pass through the cut **into the board's two female sockets** underneath. Orient using the **USB** marking on the PCB ([main-control-board.md](../hardware/main-control-board.md)). The module should sit flush and not stick up above the desk surface.
-3. **Power/AP smoke test** (optional but recommended) before locking the module in:
-  - Confirm seating and orientation. Servo plugs and the OLED come in [§15](#15-connect-servos-and-oled).
-  - Firmware should already be on the module.
-  - Apply power on the **board USB-C**. The ESP32 LED should light and the board should start the **setup access point**.
-  - If that looks good, **disconnect power**.
-4. Place the printed `LampButton` under `LampBase` so it can press the ESP32 **reset** button from above.
-5. Orient `LampBase` so its opening sits over the ESP32 status LED.
-6. Fasten `LampBase` to the desk with **two M2 screws** (M2×8 mm works). This also holds the ESP32 from above.
+2. Seat the **ESP32-C3-Zero** in the opening in the desk top from above. The pins must pass through the holes in the top; the module should sit flush in the recess and not stick up above the desk surface.
+3. From underneath, connect the gold-pin jumper cables to the ESP32.
+4. **Power/AP smoke test** (optional but recommended) before locking the module in:
+   - Confirm every wire is on the correct pin ([wiring](../hardware/wiring.md)). Servo plugs and the OLED come in [§15](#15-connect-servos-and-oled).
+   - Firmware should already be on the module.
+   - Apply power on the **USB-C breakout**. The ESP32 LED should light and the module should start the **setup access point**.
+   - If that looks good, **disconnect power**.
+5. Place the printed `LampButton` under `LampBase` so it can press the ESP32 **reset** button from above.
+6. Orient `LampBase` so its opening sits over the ESP32 status LED.
+7. Fasten `LampBase` to the desk with **two M2 screws** (M2×8 mm works). This also holds the ESP32 from above.
 
-
+![Desk](./assembly_visuals/electronics_2.jpg)
 
 ## 14. Desk props — laptop, mug, bell
 
@@ -186,8 +196,8 @@ Seat the **main control board** in `Desk`. This step mounts what you already con
 
 Easiest with the desk tipped onto its front wall so the servo headers face up, and the seated robot body beside it.
 
-1. Plug every servo lead and the OLED cable into the labeled board headers ([main-control-board.md](../hardware/main-control-board.md)). Breakout build: plug them into the PCA9685 and the harness — [assembly-modular.md](assembly-modular.md). If a lead does not reach (common for the OLED and some servos), extend it with **~7–12 cm male–female jumper wires** from the [shopping list](../shopping.md#power-and-cables) — keep signal / 5 V / GND (and OLED I2C lines) matched end to end.
-2. Use the correct PCA9685 channel order following labels on the board ([pinout](../hardware/pinout.md#pca9685-channels-not-esp32-gpio)):
+1. Plug every servo lead into the PCA9685 and the OLED cable into the harness ([wiring.md](../hardware/wiring.md)). If a lead does not reach (common for the OLED and some servos), extend it with **~7–12 cm male–female jumper wires** from the [shopping list](../shopping.md#power-and-cables) — keep signal / 5 V / GND (and OLED I2C lines) matched end to end.
+2. Use the correct PCA9685 channel order ([pinout](../hardware/pinout.md#pca9685-channels-not-esp32-gpio)):
 
   | Channel | Joint        |
   | ------- | ------------ |
@@ -199,10 +209,6 @@ Easiest with the desk tipped onto its front wall so the servo headers face up, a
 
 3. Power up and run a **servos + OLED smoke test**: servos respond, OLED shows something sensible, no brown-out or odd movement. If something is wrong, power down before swapping plugs.
 
-**Integrated PCB build:**  
-![Desk — Integrated PCB, board with headers for direct servo and display plug-in.](./assembly_visuals/electronics_3.jpg)
-
-**Modular breakout build:**  
 ![Desk — Modular breakout build, using a PCA9685 and harness for servo/display connections.](./assembly_visuals/electronics_3b.jpg)
 
 ## 16. Fasten `Chair` to `Desk`
@@ -279,7 +285,6 @@ Wi-Fi is not editable from the normal Config page later — factory reset to cha
 | Print or order parts                 | [getting-started §2](../getting-started.md#2-print-or-order) · [order-parts.md](order-parts.md)  |
 | Different servo size / CAD params    | [parametric-design.md](parametric-design.md)                                                     |
 | Servo axes and safe ranges           | [robot-movement.md](../robot-movement.md)                                                        |
-| Connect and flash (before this page) | [hardware/main-control-board.md](../hardware/main-control-board.md) · [flash.md](../flash.md)    |
-| Extra modules (advanced)             | [assembly-modular.md](assembly-modular.md) · [hardware/wiring.md](../hardware/wiring.md)         |
+| Wire and flash (before this page)    | [hardware/wiring.md](../hardware/wiring.md) · [flash.md](../flash.md)                            |
 
 

@@ -1,8 +1,8 @@
-# Modular wiring (advanced)
+# Wiring
 
-The default build uses the [main control board](main-control-board.md). This page is for adding modules that board does not support: a separate PCA9685 breakout, a MAX98357A breakout, and an Adafruit 5993 USB-C breakout.
+The robot is built from breakout modules wired together: a PCA9685 servo driver, a MAX98357A amplifier, and an Adafruit 5993 USB-C breakout, plus the ESP32-C3-Zero, OLED, servos, and speaker.
 
-Build the harness **on the desk** ([getting-started](../getting-started.md) — after print, before flash). Seat it with [assembly-modular.md](../3d/assembly-modular.md), which replaces [assembly §12–§13](../3d/assembly.md#12-electronics-inside-the-desk).
+Build the harness **on the desk** ([getting-started](../getting-started.md) — after print, before flash). Seat it in the desk with [assembly §12–§13](../3d/assembly.md#12-electronics-inside-the-desk).
 
 **Why these nets exist:**
 
@@ -166,7 +166,7 @@ Still part of the selected hardware; do not invent extra ESP32 GPIO for them.
 
 ## USB connector (5993)
 
-On this path the robot uses **one** USB-C connector: the Adafruit 5993.
+The robot uses **one** USB-C connector: the Adafruit 5993.
 
 | Net | 5993 | ESP32 |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ On this path the robot uses **one** USB-C connector: the Adafruit 5993.
 
 That one cable supplies robot power and programming / serial CDC (`ARDUINO_USB_MODE=1`, `ARDUINO_USB_CDC_ON_BOOT=1`, monitor 115200). For early bare-module flashing before 5993 data is wired, the onboard port is fine.
 
-Adafruit 5993 is a USB Type-C vertical breakout (downstream). Two 5.1 kΩ CC resistors ask the upstream port for **5 V / up to ~1.5 A**. Whether 1.5 A actually arrives depends on the charger/port. Five HD-1370A servos at stall (~1.3 A @ 4.8 V) plus the rest of the robot leaves little safety margin on a 1.5 A USB source. SG90 stall is typically higher still.
+Adafruit 5993 is a USB Type-C vertical breakout (downstream). Two 5.1 kΩ CC resistors ask the upstream port for **5 V / up to ~1.5 A**. Whether 1.5 A actually arrives depends on the charger/port. Five SG90 servos at stall plus the rest of the robot can exceed a 1.5 A USB source.
 
 - **5 V / ≥ 2 A**, with extra margin if several servos can move **while audio plays**.
 - The 5993 does not raise the current ceiling above what the source and CC advertisement allow.
