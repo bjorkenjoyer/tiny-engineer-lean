@@ -53,7 +53,7 @@ An M2 assortment covering **M2×4–M2×16** is the easy path. Nearby lengths of
 
 ### Printed parts
 
-Home printer: **PLA** or **PETG**, testers first — [3d_models/README.md](../3d_models/README.md). No printer: [order printed parts](3d/order-parts.md).
+Home printer: **PLA** or **PETG**, testers first — [3d_models/README.md](../3d_models/README.md).
 
 ## Next
 

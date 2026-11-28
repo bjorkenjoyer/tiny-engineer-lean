@@ -45,9 +45,6 @@ path = [
   "3d_models/parts/*/3mf/Chair.3mf",
   "3d_models/parts/*/stl/Chair.stl",
   "3d_models/parts/*/step/Chair.step",
-  "3d_models/parts/*/3mf/PartsSetB.3mf",
-  "3d_models/parts/*/stl/PartsSetB.stl",
-  "3d_models/parts/*/step/PartsSetB.step",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Krzysztof Jamroz", "2026 Hanson Wen"]

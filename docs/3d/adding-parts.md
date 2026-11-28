@@ -7,9 +7,8 @@ flowchart TD
   design["Design parametric part"]
   test["Servo Configurator: all presets"]
   layout["Copy into PRINT_LAYOUT"]
-  set["Add to PartsSet"]
   export["Parts Exporter: all servos"]
-  design --> test --> layout --> set --> export
+  design --> test --> layout --> export
 ```
 
 ## Design rules
@@ -79,9 +78,7 @@ Joint the new component into the main robot assembly so it sits correctly relati
 1. **Copy & paste** (not **Paste New**) a ready-to-print instance under the **`PRINT_LAYOUT`** component. Paste keeps the link to the source component so parametric updates stay in sync.
 2. Orient it so it lies on the **horizontal origin**, print face down, **no supports**.
 3. Lock it to the origin with a **joint** so the export pose stays fixed.
-4. Add it to the correct **`PRINT_LAYOUT` / `PartsSet*`** aggregate for its **intended print color** only — do not mix colors in one set. Nest/place it to keep the print bed footprint realistically compact. Lock that placement with a **joint** as well.
-
-`PartsSetA` / `PartsSetB` (and similar) are aggregates of same-color parts for [service orders](order-parts.md). Home printers usually print individual `.3mf` files instead — see [`3d_models/README.md`](../../3d_models/README.md).
+The `.f3d` still holds the `PartsSetA` / `PartsSetB` aggregates under `PRINT_LAYOUT` (same-color groups for print-service orders). This fork does not ship them: untick both in Parts Exporter so they are not exported again.
 
 ## Validate every servo preset
 
@@ -103,7 +100,7 @@ Commit both the updated `.f3d` and the exported meshes/STEP for the affected ser
 
 After the CAD and exports land:
 
-- **Docs sync** — new stock part → parts table in [`3d_models/README.md`](../../3d_models/README.md); color-group / aggregate change → [order-parts.md](order-parts.md); join-order change → [assembly.md](assembly.md).
+- **Docs sync** — new stock part → parts table in [`3d_models/README.md`](../../3d_models/README.md); join-order change → [assembly.md](assembly.md).
 - **Trademark** — do not replace or repurpose `AiEmblem` as branding. See [TRADEMARK.md](../../TRADEMARK.md).
 - **License** — stock `cad/` and `parts/`, and mod geometry under `mods/<mod_name>/3d_models/{cad,parts}/`, are [CERN-OHL-S-2.0](../../3d_models/LICENSE). When distributing Products based on these designs, keep Source Location accurate per [`3d_models/NOTICE`](../../3d_models/NOTICE). For a mod, the Source Location is that mod’s `3d_models` tree.
 
@@ -139,9 +136,8 @@ Commit and PR title: `type(mods): summary` — name the mod in the summary. `fea
 - [ ] Timeline: components → joints (including under `PRINT_LAYOUT`)
 - [ ] Servo Configurator: no errors/warnings for any predefined servo
 - [ ] Copy (not Paste New) under `PRINT_LAYOUT`, origin joint, print orientation
-- [ ] Placed in the correct same-color `PartsSet*` with a joint; bed footprint kept reasonable
 - [ ] Parts Exporter export for all servos; `.f3d` + exports committed
-- [ ] Docs synced (README parts table / order-parts / assembly as needed)
+- [ ] Docs synced (README parts table / assembly as needed)
 - [ ] `AiEmblem` not repurposed as branding
 - [ ] CERN-OHL-S respected; NOTICE Source Location accurate if distributing Products
 - [ ] Optional/mod work under `mods/<mod_name>/3d_models/{cad,parts}/` (+ mod README)
@@ -153,7 +149,6 @@ Commit and PR title: `type(mods): summary` — name the mod in the summary. `fea
 | Servo params, add-in install, new servo preset | [parametric-design.md](parametric-design.md) |
 | Print / part inventory | [`3d_models/README.md`](../../3d_models/README.md) |
 | Optional mods folder | [`mods/README.md`](../../mods/README.md) |
-| Order aggregated sets | [order-parts.md](order-parts.md) |
 | Mechanical assembly | [assembly.md](assembly.md) |
 | Trademark | [TRADEMARK.md](../../TRADEMARK.md) |
 | Contribute / licenses | [CONTRIBUTING.md](../../CONTRIBUTING.md) |

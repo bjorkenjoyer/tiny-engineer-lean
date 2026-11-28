@@ -6,7 +6,7 @@ Follow [getting-started.md](../getting-started.md) for overall build order; this
 
 Screw lengths called out below (M2×4 / ×8 / ×16) match the reference list. If you substitute nearby lengths, **test-fit** first. Totals: [3d_models/README.md → Screws](../../3d_models/README.md#screws). Buyer cart: [shopping.md](../shopping.md).
 
-**Before you start:** the breakout harness is wired on the desk and firmware is flashed ([wiring.md](../hardware/wiring.md), then [flash.md](../flash.md)). Print or order the set for your servo model ([3d_models/README.md](../../3d_models/README.md), [order-parts.md](order-parts.md)). All five servos are the same type; the printed pockets match that model.
+**Before you start:** the breakout harness is wired on the desk and firmware is flashed ([wiring.md](../hardware/wiring.md), then [flash.md](../flash.md)). Print the set for your servo model ([3d_models/README.md](../../3d_models/README.md)). All five servos are the same type; the printed pockets match that model.
 
 **Left / right:** throughout this guide, “robot’s left” and “robot’s right” mean the **figure’s** sides — not your left/right as you face it.
 
@@ -282,7 +282,7 @@ Wi-Fi is not editable from the normal Config page later — factory reset to cha
 | Overall build checklist              | [getting-started.md](../getting-started.md) (assemble is [§5](../getting-started.md#5-assemble)) |
 | Shopping list                        | [shopping.md](../shopping.md)                                                                    |
 | Parts inventory / printables         | [3d_models/README.md](../../3d_models/README.md)                                                 |
-| Print or order parts                 | [getting-started §2](../getting-started.md#2-print-or-order) · [order-parts.md](order-parts.md)  |
+| Print parts                          | [getting-started §2](../getting-started.md#2-print)                                              |
 | Different servo size / CAD params    | [parametric-design.md](parametric-design.md)                                                     |
 | Servo axes and safe ranges           | [robot-movement.md](../robot-movement.md)                                                        |
 | Wire and flash (before this page)    | [hardware/wiring.md](../hardware/wiring.md) · [flash.md](../flash.md)                            |

@@ -13,7 +13,6 @@ Pick a path. Depth lives in the linked pages.
 | **Flash firmware** | **[Web flash](https://jamro.github.io/tiny-engineer/flash/)** (default) · [flash.md](flash.md) (PlatformIO / mods / OTA) |
 | **Electronics** (breakout harness) | [shopping.md](shopping.md) → [hardware/wiring.md](hardware/wiring.md) → [hardware/README.md](hardware/README.md) |
 | **Print / parts inventory** | [../3d_models/README.md](../3d_models/README.md) |
-| **Order printed parts** (no 3D printer) | [3d/order-parts.md](3d/order-parts.md) |
 | **Adapt CAD to a different servo** | [3d/parametric-design.md](3d/parametric-design.md) |
 | **Add a new CAD / printable part** | [3d/adding-parts.md](3d/adding-parts.md) |
 | **Optional mods** | [../mods/README.md](../mods/README.md) |

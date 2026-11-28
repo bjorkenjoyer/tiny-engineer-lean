@@ -24,7 +24,7 @@ Open source. Print the body, wire the ESP32, servos, OLED, and speaker to three 
 | | |
 | --- | --- |
 | **Parts (electronics + 5× SG90 Servos)** | [shopping list](docs/shopping.md): PCA9685, MAX98357A, and USB-C breakouts plus ESP32, servos, OLED, and speaker |
-| **Also needed** | 3D printer + filament, or [order prints](docs/3d/order-parts.md); M2 screws; **5 V / ≥2 A** USB supply |
+| **Also needed** | 3D printer + filament; M2 screws; **5 V / ≥2 A** USB supply |
 | **Tools** | Soldering iron and wires for the breakout harness — [wiring](docs/hardware/wiring.md) |
 | **Difficulty** | **Medium** - fair first hardware project for a software engineer, not a one-LED kit. Optional primer: [From Code to Circuits](docs/hardware-for-software-engineers/README.md) |
 

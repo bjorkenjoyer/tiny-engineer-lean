@@ -12,10 +12,7 @@ The full assembly — all components composed — lives in [`cad/TinyEngineer.f3
 
 Individual parts are exported under [`parts/{servo_id}/`](parts/). Match the folder to the servos you bought ([which servo](../docs/shopping.md)). `stl/` next to `3mf/` is the same mesh in binary STL. `step/` next to those is CAD interchange (BRep STEP), not a printable mesh for a home slicer.
 
-Two ways to get the mechanical set (same place in the build path):
-
-- **Print yourself** — interactive queue on the site: **[Print](https://jamro.github.io/tiny-engineer/print/)** (uses the Shop servo pick; live previews + `.3mf` / `.stl` downloads). Or grab the **`.3mf` files in `parts/sg90/3mf/`**. Ready to print in an orientation that does not need supports. **PLA** or **PETG**. Start with [Print first](#print-first).
-- **No printer?** — order the aggregated sets from a third-party service: [order printed parts](../docs/3d/order-parts.md). Orders are at your own risk; fit can vary by provider and design revision.
+Print the **`.3mf` files in `parts/sg90/3mf/`**. They are ready to print in an orientation that does not need supports. **PLA** or **PETG**. Start with [Print first](#print-first).
 
 ### Print first
 
@@ -39,8 +36,6 @@ UI labels move between versions — search the setting name rather than hunting 
 | **Orca / Bambu / Anycubic Next** (and other Orca-based forks) | Process settings → search **wall generator** → set **Arachne** (not Classic). Re-slice. A dotted single line in preview is correct: Arachne fitting one thin pass into the wall. |
 | **PrusaSlicer** | Perimeter generator → **Arachne**. Older builds: enable **Detect thin walls**. |
 | **Cura** (5+) | Enable **Print Thin Walls**. If the wall still vanishes, keep wall line width at or below the modeled thickness and do not force two walls on this geometry. |
-
-Ordering from a bureau instead? Thin-wall disclaimer notes: [order printed parts](../docs/3d/order-parts.md).
 
 ### Screws
 
@@ -67,8 +62,6 @@ Same filenames in each `parts/{servo_id}/3mf/` folder (and matching `stl/` / `st
 
 | File | Role |
 | --- | --- |
-| `PartsSetA.3mf` | Aggregated copper-color group for [service orders](../docs/3d/order-parts.md) (home print: use individuals below) |
-| `PartsSetB.3mf` | Aggregated black-color group for [service orders](../docs/3d/order-parts.md) (home print: use individuals below) |
 | `Head.3mf` | Head (pitch) |
 | `Neck.3mf` | Neck (yaw) |
 | `ForearmLeft.3mf` | Left forearm / hand |
@@ -100,7 +93,7 @@ Same filenames in each `parts/{servo_id}/3mf/` folder (and matching `stl/` / `st
 
 ## Next steps
 
-Return to the build checklist: [docs/getting-started.md](../docs/getting-started.md) ([§2 Print or order](../docs/getting-started.md#2-print-or-order) done). Connect and flash **before** opening the mechanical guide.
+Return to the build checklist: [docs/getting-started.md](../docs/getting-started.md) ([§2 Print](../docs/getting-started.md#2-print) done). Connect and flash **before** opening the mechanical guide.
 
 1. Wire, then flash: [docs/hardware/wiring.md](../docs/hardware/wiring.md), [docs/flash.md](../docs/flash.md)
 2. Assemble in one run: [docs/3d/assembly.md](../docs/3d/assembly.md)

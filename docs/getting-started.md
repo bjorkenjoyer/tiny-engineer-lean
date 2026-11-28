@@ -37,12 +37,12 @@ flowchart LR
 ### 1. Shop
 
 - **Open:** [shopping.md](shopping.md).
-- **Until:** cart in hand — ESP32, PCA9685, MAX98357A, Adafruit 5993, servos, OLED, speaker, M2 screws/nuts, ~7–12 cm male–female jumpers (OLED/servo extensions), **5 V / ≥2 A** supply + **data** USB-C cable, and a print path (filament or a service order). Default servos: **Tower Pro SG90**.
+- **Until:** cart in hand — ESP32, PCA9685, MAX98357A, Adafruit 5993, servos, OLED, speaker, M2 screws/nuts, ~7–12 cm male–female jumpers (OLED/servo extensions), **5 V / ≥2 A** supply + **data** USB-C cable, and filament for your 3D printer. Default servos: **Tower Pro SG90**.
 - **Return** here.
 
-### 2. Print or order
+### 2. Print
 
-- **Open:** [3d_models/README.md](../3d_models/README.md) (home print; testers first) or [3d/order-parts.md](3d/order-parts.md) (no printer).
+- **Open:** [3d_models/README.md](../3d_models/README.md) (testers first).
 - **Until:** printed set for your servo model ready.
 - **Return** here.
 
