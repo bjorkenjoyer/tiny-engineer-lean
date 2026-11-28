@@ -37,7 +37,7 @@ function ideLabel(id) {
 export function aiUsageLcdPrompt(ides) {
   const names = ides.map(ideLabel);
   const who = names.length > 1 ? names.join(" and ") : names[0];
-  return `\nAI budget on the LCD1602 after ${who} turns? Needs the lcd1602 extension and the lcd_cabinet mod.`;
+  return `\nAI budget on the LCD1602 after ${who} turns? Needs an LCD1602 on the I2C port and the lcd1602 extension.`;
 }
 
 /**
@@ -57,7 +57,7 @@ export function aiUsageLcdGuide(ides) {
   /** @type {string[]} */
   const lines = [
     "LCD AI budget is enabled. Finish these steps or the screen stays blank (the hook still exits 0):",
-    "1. On the robot, turn on the lcd1602 extension and fit the lcd_cabinet mod.",
+    "1. On the robot, connect an LCD1602 to the I2C port and turn on the lcd1602 extension.",
   ];
   let step = 2;
   for (const id of ides) {

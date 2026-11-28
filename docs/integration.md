@@ -87,7 +87,7 @@ Serial commands (`anim`, `play`, `watch`, `monitor`, settings, doctor, hooks, an
 
 `tiny-engineer rules` maps a robot event to a host program. The file is `rules.json` beside the user env file. `rules add` does not run `daemon install`.
 
-The default build does not emit events. Some extensions and mods may. The `button.click` example needs a producer such as the push-button extension (off until enabled; see [`api.md`](api.md#outbound-events)). The [bell button](../mods/README.md#bell-button) mod uses that extension.
+The default build does not emit events. Some extensions and mods may. The `button.click` example needs a producer such as the push-button extension (off until enabled; see [`api.md`](api.md#outbound-events)).
 
 ```bash
 tiny-engineer rules add button.click -- /usr/bin/open -a Music

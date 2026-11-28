@@ -82,7 +82,7 @@ Config / auth:
   Connection prefs: user config env (~/.config/tiny-engineer/env; Windows %APPDATA%).
   TINY_ENGINEER_AI_USAGE_LCD=1 shows remaining Claude Code plan budget
   on LCD1602 after a completed turn. setup asks and prints the sign-in steps.
-  Needs lcd1602 and lcd_cabinet.
+  Needs an LCD1602 and the lcd1602 extension.
   setup/uninstall --global writes Claude Code user hooks (~/.claude/settings.json).
   Without --global, IDE hooks stay in the project.
   Load: flag > process env > project .env > user env > defaults.

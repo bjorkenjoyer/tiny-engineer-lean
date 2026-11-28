@@ -636,7 +636,7 @@ Claude Code ~/.claude/settings.json.
 Connection prefs (transport, URL, port, token, optional LCD AI budget) go to user config (global).
 LCD AI budget (TINY_ENGINEER_AI_USAGE_LCD) is offered for Claude Code.
 Enabling prints the sign-in steps. Claude Code needs /login (a subscription login,
-not an API key), the lcd1602 extension and the lcd_cabinet mod.
+not an API key), an LCD1602 on the I2C port and the lcd1602 extension.
 
 Options:
   --all                   Install all integrations (claude-code)

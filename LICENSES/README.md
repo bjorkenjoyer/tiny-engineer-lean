@@ -37,7 +37,7 @@ Canonical mechanical design source:
 
 `https://github.com/jamro/tiny-engineer/tree/main/3d_models`
 
-Optional mod CAD and exports use that mod’s `3d_models` tree (for example `https://github.com/jamro/tiny-engineer/tree/main/mods/lcd_cabinet/3d_models`).
+Optional mod CAD and exports use that mod’s `3d_models` tree.
 
 When distributing a specific revision, link to the corresponding tagged release or commit (for example, `https://github.com/jamro/tiny-engineer/tree/v0.1.0/3d_models`). Keep [3d_models/NOTICE](../3d_models/NOTICE) Source Location accurate for the revision you ship.
 
