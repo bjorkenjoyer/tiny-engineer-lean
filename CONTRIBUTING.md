@@ -7,7 +7,7 @@ This is a desk robot: firmware on an ESP32-C3, 3D-printed mechanics, and HTTP cl
 ## Ways to help
 
 - Firmware (`src/`, `include/`, `lib/`, `data/`)
-- Integrations: Cursor hooks, Antigravity CLI, Claude Code hooks, or any REST client ([docs/integration.md](docs/integration.md))
+- Integrations: Claude Code hooks or any REST client ([docs/integration.md](docs/integration.md))
 - Docs, wiring, BOM corrections
 - CAD / printables (`3d_models/`)
 - Optional mods (`mods/`)
@@ -54,7 +54,7 @@ npm test --prefix packages/tiny-engineer-cli
 
 **Firmware.** `pio run` plus native tests when you touch settings validation. Pin changes update [`include/pins.h`](include/pins.h) **and** [`docs/hardware/`](docs/hardware/) in the same PR.
 
-**HTTP / API.** Same PR must update the web UI API page ([`ui/src/views/ApiReference.tsx`](ui/src/views/ApiReference.tsx)) and [`docs/api.md`](docs/api.md). If the route list, params, or boot URLs changed, also update [`README.md`](README.md) and [`docs/hardware/testing.md`](docs/hardware/testing.md). See [.cursor/rules/sync-api-endpoints.mdc](.cursor/rules/sync-api-endpoints.mdc).
+**HTTP / API.** Same PR must update the web UI API page ([`ui/src/views/ApiReference.tsx`](ui/src/views/ApiReference.tsx)) and [`docs/api.md`](docs/api.md). If the route list, params, or boot URLs changed, also update [`README.md`](README.md) and [`docs/hardware/testing.md`](docs/hardware/testing.md). See [HTTP API sync in CLAUDE.md](CLAUDE.md#http-api-sync).
 
 **Settings.** Follow the layer checklist in [docs/settings.md](docs/settings.md). Never log the raw `access_token` (set/unset only).
 
@@ -92,7 +92,7 @@ Format: `type(scope): summary`
 
 Scopes: `firmware`, `http`, `settings`, `anim`, `servos`, `wifi`, `integrations`, `cad`, `mods`, `pcb`, `docs`, `scripts`, `ci`, `web`, `cli`.
 
-`integrations` is anything under `packages/` (Cursor, Antigravity, Claude Code, later agent CLIs), `skills/`, or `.claude-plugin/`. Do not add a new scope per package.
+`integrations` is anything under `packages/` (Claude Code, later agent CLIs), `skills/`, or `.claude-plugin/`. Do not add a new scope per package.
 
 `mods` is anything under `mods/`. Name the mod in the summary. Do not add a new scope per mod.
 

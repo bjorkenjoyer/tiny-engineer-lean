@@ -68,7 +68,7 @@ export function parseUninstallArgs(argv) {
 }
 
 /** Integrations that can remove user-level hooks via `--global`. */
-const GLOBAL_HOOK_IDES = new Set(["cursor", "claude-code"]);
+const GLOBAL_HOOK_IDES = new Set(["claude-code"]);
 
 /**
  * @param {import("../util/output.js").Output} out
@@ -222,23 +222,20 @@ function printUninstallHelp() {
   console.log(`Usage: tiny-engineer uninstall [ide...] [options]
 
 Remove Tiny Engineer hook entries from the current project.
---global removes Cursor entries from ~/.cursor/hooks.json and Claude Code
-entries from ~/.claude/settings.json (antigravity and --all: not supported).
+--global removes Claude Code entries from ~/.claude/settings.json.
 Only commands matching Tiny Engineer markers are removed; other hooks stay.
 Config files are never deleted. Connection prefs (user config / .env) are not touched.
 
 Options:
   --all              Target all integrations
   --yes, -y          Non-interactive (requires --all or ide args)
-  --global           Cursor ~/.cursor/hooks.json and Claude Code ~/.claude/settings.json.
-                     Antigravity and --all are not supported
+  --global           Claude Code ~/.claude/settings.json (user hooks)
   --dry-run          Print plan without writing files
   -h, --help         Show this help
 
 Examples:
   tiny-engineer uninstall
-  tiny-engineer uninstall cursor --yes
-  tiny-engineer uninstall cursor --yes --global
+  tiny-engineer uninstall claude-code --yes
   tiny-engineer uninstall claude-code --yes --global
   tiny-engineer uninstall --all --yes --dry-run
 `);

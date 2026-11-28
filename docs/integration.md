@@ -1,12 +1,12 @@
 # Integrating Tiny Engineer
 
-Tiny Engineer is a desk robot controlled over **Wi‑Fi HTTP** and/or **USB serial**. Prefer the unified **`tiny-engineer` CLI** for Cursor, Claude Code, and Antigravity hooks. For custom agents, other IDEs, or scripts, call the **REST API** or the serial protocol.
+Tiny Engineer is a desk robot controlled over **Wi‑Fi HTTP** and/or **USB serial**. Prefer the **`tiny-engineer` CLI** for Claude Code hooks. For other agents, IDEs, or scripts, call the **REST API** or the serial protocol.
 
 HTTP: robot on the same network; base URL `http://tiny-engineer.local` (or OLED IP). Full HTTP reference: [`api.md`](api.md). USB serial (corporate Wi‑Fi bans, USB-only mode): [`serial.md`](serial.md).
 
 | Path | Best for | How |
 |---|---|---|
-| **`tiny-engineer` CLI** (default) | Cursor, Claude Code, Antigravity hooks | `tiny-engineer setup` → `hook <ide>` → anim over HTTP or serial |
+| **`tiny-engineer` CLI** (default) | Claude Code hooks | `tiny-engineer setup` → `hook <ide>` → anim over HTTP or serial |
 | **REST API** (advanced) | Custom agents, other IDEs, CI | `POST /anim?name=…` ([`api.md`](api.md)) |
 | **USB serial** | No Wi‑Fi / USB-only device | `--transport serial` ([`serial.md`](serial.md)) |
 
@@ -33,7 +33,7 @@ Prerequisites: flash firmware, join 2.4 GHz Wi-Fi, confirm `http://tiny-engineer
 
 Package: [`packages/tiny-engineer-cli`](../packages/tiny-engineer-cli/). Bin name: **`tiny-engineer`**.
 
-Supported IDEs: **Cursor**, **Claude Code**, **Antigravity** — one CLI (`tiny-engineer setup` / `hook <ide>`). No separate per-IDE packages for new installs.
+Supported IDE: **Claude Code** (`tiny-engineer setup` / `hook claude-code`). The integration registry is kept open for more agents later; a new one starts from [`src/integrations/_template/`](../packages/tiny-engineer-cli/src/integrations/_template/README.md).
 
 Maps IDE hook events to poses and POSTs `/anim`. Also installs/uninstalls hook entries, checks wiring (`doctor`), and can `anim` / `play` without writing your own HTTP client.
 
@@ -44,7 +44,7 @@ Published on npm as [`tiny-engineer`](https://www.npmjs.com/package/tiny-enginee
 ```bash
 npx -y tiny-engineer --help
 npx -y tiny-engineer setup
-npx -y tiny-engineer setup cursor --yes
+npx -y tiny-engineer setup claude-code --yes
 npx -y tiny-engineer doctor
 ```
 
@@ -91,19 +91,17 @@ tiny-engineer rules remove 1
 
 ```bash
 npx -y tiny-engineer setup                  # interactive: pick IDEs
-npx -y tiny-engineer setup cursor --yes
-npx -y tiny-engineer setup cursor --yes --global   # Cursor user hooks, every project
-npx -y tiny-engineer setup claude-code --yes --global   # Claude Code user hooks, every project
+npx -y tiny-engineer setup claude-code --yes            # project hooks
+npx -y tiny-engineer setup claude-code --yes --global   # user hooks, every project
 npx -y tiny-engineer setup --all --yes --url http://192.168.1.10
 npx -y tiny-engineer doctor
-npx -y tiny-engineer uninstall cursor --yes # remove only Tiny Engineer hook entries
-npx -y tiny-engineer uninstall cursor --yes --global
+npx -y tiny-engineer uninstall claude-code --yes # remove only Tiny Engineer hook entries
 npx -y tiny-engineer uninstall claude-code --yes --global
 ```
 
-`setup` merges hook commands into the project (Cursor `.cursor/hooks.json`, Claude Code `.claude/settings.json`, Antigravity `.agents/hooks.json`) using `npx -y tiny-engineer hook <ide>`, and writes connection prefs into **user config** (labeled as global vs project in the wizard). It does not delete foreign hooks and does not edit project `.env`. Uninstall removes hooks only (no `--purge-env`).
+`setup` merges hook commands into the project (`.claude/settings.json`) using `npx -y tiny-engineer hook <ide>`, and writes connection prefs into **user config** (labeled as global vs project in the wizard). It does not delete foreign hooks and does not edit project `.env`. Uninstall removes hooks only (no `--purge-env`).
 
-Interactive `setup` (no `--yes`) asks which IDE, then hook scope: `global` or `project`, default `global`. `--global` skips the scope question. `--global`, or answering `global`, writes Cursor hooks to `~/.cursor/hooks.json` and Claude Code hooks to `~/.claude/settings.json` instead of the project file, so they run in every local project. Antigravity, and `--all` (it includes Antigravity), exit with `not supported` and write nothing. `uninstall --global` removes Tiny Engineer entries from those user files only. Without `--global`, hooks stay project-local. Cursor runs user hooks and project hooks together when both files contain Tiny Engineer entries. Cursor user hooks start with cwd `~/.cursor/`, so a project `.env` is not loaded; the robot address still comes from user config. Hosted Cloud Agents do not load `~/.cursor/hooks.json`. Installing both `setup claude-code --global` and the Claude Code plugin fires each event twice. `TINY_ENGINEER_AI_USAGE_LCD=1` posts remaining plan budget to an enabled LCD1602 after a finished Cursor or Claude Code turn. `setup` asks for that flag only for those IDEs and prints their sign-in steps. Antigravity does not get the question. Cursor uses the account already signed in on the machine. Claude Code needs `/login` (not an API key).
+Interactive `setup` (no `--yes`) asks which IDE, then hook scope: `global` or `project`, default `global`. `--global` skips the scope question. `--global`, or answering `global`, writes hooks to `~/.claude/settings.json` instead of the project file, so they run in every local project. `uninstall --global` removes Tiny Engineer entries from that user file only. Without `--global`, hooks stay project-local. Claude Code runs user and project hooks together, so Tiny Engineer entries in both files (or `setup --global` plus the plugin) fire each event twice. `TINY_ENGINEER_AI_USAGE_LCD=1` posts remaining plan budget to an enabled LCD1602 after a finished Claude Code turn. `setup` asks for that flag and prints the sign-in steps: Claude Code needs `/login` (not an API key).
 
 This firmware repo already ships configs pointing at the **local** CLI bin for developing the package.
 
@@ -126,10 +124,8 @@ claude plugin install tiny-engineer@tiny-engineer
 ### Hook smoke test
 
 ```bash
-echo '{"hook_event_name":"stop"}' | npx -y tiny-engineer hook cursor
+echo '{"hook_event_name":"Stop"}' | npx -y tiny-engineer hook claude-code
 ```
-
-Cursor deep dive (event table, sample `hooks.json`): [`hooks.md`](hooks.md).
 
 ### Manual anim / play
 
@@ -155,12 +151,10 @@ claude
 
 **Claude Code:** the [Claude Code plugin](#claude-code-plugin-all-projects) includes this skill.
 
-**From a checkout.** The same skill works in Claude Code, Cursor, and Antigravity. A symlink follows whatever branch the checkout is on; copy the folder instead for a fixed version:
+**From a checkout.** A symlink follows whatever branch the checkout is on; copy the folder instead for a fixed version:
 
 ```bash
-mkdir -p ~/.claude/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.claude/skills/                         # Claude Code
-mkdir -p ~/.cursor/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.cursor/skills/                         # Cursor
-mkdir -p ~/.gemini/antigravity/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.gemini/antigravity/skills/  # Antigravity
+mkdir -p ~/.claude/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.claude/skills/
 ```
 
 ---
@@ -236,8 +230,8 @@ Full route list (tests, servo, web UI, `/play`): [`api.md`](api.md).
 
 ## Which to choose?
 
-- **Cursor / Claude Code / Antigravity** → unified CLI (`tiny-engineer setup`).
-- **Custom agent, other IDE, CI, or no Node** → REST (`POST /anim`).
+- **Claude Code** → CLI (`tiny-engineer setup`) or the plugin.
+- **Other agents (Codex, Mistral Vibe, …), CI, or no Node** → REST (`POST /anim`) until the CLI gets an integration for them.
 - Both paths hit the same firmware API; the CLI is a thin client.
 
 ---

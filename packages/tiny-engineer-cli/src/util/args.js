@@ -30,7 +30,7 @@ export function stripGlobalFlags(argv) {
 
 /**
  * Parse shared flags from argv. Flags may appear before or after positionals
- * (e.g. `hook cursor -q`). Non-flag tokens go to `rest` in order.
+ * (e.g. `hook claude-code -q`). Non-flag tokens go to `rest` in order.
  * @param {string[]} argv
  * @param {{ passthroughUnknown?: boolean }} [options]
  *   When `passthroughUnknown` is true, unrecognized `-…` tokens stay in `rest`

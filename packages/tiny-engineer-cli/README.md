@@ -7,16 +7,16 @@ Unified CLI for the [Tiny Engineer](https://github.com/jamro/tiny-engineer) desk
 ```bash
 npx -y tiny-engineer --help
 npx -y tiny-engineer setup
-npx -y tiny-engineer setup cursor --yes
-npx -y tiny-engineer setup cursor --yes --transport serial
+npx -y tiny-engineer setup claude-code --yes
+npx -y tiny-engineer setup claude-code --yes --transport serial
 npx -y tiny-engineer doctor
-npx -y tiny-engineer uninstall cursor --yes
+npx -y tiny-engineer uninstall claude-code --yes
 npx -y tiny-engineer anim ring
 npx -y tiny-engineer daemon status
 npx -y tiny-engineer rules list
 ```
 
-Supported IDEs: **Cursor**, **Claude Code**, **Antigravity**.
+Supported IDE: **Claude Code**. New integrations: [`src/integrations/_template/`](src/integrations/_template/README.md).
 
 Cold `npx` can be slow: `setup` writes hook **`timeout` ≥ 30**. Prefer registry `npx -y tiny-engineer` over `npx github:…` (SSH often fails in IDE hooks).
 

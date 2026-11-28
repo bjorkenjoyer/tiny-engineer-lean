@@ -13,9 +13,9 @@ Optional: `files.js` + `describeFiles` for stderr file logs; `respond` for stdou
 
 ## Contract checklist
 
-1. **`parseHook(argv, stdinText)`** — return `HookInput` or `null` to skip. Antigravity-style hosts that need a stdout reply should never return `null`.
+1. **`parseHook(argv, stdinText)`** — return `HookInput` or `null` to skip. Hosts that need a stdout reply on every event should never return `null`.
 2. **`mapToAnim(input)`** — return pose name or `null`.
-3. **`respond(ctx)`** — Cursor/Claude: no-op (stdout must stay empty for Claude). Antigravity: print decision JSON always.
+3. **`respond(ctx)`** — Claude Code: no-op (stdout must stay empty). Hosts that expect a decision on stdout print it here, always.
 4. **`describeFiles(input, style)`** — stderr lines only; suppressed by `-q`.
 5. Unit-test `map.js` under `test/map-<id>.test.js`.
 

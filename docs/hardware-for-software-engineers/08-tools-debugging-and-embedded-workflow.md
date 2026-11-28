@@ -90,7 +90,7 @@ Once on Wi-Fi, the robot exposes **integration-test-style endpoints**:
 - `/test/servo` — single joint
 - Web UI — hardware tests without memorizing curl
 
-> **If you've written backend code…** `/test/*` is a manual test harness you hit before E2E. Use it before calling the robot from Cursor hooks.
+> **If you've written backend code…** `/test/*` is a manual test harness you hit before E2E. Use it before calling the robot from agent hooks.
 
 API shapes: [api.md](../api.md). Agent integration comes **after** hardware works: [integration.md](../integration.md).
 

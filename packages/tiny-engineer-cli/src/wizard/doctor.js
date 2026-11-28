@@ -39,7 +39,7 @@ export function configHasHook(projectRoot, ideId, relativePath) {
   const data = readJsonFile(join(projectRoot, relativePath));
   if (!data) return false;
   const blob = collectCommands(data);
-  return blob.includes(`hook ${ideId}`) || blob.includes(`tiny-engineer-${ideId === "claude-code" ? "claude-code" : ideId === "cursor" ? "cursor" : "antigravity"}`);
+  return blob.includes(`hook ${ideId}`) || blob.includes(`tiny-engineer-${ideId}`);
 }
 
 /**
@@ -79,7 +79,7 @@ export async function runDoctor(out, argv, { projectRoot = process.cwd(), home =
   if (args.help) {
     console.log(`Usage: tiny-engineer doctor [--transport http|serial] [--url] [--port]
 
-Report robot transport/URL/token, user config path, project overrides, IDE hooks, Cursor and Claude Code user hooks, and health.
+Report robot transport/URL/token, user config path, project overrides, IDE hooks, Claude Code user hooks, and health.
 `);
     return;
   }
@@ -118,10 +118,6 @@ Report robot transport/URL/token, user config path, project overrides, IDE hooks
     const mark = wired ? "hooks ok" : detected ? "detected, hooks missing" : "not detected";
     out.info(`${integration.id}: ${mark}${rel ? ` (${rel})` : ""}`);
   }
-
-  const userHooksPath = join(home, ".cursor", "hooks.json");
-  const userWired = configHasHook(home, "cursor", ".cursor/hooks.json");
-  out.info(`cursor user: ${userWired ? "hooks ok" : "hooks absent"} (${userHooksPath})`);
 
   const claudeUserHooksPath = join(home, ".claude", "settings.json");
   const claudeUserWired = configHasHook(home, "claude-code", ".claude/settings.json");

@@ -1,17 +1,15 @@
-import { CLAUDE_BUDGET_LABEL, CURSOR_BUDGET_LABEL } from "../integrations/ai-usage-lcd.js";
+import { CLAUDE_BUDGET_LABEL } from "../integrations/ai-usage-lcd.js";
 
 /** IDEs whose hooks can post remaining plan budget to the LCD. */
-export const AI_USAGE_LCD_IDES = new Set(["cursor", "claude-code"]);
+export const AI_USAGE_LCD_IDES = new Set(["claude-code"]);
 
 /** @type {Record<string, string>} */
 const IDE_LABEL = {
-  cursor: "Cursor",
   "claude-code": "Claude Code",
 };
 
 /** @type {Record<string, string>} */
 const LCD_LABEL = {
-  cursor: CURSOR_BUDGET_LABEL,
   "claude-code": CLAUDE_BUDGET_LABEL,
 };
 
@@ -78,12 +76,6 @@ export function aiUsageLcdGuide(ides) {
 
 /** @type {Record<string, string[]>} */
 const GUIDE = {
-  cursor: [
-    "Cursor sign-in. Tiny Engineer does not ask for a token.",
-    "   - Open Cursor, sign in under Settings → Account, then quit Cursor and open it again.",
-    '   - The hook reads the session already on this machine: CURSOR_SESSION_TOKEN if you set it, otherwise the macOS Keychain item "cursor-access-token", otherwise cursorAuth/accessToken in the Cursor or Cursor Nightly state database.',
-    "   - An API key is not a web session. If the LCD stays blank, sign in again in Cursor. Only if that login is still missing, set CURSOR_SESSION_TOKEN to the id::jwt session cookie. Do not commit it.",
-  ],
   "claude-code": [
     "Claude Code sign-in. Use /login, not an API key.",
     "   - In Claude Code run /login and finish the browser sign-in. This has to be a Claude.ai subscription login.",

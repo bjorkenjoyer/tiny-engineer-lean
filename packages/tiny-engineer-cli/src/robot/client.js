@@ -109,7 +109,7 @@ export function networkErrorDetail(err) {
   }
   if (process.platform === "darwin" && detail.includes("EHOSTUNREACH")) {
     detail +=
-      ". macOS is blocking this node from the local network; allow the terminal or Cursor in System Settings → Privacy & Security → Local Network";
+      ". macOS is blocking this node from the local network; allow the terminal or IDE in System Settings → Privacy & Security → Local Network";
   }
   return detail;
 }

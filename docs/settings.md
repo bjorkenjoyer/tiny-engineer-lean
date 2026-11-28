@@ -51,7 +51,7 @@ Call the getter wherever the value affects behavior (e.g. `settingsVolume()` in 
 
 ### 5. Docs (required with the same change)
 
-Per [`.cursor/rules/sync-api-endpoints.mdc`](../.cursor/rules/sync-api-endpoints.mdc):
+Per [HTTP API sync in `CLAUDE.md`](../CLAUDE.md#http-api-sync):
 
 1. [`docs/api.md`](api.md) — GET example JSON, field table, POST curl + param table, apply timing.
 2. [`README.md`](../README.md) — short mention if the Config/settings summary lists settings.
@@ -86,4 +86,4 @@ Flash only when you want to try it on hardware (`pio run -t upload`).
 ## Related
 
 - Runtime API: [`api.md`](api.md) (`GET`/`POST /settings`, `POST /settings/reset`)
-- Endpoint sync rule: [`.cursor/rules/sync-api-endpoints.mdc`](../.cursor/rules/sync-api-endpoints.mdc)
+- Endpoint sync rule: [`CLAUDE.md` → HTTP API sync](../CLAUDE.md#http-api-sync)

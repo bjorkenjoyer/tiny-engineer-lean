@@ -12,7 +12,6 @@ The following are licensed under the [MIT License](LICENSE):
 | `packages/`, `scripts/`, `package.json` | Integrations and tooling |
 | `data/`, `assets/` | Firmware filesystem assets |
 | `docs/` | Documentation (including wiring diagrams and hardware guides) |
-| `.cursor/` | Cursor hook configuration |
 | `platformio.ini`, `partitions.csv` | Build configuration |
 | All other repository files | Unless explicitly listed under hardware below |
 

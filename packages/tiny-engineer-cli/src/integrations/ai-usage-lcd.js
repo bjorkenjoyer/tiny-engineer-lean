@@ -7,7 +7,6 @@ export const OVERALL_TIMEOUT_MS = 2000;
 export const STEP_TIMEOUT_MS = 1500;
 
 /** LCD1602 line 1. 13 characters, fits the 16-column display. */
-export const CURSOR_BUDGET_LABEL = "CURSOR BUDGET";
 export const CLAUDE_BUDGET_LABEL = "CLAUDE BUDGET";
 
 /**
@@ -21,7 +20,7 @@ export const CLAUDE_BUDGET_LABEL = "CLAUDE BUDGET";
 /**
  * Shared LCD1602 body for remaining plan percent.
  * @param {number} pct
- * @param {string} label line 1, `CURSOR BUDGET` or `CLAUDE BUDGET`
+ * @param {string} label line 1, e.g. `CLAUDE BUDGET`
  */
 export function budgetLcdBody(pct, label) {
   return {

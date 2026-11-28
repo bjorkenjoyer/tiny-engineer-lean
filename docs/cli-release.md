@@ -82,7 +82,7 @@ CLI `0.1.0` need not match firmware `v0.2.0`. Do not bump npm because of CAD, PC
 
 ## What not to do
 
-- Do not `npm publish` from the repository root (root wraps CLI + deprecated cursor bin for tarball `npx`).
+- Do not `npm publish` from the repository root (root wraps the CLI for tarball `npx`).
 - Do not bump or publish deprecated per-IDE packages.
 - Do not expect a firmware `v*` GitHub Release to update npm.
 - Do not invent a second public name; users run `npx tiny-engineer` / `tiny-engineer setup`.
