@@ -132,5 +132,3 @@ BREAKING CHANGE: POST /anim no longer accepts the old `n` alias; use `name`.
 - Photos for wiring or CAD
 - No `.env`, tokens, or Wi-Fi passwords in logs or screenshots
 - Commit and PR title match `type(scope): summary`
-
-Vulnerabilities: [SECURITY.md](SECURITY.md), not a public issue. Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

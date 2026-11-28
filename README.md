@@ -75,8 +75,6 @@ Details: [Integrations](docs/integration.md) · [HTTP API](docs/api.md) · [USB 
 | Call the HTTP API | [API](docs/api.md) |
 | Anything else | [Docs index](docs/README.md) |
 
-Print it, connect it, change the CAD, or hook up another agent. Issues and PRs welcome - especially new integrations. [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-
 ## License
 
 - **Software** (firmware, integrations, scripts, documentation) — [MIT](LICENSE)
