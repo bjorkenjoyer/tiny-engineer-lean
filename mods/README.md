@@ -15,13 +15,13 @@ mods/<mod_name>/
   ...                    # anything that is not a model
 ```
 
-`parts/{servo_id}/` mirrors stock: `3mf/`, `stl/`, and `step/`. Example: [`halloween/`](halloween/).
+`parts/{servo_id}/` mirrors stock: `3mf/`, `stl/`, and `step/`. Example: [`lcd_cabinet/`](lcd_cabinet/).
 
 ## Audio
 
 Optional speaker replacements live in `mods/<mod_name>/assets/`. Format matches stock: **44100 Hz, mono, 16-bit PCM**; the build downsamples to 22050 Hz. Firmware still plays `/welcome.wav` and the other root names. The build overlay copies stock [`assets/`](../assets/) first, then overwrites any basename the mod ships. A missing file stays the stock clip.
 
-Audio mods: set `custom_audio_mod = halloween` in [`platformio.ini`](../platformio.ini), then `pio run -t upload`. Empty option keeps stock. Details: [docs/flash.md](../docs/flash.md#audio-mods).
+Audio mods: set `custom_audio_mod = <mod_name>` in [`platformio.ini`](../platformio.ini), then `pio run -t upload`. Empty option keeps stock. Details: [docs/flash.md](../docs/flash.md#audio-mods).
 
 Clips with phrase marks (`welcome`, `attention`, `error`, `abort`, `dead`) need a sibling `.cue` next to the replacement WAV. `bell` has no marks. A cue without its WAV is rejected. Lines are `key=ms` (`#` comments allowed). `end_ms` must be within 200 ms of the WAV duration, phases must increase, and a blink must sit inside its window. The pack step checks this before the image is built.
 
@@ -47,6 +47,6 @@ Design, timeline, `PRINT_LAYOUT`, export, and checklist: [docs/3d/adding-parts.m
 
 CAD and manufacturing exports under `mods/<mod_name>/3d_models/{cad,parts}/` are [CERN-OHL-S-2.0](../3d_models/LICENSE). See [NOTICE](../3d_models/NOTICE) for warranty and product-notice requirements.
 
-When you distribute a Product based on a mod, cite that licence and use the mod’s own `3d_models` tree as the Source Location (for example `https://github.com/jamro/tiny-engineer/tree/main/mods/halloween/3d_models`).
+When you distribute a Product based on a mod, cite that licence and use the mod’s own `3d_models` tree as the Source Location (for example `https://github.com/jamro/tiny-engineer/tree/main/mods/lcd_cabinet/3d_models`).
 
 This README and other files beside `3d_models/` are documentation under the [MIT License](../LICENSE).
