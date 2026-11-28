@@ -5,8 +5,8 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\screen-lock\windows\install.ps1
 # Remove with uninstall.ps1 in this folder. Docs: docs/screen-lock.md
 param(
-    # Command that runs the CLI. Use e.g. "tiny-engineer" if it is installed globally.
-    [string]$Command = "npx -y tiny-engineer"
+    # Command that runs the CLI (linked with `npm link` in packages\tiny-engineer-cli).
+    [string]$Command = "tiny-engineer"
 )
 $ErrorActionPreference = "Stop"
 

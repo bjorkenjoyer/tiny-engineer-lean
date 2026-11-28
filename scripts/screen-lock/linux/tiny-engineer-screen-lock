@@ -5,8 +5,8 @@
 # Setup and service install: docs/screen-lock.md
 set -u
 
-# Command that runs the CLI. Override in the systemd unit if you do not use npx.
-TE_CMD=${TE_CMD:-"npx -y tiny-engineer"}
+# Command that runs the CLI (linked with `npm link`). Override in the systemd unit if needed.
+TE_CMD=${TE_CMD:-tiny-engineer}
 TE_TIMEOUT=${TE_TIMEOUT:-60}
 
 send() {

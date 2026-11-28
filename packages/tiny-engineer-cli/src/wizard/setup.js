@@ -25,7 +25,7 @@ import { hookCommandFor } from "./cliPath.js";
 import { mergeEnvKey, readEnvKey, readJsonFile, writeJsonFile } from "./merge.js";
 import { ask, confirm, multiSelect } from "./prompt.js";
 
-/** Cold `npx` can exceed a few seconds; keep hook timeout comfortable. */
+/** A cold Node start or a slow robot can take a few seconds; keep hook timeout comfortable. */
 const DEFAULT_TIMEOUT = 30;
 
 /**
@@ -650,16 +650,16 @@ Options:
   --token <value>         Optional HTTP access token (user config; omit to skip)
   --ai-usage-lcd          Claude Code only. Enable LCD AI budget and print sign-in steps
   --no-ai-usage-lcd       Claude Code only. Disable LCD AI budget
-  --command <prefix>      Override CLI launcher (default: npx -y tiny-engineer)
+  --command <prefix>      Override CLI launcher (default: tiny-engineer on PATH)
   -h, --help              Show this help
 
 Examples:
-  npx -y tiny-engineer setup
-  npx -y tiny-engineer setup claude-code --yes
-  npx -y tiny-engineer setup claude-code --yes --global
-  npx -y tiny-engineer setup --all --yes --url http://192.168.1.10
-  npx -y tiny-engineer setup claude-code --yes --transport serial
-  npx -y tiny-engineer setup claude-code --yes --ai-usage-lcd
+  tiny-engineer setup
+  tiny-engineer setup claude-code --yes
+  tiny-engineer setup claude-code --yes --global
+  tiny-engineer setup --all --yes --url http://192.168.1.10
+  tiny-engineer setup claude-code --yes --transport serial
+  tiny-engineer setup claude-code --yes --ai-usage-lcd
   tiny-engineer setup --dry-run
   tiny-engineer setup claude-code --yes --command 'node packages/tiny-engineer-cli/bin/tiny-engineer.js'
 `);

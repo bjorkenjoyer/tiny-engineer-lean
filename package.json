@@ -1,7 +1,7 @@
 {
   "name": "tiny-engineer",
   "version": "0.1.0",
-  "description": "Monorepo root for local/tarball npx. Prefer the published npm package tiny-engineer (packages/tiny-engineer-cli).",
+  "description": "Monorepo root. The CLI lives in packages/tiny-engineer-cli (npm link it there).",
   "type": "module",
   "bin": {
     "tiny-engineer": "./packages/tiny-engineer-cli/bin/tiny-engineer.js"

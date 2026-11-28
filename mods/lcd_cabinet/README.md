@@ -51,8 +51,8 @@ Fusion source: [`3d_models/cad/TinyEngineerLcdCabinet.f3d`](3d_models/cad/TinyEn
 Any agent can write the two lines. Enable the extension, then set the text:
 
 ```bash
-npx -y tiny-engineer settings set --lcd1602=true
-npx -y tiny-engineer ext lcd1602 text set --line1="CLAUDE BUDGET" --line2=85.67% --align2=right
+tiny-engineer settings set --lcd1602=true
+tiny-engineer ext lcd1602 text set --line1="CLAUDE BUDGET" --line2=85.67% --align2=right
 ```
 
 Call that `text set` at the end of a turn so the cabinet tracks the remaining budget. Clear the screen with `tiny-engineer ext lcd1602 text clear`.

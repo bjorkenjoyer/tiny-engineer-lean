@@ -5,11 +5,11 @@ Lock the screen → robot plays `sleep`. Unlock → `wakeup`. Not required to us
 Both helpers run `tiny-engineer anim sleep` / `tiny-engineer anim wakeup`. The CLI uses the connection saved by `tiny-engineer setup` (Wi-Fi HTTP or USB serial — [integration.md](integration.md)), so the helpers work over either. Check that first:
 
 ```bash
-npx -y tiny-engineer anim sleep
-npx -y tiny-engineer anim wakeup
+tiny-engineer anim sleep
+tiny-engineer anim wakeup
 ```
 
-If those move the robot, the helpers will too. Needs Node.js 18+ on the host.
+If those move the robot, the helpers will too. Needs Node.js 18+ and the CLI linked with `npm link` ([integration.md](integration.md#install--run)).
 
 ## Linux (GNOME, KDE)
 
@@ -24,7 +24,7 @@ systemctl --user daemon-reload
 systemctl --user enable --now tiny-engineer-screen-lock.service
 ```
 
-The service does not read `~/.bashrc`, so the unit sets `PATH` itself. It points at the [mise](https://mise.jdx.dev/) shims (`~/.local/share/mise/shims`). If Node comes from somewhere else, edit `Environment=PATH=` in the installed unit, then `systemctl --user daemon-reload`. To call the CLI another way (for example a global `tiny-engineer`), add `Environment=TE_CMD=tiny-engineer`.
+The service does not read `~/.bashrc`, so the unit sets `PATH` itself. It points at the [mise](https://mise.jdx.dev/) shims (`~/.local/share/mise/shims`). If Node comes from somewhere else, edit `Environment=PATH=` in the installed unit, then `systemctl --user daemon-reload`. To call the CLI another way, add `Environment=TE_CMD=…` (default `tiny-engineer`).
 
 Check it: lock the screen, unlock, then
 
@@ -48,16 +48,14 @@ systemctl --user daemon-reload
 
 | Task | Runs |
 | --- | --- |
-| `Tiny Engineer - sleep on lock` | `npx -y tiny-engineer anim sleep` |
-| `Tiny Engineer - wake on unlock` | `npx -y tiny-engineer anim wakeup` |
+| `Tiny Engineer - sleep on lock` | `tiny-engineer anim sleep` |
+| `Tiny Engineer - wake on unlock` | `tiny-engineer anim wakeup` |
 
 Install from the repo root in PowerShell (no admin needed):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\screen-lock\windows\install.ps1
 ```
-
-Pass `-Command tiny-engineer` if the CLI is installed globally (`npm i -g tiny-engineer`); it starts faster than `npx`.
 
 Check it: lock with **Win+L**, unlock. In **Task Scheduler → Task Scheduler Library**, both tasks show **Last Run Result** `0x0` when the robot answered.
 
@@ -72,5 +70,4 @@ powershell -ExecutionPolicy Bypass -File scripts\screen-lock\windows\uninstall.p
 ## Notes
 
 - The robot must be on and reachable. A failed call is skipped; the next lock or unlock tries again.
-- `npx -y` downloads the CLI on its first run, so the first call after install can take several seconds.
 - Anything else can drive the same animations: `POST /anim?name=sleep` / `wakeup` ([api.md](api.md)).

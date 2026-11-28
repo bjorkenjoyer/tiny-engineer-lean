@@ -86,7 +86,7 @@ test("runDoctor reports claude-code user hooks when present", async () => {
     join(home, ".claude", "settings.json"),
     JSON.stringify({
       hooks: {
-        Stop: [{ hooks: [{ type: "command", command: "npx -y tiny-engineer hook claude-code", async: true }] }],
+        Stop: [{ hooks: [{ type: "command", command: "tiny-engineer hook claude-code", async: true }] }],
       },
     }),
     "utf8",

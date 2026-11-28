@@ -6,7 +6,7 @@ After=graphical-session.target
 
 [Service]
 ExecStart=%h/.local/bin/tiny-engineer-screen-lock
-# A user service does not read ~/.bashrc. Put node/npx on PATH here
+# A user service does not read ~/.bashrc. Put node and tiny-engineer on PATH here
 # (mise shims below; adjust if you installed Node another way).
 Environment=PATH=%h/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
 Restart=on-failure

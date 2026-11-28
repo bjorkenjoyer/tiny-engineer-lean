@@ -124,7 +124,7 @@ test("runSetup --yes writes claude-code project hooks and user env not project .
     });
     assert.equal(process.exitCode, 0);
     const settings = JSON.parse(readFileSync(join(dir, ".claude", "settings.json"), "utf8"));
-    assert.equal(settings.hooks.Stop[0].hooks[0].command, "npx -y tiny-engineer hook claude-code");
+    assert.equal(settings.hooks.Stop[0].hooks[0].command, "tiny-engineer hook claude-code");
     assert.equal(existsSync(join(dir, ".env")), false);
     const env = readFileSync(join(cfg, "env"), "utf8");
     assert.ok(env.includes("TINY_ENGINEER_URL=http://robot.test"));
@@ -701,7 +701,7 @@ test("runSetup --global --yes writes only user claude settings", async () => {
     });
     assert.equal(process.exitCode, 0);
     const settings = JSON.parse(readFileSync(join(home, ".claude", "settings.json"), "utf8"));
-    assert.equal(settings.hooks.Stop[0].hooks[0].command, "npx -y tiny-engineer hook claude-code");
+    assert.equal(settings.hooks.Stop[0].hooks[0].command, "tiny-engineer hook claude-code");
     assert.equal(settings.hooks.Stop[0].hooks[0].async, true);
     assert.equal(existsSync(join(dir, ".claude", "settings.json")), false);
     assert.equal(existsSync(join(dir, ".env")), false);
@@ -747,7 +747,7 @@ test("interactive setup asks hook scope when the IDE is already chosen", async (
     assert.equal(process.exitCode, 0);
     assert.match(questions[0], /Hook scope/);
     const hooks = JSON.parse(readFileSync(join(home, ".claude", "settings.json"), "utf8"));
-    assert.equal(hooks.hooks.Stop[0].hooks[0].command, "npx -y tiny-engineer hook claude-code");
+    assert.equal(hooks.hooks.Stop[0].hooks[0].command, "tiny-engineer hook claude-code");
     assert.equal(existsSync(join(dir, ".claude", "settings.json")), false);
   } finally {
     if (prev === undefined) delete process.env.TINY_ENGINEER_CONFIG_DIR;
@@ -824,7 +824,7 @@ test("interactive setup global answer writes claude user settings", async () => 
     assert.equal(process.exitCode, 0);
     assert.match(questions[0], /Hook scope/);
     const settings = JSON.parse(readFileSync(join(home, ".claude", "settings.json"), "utf8"));
-    assert.equal(settings.hooks.Stop[0].hooks[0].command, "npx -y tiny-engineer hook claude-code");
+    assert.equal(settings.hooks.Stop[0].hooks[0].command, "tiny-engineer hook claude-code");
     assert.equal(existsSync(join(dir, ".claude", "settings.json")), false);
   } finally {
     if (prev === undefined) delete process.env.TINY_ENGINEER_CONFIG_DIR;

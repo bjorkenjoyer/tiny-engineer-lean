@@ -4,21 +4,24 @@ Unified CLI for the [Tiny Engineer](https://github.com/jamro/tiny-engineer) desk
 
 ## Install / run
 
+Run from this checkout, not from npm (the npm package is the upstream release):
+
 ```bash
-npx -y tiny-engineer --help
-npx -y tiny-engineer setup
-npx -y tiny-engineer setup claude-code --yes
-npx -y tiny-engineer setup claude-code --yes --transport serial
-npx -y tiny-engineer doctor
-npx -y tiny-engineer uninstall claude-code --yes
-npx -y tiny-engineer anim ring
-npx -y tiny-engineer daemon status
-npx -y tiny-engineer rules list
+npm ci && npm link    # once, in this folder
+tiny-engineer --help
+tiny-engineer setup
+tiny-engineer setup claude-code --yes
+tiny-engineer setup claude-code --yes --transport serial
+tiny-engineer doctor
+tiny-engineer uninstall claude-code --yes
+tiny-engineer anim ring
+tiny-engineer daemon status
+tiny-engineer rules list
 ```
 
 Supported IDE: **Claude Code**. New integrations: [`src/integrations/_template/`](src/integrations/_template/README.md).
 
-Cold `npx` can be slow: `setup` writes hook **`timeout` ≥ 30**. Prefer registry `npx -y tiny-engineer` over `npx github:…` (SSH often fails in IDE hooks).
+`setup` writes hook **`timeout` ≥ 30** and the command `tiny-engineer hook claude-code`.
 
 ## Commands (summary)
 

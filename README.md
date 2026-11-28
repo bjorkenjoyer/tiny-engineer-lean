@@ -17,7 +17,7 @@ A small robot on your desk. It moves, changes its face, and rings a bell as your
 
 Open source. Print the body, wire the ESP32, servos, OLED, and speaker to three breakout modules ([wiring](docs/hardware/wiring.md)), flash it, and it joins your Wi-Fi.
 
-**Works with** Claude Code — via [`npx -y tiny-engineer setup`](docs/integration.md) — or any agent or script that can POST ([integration guide](docs/integration.md) · [HTTP API](docs/api.md)), including speech through [`POST /play`](docs/api.md#post-play).
+**Works with** Claude Code — via [`tiny-engineer setup`](docs/integration.md) — or any agent or script that can POST ([integration guide](docs/integration.md) · [HTTP API](docs/api.md)), including speech through [`POST /play`](docs/api.md#post-play).
 
 ## Build your own
 
@@ -57,7 +57,7 @@ Your agent (or a hook script) sends poses over **Wi‑Fi HTTP** or **USB serial*
 
 **Clients**
 
-- **Default** — [`npx -y tiny-engineer`](https://www.npmjs.com/package/tiny-engineer) (`setup` / `hook`) for Claude Code (HTTP or `--transport serial`)
+- **Default** — [`tiny-engineer`](docs/integration.md#install--run) CLI from this checkout (`setup` / `hook`) for Claude Code (HTTP or `--transport serial`)
 - **Advanced** — `POST /anim` ([HTTP API](docs/api.md)) or framed USB serial ([serial.md](docs/serial.md))
 
 Details: [Integrations](docs/integration.md) · [HTTP API](docs/api.md) · [USB serial](docs/serial.md)
