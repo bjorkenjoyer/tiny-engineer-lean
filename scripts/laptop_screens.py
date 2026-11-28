@@ -9,7 +9,7 @@ preset under 3d_models/parts/ gets correctly sized inserts:
   it whose opening is the part of the insert you actually see.
 
 Screen designs are plain-text files in 3d_models/laptop_screens/screens/*.screen
-(format: 3d_models/laptop_screens/README.md). Standard library only.
+(format: 3d_models/README.md, "Laptop screen inserts"). Standard library only.
 
     python3 scripts/laptop_screens.py           # rewrite the PDFs
     python3 scripts/laptop_screens.py --check   # fail if a PDF is stale

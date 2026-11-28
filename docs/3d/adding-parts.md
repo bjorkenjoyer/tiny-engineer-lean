@@ -112,7 +112,6 @@ Place them under:
 
 ```text
 mods/<mod_name>/
-  README.md     # optional: what it is, non-model notes
   3d_models/
     cad/        # Fusion source for the mod
     parts/      # Exported meshes, same layout idea as 3d_models/parts/

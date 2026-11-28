@@ -77,7 +77,7 @@ Breaking rules, SemVer mapping, and examples: [CONTRIBUTING.md](CONTRIBUTING.md)
 - **CAD** — edit `.f3d` **and** export affected `3mf`. Save the `.f3d` at the SG90 preset. CERN-OHL-S. Do not swap `AiEmblem.3mf` as branding. New parts: [docs/3d/adding-parts.md](docs/3d/adding-parts.md).
 - **Mods** — optional add-ons under `mods/<mod_name>/`. Models live in `3d_models/{cad,parts}/`. Commit `type(mods)` and name the mod in the summary. `feat(mods)` / `fix(mods)` do not version stock CAD. See [mods/README.md](mods/README.md).
 - **Motion** — poses −1..1 mapped to saved min/max; see [docs/robot-movement.md](docs/robot-movement.md). Do not widen NVS servo clamps without testing on a real robot.
-- **OLED eye styles** — add/register under [`src/display/eyes/styles/`](src/display/eyes/styles/README.md). Keep `draw` cheap so I2S audio does not underrun (slow/gappy speech, clipped welcome); see **Keep audio fed** in that README.
+- **OLED eye styles** — add/register under `src/display/eyes/styles/` ([docs/firmware.md](docs/firmware.md#oled-eye-styles)). Keep `draw` cheap so I2S audio does not underrun (slow/gappy speech, clipped welcome); see **Keep audio fed** in that README.
 - **Secrets** — no `.env`, tokens, or Wi-Fi passwords in logs or screenshots.
 
 ## Bench safety
@@ -94,7 +94,7 @@ Breaking rules, SemVer mapping, and examples: [CONTRIBUTING.md](CONTRIBUTING.md)
 | Drive robot from any IDE | [docs/integration.md](docs/integration.md) |
 | Settings layers | [docs/settings.md](docs/settings.md) |
 | Servo axes / ranges | [docs/robot-movement.md](docs/robot-movement.md) |
-| OLED eye styles / audio underrun | [src/display/eyes/styles/README.md](src/display/eyes/styles/README.md#keep-audio-fed-i2s-underrun) |
+| Firmware internals: extensions, eye styles, audio underrun | [docs/firmware.md](docs/firmware.md#keep-audio-fed-i2s-underrun) |
 | Tests | [docs/testing.md](docs/testing.md) |
 | Humans contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Docs index | [docs/README.md](docs/README.md) |

@@ -70,7 +70,7 @@ Details: [hardware/testing.md — boot-failure blink codes](hardware/testing.md#
 
 ### Audio mods
 
-Leave `custom_audio_mod` empty in [`platformio.ini`](../platformio.ini) for the stock clips in [`assets/`](../assets/). Set it to a mod folder name to overlay that mod's WAVs, then flash firmware and the filesystem together:
+Leave `custom_audio_mod` empty in [`platformio.ini`](../platformio.ini) for the stock clips in [`assets/`](firmware.md#audio-clips-and-logo). Set it to a mod folder name to overlay that mod's WAVs, then flash firmware and the filesystem together:
 
 ```ini
 custom_audio_mod = <mod_name>   ; folder under mods/ with an assets/ directory

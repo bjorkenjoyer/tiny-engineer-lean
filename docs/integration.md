@@ -33,7 +33,7 @@ Prerequisites: flash firmware, join 2.4 GHz Wi-Fi, confirm `http://tiny-engineer
 
 Package: [`packages/tiny-engineer-cli`](../packages/tiny-engineer-cli/). Bin name: **`tiny-engineer`**.
 
-Supported IDE: **Claude Code** (`tiny-engineer setup` / `hook claude-code`). The integration registry is kept open for more agents later; a new one starts from [`src/integrations/_template/`](../packages/tiny-engineer-cli/src/integrations/_template/README.md).
+Supported IDE: **Claude Code** (`tiny-engineer setup` / `hook claude-code`). The integration registry is kept open for more agents later; see [Adding an agent](#adding-an-agent-codex-mistral-vibe-).
 
 Maps IDE hook events to poses and POSTs `/anim`. Also installs/uninstalls hook entries, checks wiring (`doctor`), and can `anim` / `play` without writing your own HTTP client.
 
@@ -65,6 +65,16 @@ tiny-engineer doctor
 
 Without `npm link`, `node packages/tiny-engineer-cli/bin/tiny-engineer.js …` runs the same code. That checkout is the `dev` channel. A registry install is the `npm` channel. See [Serial host daemon](#serial-host-daemon).
 
+### Commands
+
+| Area | Commands |
+| --- | --- |
+| Hooks / setup | `setup`, `uninstall`, `doctor`, `hook <ide>` |
+| Robot | `anim`, `play`, `settings`, `ext`, `test`, `servo`, `park`, `health`, `reset` |
+| Serial / events | `monitor`, `watch`, `port`, `daemon …`, `rules …` |
+
+Full flag list: `tiny-engineer --help` and `tiny-engineer daemon --help`.
+
 ### Serial host daemon
 
 Serial commands (`anim`, `play`, `watch`, `monitor`, settings, doctor, hooks, and the rest) auto-start `tiny-engineer daemon` and talk to it on a local socket, unless the daemon is disabled or the port is yielded. HTTP commands do not start it. Closing the terminal does not stop it. A live process is assured only after `tiny-engineer daemon install`.
@@ -77,7 +87,7 @@ Serial commands (`anim`, `play`, `watch`, `monitor`, settings, doctor, hooks, an
 
 `tiny-engineer rules` maps a robot event to a host program. The file is `rules.json` beside the user env file. `rules add` does not run `daemon install`.
 
-The default build does not emit events. Some extensions and mods may. The `button.click` example needs a producer such as the push-button extension (off until enabled; see [`api.md`](api.md#outbound-events)). The [bell button](../mods/bell_button/README.md) mod uses that extension.
+The default build does not emit events. Some extensions and mods may. The `button.click` example needs a producer such as the push-button extension (off until enabled; see [`api.md`](api.md#outbound-events)). The [bell button](../mods/README.md#bell-button) mod uses that extension.
 
 ```bash
 tiny-engineer rules add button.click -- /usr/bin/open -a Music
@@ -137,6 +147,35 @@ Install it from the checkout. A symlink follows whatever branch the checkout is 
 
 ```bash
 mkdir -p ~/.claude/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.claude/skills/
+```
+
+### Adding an agent (Codex, Mistral Vibe, …)
+
+Each agent is a folder in [`packages/tiny-engineer-cli/src/integrations/`](../packages/tiny-engineer-cli/src/integrations/). Start from a copy of [`claude-code/`](../packages/tiny-engineer-cli/src/integrations/claude-code/) as `integrations/<id>/` and register it in [`registry.js`](../packages/tiny-engineer-cli/src/integrations/registry.js). The contract is the `Integration` type in [`types.js`](../packages/tiny-engineer-cli/src/integrations/types.js).
+
+| File | Role |
+| --- | --- |
+| `index.js` | Export an `Integration`: `id`, `name`, `parseHook`, `mapToAnim` |
+| `map.js` | Agent event / tool → animation name |
+
+Optional: `files.js` + `describeFiles` for stderr file logs; `respond` for stdout contracts; `hardExitAfterPost: true` if the agent leaves Node hanging after `fetch` (Claude Code does); `configRelativePath` / `planInstall` / `applyInstall` so `setup` can write the agent's hook config.
+
+1. **`parseHook(argv, stdinText)`** — return `HookInput` or `null` to skip. Hosts that need a stdout reply on every event should never return `null`.
+2. **`mapToAnim(input)`** — return pose name or `null`.
+3. **`respond(ctx)`** — Claude Code: no-op (stdout must stay empty). Hosts that expect a decision on stdout print it here, always.
+4. **`describeFiles(input, style)`** — stderr lines only; suppressed by `-q`.
+5. Unit-test `map.js` under `packages/tiny-engineer-cli/test/map-<id>.test.js`.
+
+```js
+// registry.js
+import { myAgent } from "./my-agent/index.js";
+// add [myAgent.id, myAgent] to the byId Map
+```
+
+```bash
+tiny-engineer hook <id>
+# or, if the host passes the event on argv:
+tiny-engineer hook <id> <EventName>
 ```
 
 ---

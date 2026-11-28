@@ -25,7 +25,7 @@
 
 // Firmware glue for the kawaii style: picks the mood for the current
 // animation, feeds speech, and draws the frame. The face itself lives in
-// kawaii/ (see kawaii/README.md).
+// kawaii/ (see docs/firmware.md, "Kawaii eye style").
 
 namespace {
 

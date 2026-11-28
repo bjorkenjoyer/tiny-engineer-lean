@@ -30,6 +30,6 @@ Pick a path. Depth lives in the linked pages.
 | **Contribute** | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | **Share a finished build** | [Show and tell](https://github.com/jamro/tiny-engineer/discussions/categories/show-and-tell) — [how to post](../CONTRIBUTING.md#share-your-build) |
 
-Also: [robot-movement.md](robot-movement.md) (servo axes and safe ranges); optional [screen-lock.md](screen-lock.md) (sleep/wake on screen lock, Linux and Windows); OLED eye styles / avoid I2S underrun when adding a face: [`src/display/eyes/styles/README.md`](../src/display/eyes/styles/README.md).
+Also: [robot-movement.md](robot-movement.md) (servo axes and safe ranges); optional [screen-lock.md](screen-lock.md) (sleep/wake on screen lock, Linux and Windows); OLED eye styles / avoid I2S underrun when adding a face: [`src/display/eyes/styles/README.md`](firmware.md#oled-eye-styles).
 
 **Source of truth:** pin constants in firmware (`include/pins.h`); electrical detail in `docs/hardware/`; HTTP shapes in [api.md](api.md). Overall build order: [getting-started.md](getting-started.md).

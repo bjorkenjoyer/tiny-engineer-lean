@@ -15,9 +15,9 @@ python3 scripts/test_audio_pack.py
 
 ## OLED expressions
 
-The optional [expression library](../lib/TinyEngineerExpressions/README.md) has deterministic asset checks and native renderer tests. These checks require Node 18+ and PlatformIO; they do not access hardware. On the robot, enable those faces with Config / `eyes_style=kaomoji` (default remains `classic`).
+The optional [expression library](firmware.md#expressions-library) has deterministic asset checks and native renderer tests. These checks require Node 18+ and PlatformIO; they do not access hardware. On the robot, enable those faces with Config / `eyes_style=kaomoji` (default remains `classic`).
 
-Adding a procedural `eyes_style` (not only kaomoji assets): keep the OLED `draw` cheap so welcome/attention audio does not underrun — [Keep audio fed](../src/display/eyes/styles/README.md#keep-audio-fed-i2s-underrun).
+Adding a procedural `eyes_style` (not only kaomoji assets): keep the OLED `draw` cheap so welcome/attention audio does not underrun — [Keep audio fed](firmware.md#keep-audio-fed-i2s-underrun).
 
 ```bash
 node scripts/expressions/generate.js --check
@@ -26,7 +26,7 @@ pio test -e native
 pio run -e expression-demo
 ```
 
-The `expression-demo` environment builds a separate OLED-only application without changing the default robot build. For a later expression-demo bench test, follow the [wiring and upload notes](../lib/TinyEngineerExpressions/README.md#standalone-oled-demo), leave the separate servo supply off, and observe all 16 faces through a complete 48-second cycle. Report physical display results separately from host tests and compilation.
+The `expression-demo` environment builds a separate OLED-only application without changing the default robot build. For a later expression-demo bench test, follow the [wiring and upload notes](firmware.md#standalone-oled-demo), leave the separate servo supply off, and observe all 16 faces through a complete 48-second cycle. Report physical display results separately from host tests and compilation.
 
 ## Web UI
 

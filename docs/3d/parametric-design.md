@@ -157,7 +157,6 @@ For each selected servo the add-in applies that preset’s parameters, then expo
 * `{servo_id}/3mf/{name}.3mf` (if 3MF selected)
 * `{servo_id}/stl/{name}.stl` binary STL (if STL selected)
 * `{servo_id}/step/{name}.step` STEP CAD via File → Export (if STEP selected)
-* `{servo_id}/README.md` with that servo’s parameters from `servos.json`
 
 After the run, visibility and the design’s previous servo parameters are restored. A progress dialog stays up so Fusion can paint; Cancel stops after the current part.
 
