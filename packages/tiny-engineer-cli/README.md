@@ -51,4 +51,4 @@ A user/process `TINY_ENGINEER_TOKEN` is **not** sent as `Authorization: Bearer` 
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT — see [LICENSE](../../LICENSE).

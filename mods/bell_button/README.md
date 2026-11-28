@@ -31,4 +31,4 @@ Wire **GND** + one free ESP32 GPIO (default **GP20**), enable **Push button** in
 
 That rings `bell.wav` and runs the sleep-inertia wake as soon as you press. Full wiring, pin options, events, and a CLI `rules add` example: [assembly §7](assembly.md#7-seat-button-and-wire-it-to-the-esp32).
 
-CAD under `3d_models/` is [CERN-OHL-S-2.0](../../3d_models/LICENSE). This file is [MIT](../../LICENSE).
+CAD under `3d_models/` is [CERN-OHL-S-2.0](../../LICENSES/CERN-OHL-S-2.0.txt). This file is [MIT](../../LICENSE).

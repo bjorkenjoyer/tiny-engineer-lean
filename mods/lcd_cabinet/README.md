@@ -57,4 +57,4 @@ tiny-engineer ext lcd1602 text set --line1="CLAUDE BUDGET" --line2=85.67% --alig
 
 Call that `text set` at the end of a turn so the cabinet tracks the remaining budget. Clear the screen with `tiny-engineer ext lcd1602 text clear`.
 
-CAD under `3d_models/` is [CERN-OHL-S-2.0](../../3d_models/LICENSE). This file is [MIT](../../LICENSE).
+CAD under `3d_models/` is [CERN-OHL-S-2.0](../../LICENSES/CERN-OHL-S-2.0.txt). This file is [MIT](../../LICENSE).

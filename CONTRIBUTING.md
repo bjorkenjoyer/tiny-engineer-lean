@@ -23,13 +23,13 @@ Opening a PR licenses your change under the license of the files you touch. No C
 
 | What | License |
 | --- | --- |
-| Firmware, packages, scripts, docs | [MIT](LICENSE) — see [LICENSING.md](LICENSING.md) |
-| `3d_models/cad/`, `3d_models/parts/` | [CERN-OHL-S-2.0](3d_models/LICENSE) |
-| `mods/*/3d_models/cad/`, `mods/*/3d_models/parts/` | [CERN-OHL-S-2.0](3d_models/LICENSE) |
+| Firmware, packages, scripts, docs | [MIT](LICENSE) — see [LICENSES/README.md](LICENSES/README.md) |
+| `3d_models/cad/`, `3d_models/parts/` | [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt) |
+| `mods/*/3d_models/cad/`, `mods/*/3d_models/parts/` | [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt) |
 
 If you modify the hardware designs and distribute Products based on them, CERN-OHL-S-2.0 requires you to make the Complete Source available under the same license. Keep [3d_models/NOTICE](3d_models/NOTICE) Source Location accurate for the revision you ship. For a mod product, the Source Location is that mod’s `3d_models` tree ([mods/README.md](mods/README.md)).
 
-The **Tiny Engineer** name, logo, and [`3d_models/parts/sg90/3mf/AiEmblem.3mf`](3d_models/parts/sg90/3mf/AiEmblem.3mf) are **not** licensed. Factual “based on Tiny Engineer” is fine. Do not imply an official product. Details: [TRADEMARK.md](TRADEMARK.md).
+The **Tiny Engineer** name, logo, and [`3d_models/parts/sg90/3mf/AiEmblem.3mf`](3d_models/parts/sg90/3mf/AiEmblem.3mf) are **not** licensed. Factual “based on Tiny Engineer” is fine. Do not imply an official product. Details: [LICENSES/README.md](LICENSES/README.md#trademarks).
 
 New hardware paths need a matching `[[annotations]]` block in [REUSE.toml](REUSE.toml).
 

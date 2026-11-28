@@ -78,6 +78,6 @@ Details: [Integrations](docs/integration.md) · [HTTP API](docs/api.md) · [USB 
 ## License
 
 - **Software** (firmware, integrations, scripts, documentation) — [MIT](LICENSE)
-- **Hardware designs** (CAD source and printables in [`3d_models/`](3d_models/) and under [`mods/*/3d_models/`](mods/)) — [CERN-OHL-S-2.0](3d_models/LICENSE)
+- **Hardware designs** (CAD source and printables in [`3d_models/`](3d_models/) and under [`mods/*/3d_models/`](mods/)) — [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt)
 
-See [LICENSING.md](LICENSING.md) for scope and effective date. The **Tiny Engineer** name and logo are not licensed - see [TRADEMARK.md](TRADEMARK.md).
+See [LICENSES/README.md](LICENSES/README.md) for scope, Source Location and the trademark policy.

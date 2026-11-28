@@ -102,8 +102,8 @@ Return to the build checklist: [docs/getting-started.md](../docs/getting-started
 
 ## License
 
-CAD source (`.f3d`) in [`cad/`](cad/) and printable parts (`.3mf`) in [`parts/`](parts/) are licensed under [CERN-OHL-S-2.0](LICENSE). See [NOTICE](NOTICE) for copyright, Source Location, and product notice requirements.
+CAD source (`.f3d`) in [`cad/`](cad/) and printable parts (`.3mf`) in [`parts/`](parts/) are licensed under [CERN-OHL-S-2.0](../LICENSES/CERN-OHL-S-2.0.txt). See [NOTICE](NOTICE) for copyright, Source Location, and product notice requirements.
 
-Commercial use is allowed. If you modify and distribute Products based on these designs, reciprocal provisions require sharing your Complete Source under the same license. This documentation file is software documentation and remains under the MIT License — see [LICENSING.md](../LICENSING.md).
+Commercial use is allowed. If you modify and distribute Products based on these designs, reciprocal provisions require sharing your Complete Source under the same license. This documentation file is software documentation and remains under the MIT License — see [LICENSES/README.md](../LICENSES/README.md).
 
-The **Tiny Engineer** name and logo are not licensed — see [TRADEMARK.md](../TRADEMARK.md).
+The **Tiny Engineer** name and logo are not licensed — see [LICENSES/README.md](../LICENSES/README.md#trademarks).

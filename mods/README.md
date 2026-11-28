@@ -45,7 +45,7 @@ Design, timeline, `PRINT_LAYOUT`, export, and checklist: [docs/3d/adding-parts.m
 
 ## License
 
-CAD and manufacturing exports under `mods/<mod_name>/3d_models/{cad,parts}/` are [CERN-OHL-S-2.0](../3d_models/LICENSE). See [NOTICE](../3d_models/NOTICE) for warranty and product-notice requirements.
+CAD and manufacturing exports under `mods/<mod_name>/3d_models/{cad,parts}/` are [CERN-OHL-S-2.0](../LICENSES/CERN-OHL-S-2.0.txt). See [NOTICE](../3d_models/NOTICE) for warranty and product-notice requirements.
 
 When you distribute a Product based on a mod, cite that licence and use the mod’s own `3d_models` tree as the Source Location (for example `https://github.com/jamro/tiny-engineer/tree/main/mods/lcd_cabinet/3d_models`).
 

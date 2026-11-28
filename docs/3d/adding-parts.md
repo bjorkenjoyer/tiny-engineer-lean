@@ -101,8 +101,8 @@ Commit both the updated `.f3d` and the exported meshes/STEP for the affected ser
 After the CAD and exports land:
 
 - **Docs sync** — new stock part → parts table in [`3d_models/README.md`](../../3d_models/README.md); join-order change → [assembly.md](assembly.md).
-- **Trademark** — do not replace or repurpose `AiEmblem` as branding. See [TRADEMARK.md](../../TRADEMARK.md).
-- **License** — stock `cad/` and `parts/`, and mod geometry under `mods/<mod_name>/3d_models/{cad,parts}/`, are [CERN-OHL-S-2.0](../../3d_models/LICENSE). When distributing Products based on these designs, keep Source Location accurate per [`3d_models/NOTICE`](../../3d_models/NOTICE). For a mod, the Source Location is that mod’s `3d_models` tree.
+- **Trademark** — do not replace or repurpose `AiEmblem` as branding. See [trademark policy](../../LICENSES/README.md#trademarks).
+- **License** — stock `cad/` and `parts/`, and mod geometry under `mods/<mod_name>/3d_models/{cad,parts}/`, are [CERN-OHL-S-2.0](../../LICENSES/CERN-OHL-S-2.0.txt). When distributing Products based on these designs, keep Source Location accurate per [`3d_models/NOTICE`](../../3d_models/NOTICE). For a mod, the Source Location is that mod’s `3d_models` tree.
 
 ## Optional mods
 
@@ -119,7 +119,7 @@ mods/<mod_name>/
   ...           # anything that is not a model
 ```
 
-Mirror stock `3d_models` inside the mod (`cad` + `parts`). Keep CERN-OHL-S licensing consistent with [`3d_models/LICENSE`](../../3d_models/LICENSE) when you distribute Products based on these designs. Each mod may include a short `README.md` describing what it fits and which `parts/{servo_id}/` folders were exported.
+Mirror stock `3d_models` inside the mod (`cad` + `parts`). Keep CERN-OHL-S licensing consistent with [CERN-OHL-S-2.0](../../LICENSES/CERN-OHL-S-2.0.txt) when you distribute Products based on these designs. Each mod may include a short `README.md` describing what it fits and which `parts/{servo_id}/` folders were exported.
 
 Commit and PR title: `type(mods): summary` — name the mod in the summary. `feat(mods)` / `fix(mods)` do not version the stock CAD revision. Promoting a mod into stock `cad/` and `parts/` is `feat(cad)`. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
@@ -150,5 +150,5 @@ Commit and PR title: `type(mods): summary` — name the mod in the summary. `fea
 | Print / part inventory | [`3d_models/README.md`](../../3d_models/README.md) |
 | Optional mods folder | [`mods/README.md`](../../mods/README.md) |
 | Mechanical assembly | [assembly.md](assembly.md) |
-| Trademark | [TRADEMARK.md](../../TRADEMARK.md) |
+| Trademark | [trademark policy](../../LICENSES/README.md#trademarks) |
 | Contribute / licenses | [CONTRIBUTING.md](../../CONTRIBUTING.md) |

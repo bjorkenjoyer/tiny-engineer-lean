@@ -12,7 +12,6 @@
   "files": [
     "bin",
     "src",
-    "LICENSE",
     "README.md"
   ],
   "engines": {
