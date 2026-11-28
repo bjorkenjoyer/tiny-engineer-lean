@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Screen lock -> robot `sleep`, unlock -> `wakeup` (Linux, GNOME or KDE).
+# Listens for the session bus ActiveChanged signal and runs `tiny-engineer anim`,
+# which uses the transport (Wi-Fi or USB serial) saved by `tiny-engineer setup`.
+# Setup and service install: docs/screen-lock.md
+set -u
+
+# Command that runs the CLI. Override in the systemd unit if you do not use npx.
+TE_CMD=${TE_CMD:-"npx -y tiny-engineer"}
+TE_TIMEOUT=${TE_TIMEOUT:-60}
+
+send() {
+  # TE_CMD is split into words on purpose (command plus its arguments).
+  # shellcheck disable=SC2086
+  if timeout "$TE_TIMEOUT" $TE_CMD anim "$1" >/dev/null 2>&1; then
+    echo "tiny-engineer anim $1"
+  else
+    echo "tiny-engineer anim $1 failed (robot off or not reachable?)" >&2
+  fi
+}
+
+last=""
+dbus-monitor --session \
+  "type='signal',interface='org.gnome.ScreenSaver',member='ActiveChanged'" \
+  "type='signal',interface='org.freedesktop.ScreenSaver',member='ActiveChanged'" |
+  while read -r line; do
+    case "$line" in
+      "boolean true") state=sleep ;;
+      "boolean false") state=wakeup ;;
+      *) continue ;;
+    esac
+    # Some desktops send the signal on both interfaces; act once per change.
+    [ "$state" = "$last" ] && continue
+    last=$state
+    send "$state"
+  done

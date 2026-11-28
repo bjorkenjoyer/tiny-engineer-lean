@@ -244,4 +244,4 @@ Full route list (tests, servo, web UI, `/play`): [`api.md`](api.md).
 
 ## Optional extras
 
-Same `POST /anim` API. On macOS you can run a small host helper that POSTs `sleep` / `wakeup` when the screen locks or unlocks: [`macos-lock-unlock.md`](macos-lock-unlock.md). The robot does not need it.
+Sleep / wake with your screen: on Linux and Windows a small host helper runs `tiny-engineer anim sleep` when the screen locks and `wakeup` when it unlocks: [`screen-lock.md`](screen-lock.md). The robot does not need it.
