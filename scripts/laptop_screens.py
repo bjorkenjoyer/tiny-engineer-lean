@@ -39,7 +39,7 @@ WEB_DIR = ROOT / "web" / "screens"
 
 PT_PER_MM = 72 / 25.4
 A4_MM = (210.0, 297.0)
-PRESET_ORDER = ["sg90", "fs0307", "es9051", "hd1370a"]  # docs order; others follow
+PRESET_ORDER = ["sg90"]  # docs order; others follow
 
 
 class ScreensError(Exception):

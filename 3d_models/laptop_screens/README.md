@@ -1,14 +1,14 @@
 # Laptop screen inserts
 
-Paper inserts that turn the plain black `LaptopScreen` into a terminal, an IDE, an agent chat, a crash dump, a retro computer, an ELIZA-style chat, a Tiny Engineer splash, a rubber duck, a Linux boot with Tux, pixel aliens, a blocky green neighbour or a red-eyed TE-9000 console. The pop-culture ones are original drawings in the spirit of the classics, not copies; Tux is credited to Larry Ewing, as he asks. No electronics: print, cut, slide into the lid. Inspired by a [community build](https://github.com/jamro/tiny-engineer/discussions/13#discussioncomment-18741594) that used a printed ELIZA screenshot behind clear PET.
+A paper insert that turns the plain black `LaptopScreen` into a terminal showing `pio run` build output. No electronics: print, cut, slide into the lid. Inspired by a [community build](https://github.com/jamro/tiny-engineer/discussions/13#discussioncomment-18741594) that used a printed ELIZA screenshot behind clear PET.
 
-**Print:** one PDF per servo preset — download the one matching the folder you printed from [`parts/`](../parts/):
+**Print:** the PDF for the SG90 parts in [`parts/sg90/`](../parts/sg90/):
 
 | Preset | PDF |
 | --- | --- |
 | `sg90` | [`laptop-screens-sg90.pdf`](laptop-screens-sg90.pdf) |
 
-Each is A4 with one page per print style, every design on each:
+It is A4 with one page per print style, the design repeated to fill each page:
 
 - **Printed background** — each design on its own dark (or light) background. Most ink.
 - **No background, colour text** — only the text prints; each colour keeps its hue but is darkened so it reads on pale paper.
@@ -47,8 +47,6 @@ Measured from the exported meshes (`LaptopScreen.stl` for the insert, the lid po
 ## Make your own
 
 **[Laptop screen generator](https://jamro.github.io/tiny-engineer/screens/)** — in the browser, nothing to install. Pick your servo preset, then either type a screen (or edit one of the stock designs, colours included) or drop in a screenshot, which is cropped to the visible window. It previews the insert at real proportions and downloads an A4 PDF of copies with the same scale check. Images stay in your browser.
-
-No internet? Cut out the **Blank template** and draw on it or glue a print inside the dashed line, using the sizes above.
 
 ## Add or edit a screen
 
