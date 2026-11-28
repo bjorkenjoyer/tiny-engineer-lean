@@ -1,48 +1,10 @@
 # Flash firmware
 
-Flash **after connect, before assembly**. Overview order: [getting-started.md](getting-started.md). Centering (Move all to 90°) happens on the desk with the main control board; do not finish the Wi-Fi wizard until [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi).
+Flash **after connect, before assembly**. Overview order: [getting-started.md](getting-started.md). Centering (Move all to 90°) happens on the desk with the wired harness; do not finish the Wi-Fi wizard until [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi).
 
 Physical module is a **Waveshare ESP32-C3-Zero**.
 
-## Web flash (default)
-
-Stock firmware from the browser — no toolchain install, no repo clone.
-
-1. Open **[jamro.github.io/tiny-engineer/flash/](https://jamro.github.io/tiny-engineer/flash/)** in **Chrome or Edge**.
-2. Follow the on-page **Prepare the board** guide first (seat the ESP32 on the main board using the USB mark; plug the data cable into the **board** USB-C, not the module).
-3. Use a USB-C **data** cable (charge-only cables fail).
-4. Pick a release (latest is fine) → **Connect & install**.
-
-The stock image includes app firmware and LittleFS (WAV audio). The site ships each release’s images; older tags keep their own partition layout.
-
-### Done when (web path)
-
-Flash with the ESP32-C3-Zero **seated on the main control board** (PCA9685 present). A bare module alone is not enough for these checks.
-
-- Onboard RGB is **dim green** during init (not a repeating red blink).
-- Setup AP `TinyEngineer-XXXX` appears; open `http://192.168.4.1/config`, choose **Assembly support**, press **Move all to 90°** (servos move).
-
-Fatal init hangs and blinks the RGB **red**. Count flashes before the long gap:
-
-| Blinks | Meaning |
-| --- | --- |
-| 1 | PCA9685 not found on I2C `0x40` — ESP32 not on main board, or wiring / address |
-| 2 | MAX98357A / I2S init failed |
-
-Details: [hardware/testing.md — boot-failure blink codes](hardware/testing.md#boot-failure-blink-codes).
-
-### If something looks wrong
-
-- **Bare ESP32-C3-Zero only:** the installer can still succeed. Firmware then halts looking for the PCA9685 (1 blink, ~3 s gap). No `TinyEngineer-XXXX` Wi‑Fi until the module is on the main board. That is expected, not a bad flash.
-- **Serial monitor:** older builds may print Preferences `NOT_FOUND` on first boot (empty settings). That is not a failed flash. With `serial_log` off (default), most boot lines stay quiet. A fatal halt always prints `HALT: …` and `LED blinks: N` — see [boot-failure blink codes](hardware/testing.md#boot-failure-blink-codes).
-
-**Stop here.** Do not complete the setup wizard (home Wi-Fi, ranges, OLED, LED, speaker) until the robot is assembled — [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi). Then return to [getting-started](getting-started.md) and assemble.
-
----
-
-## Advanced: PlatformIO
-
-Use this path only if you **build from source**, flash an [audio mod](../mods/README.md), use **OTA**, or need a **serial** monitor. Not required for a stock first flash.
+## PlatformIO
 
 Firmware is Arduino on [PlatformIO](https://platformio.org/) ([pioarduino](https://github.com/pioarduino/platform-espressif32) / Arduino-ESP32 3.x). Board and baud live in `platformio.ini`. PlatformIO `board = esp32-c3-devkitm-1` is a **build target name**, not a different board.
 
@@ -51,7 +13,7 @@ Firmware is Arduino on [PlatformIO](https://platformio.org/) ([pioarduino](https
 1. Install [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation.html) (or the PlatformIO IDE extension).
    Also install [Node.js](https://nodejs.org/) 20.19+ on 20.x, or 22.12+: `pio run` builds the web UI in [`ui/`](../ui/) with npm and embeds it in the firmware.
 2. Use a USB-C **data** cable. Charge-only cables fail upload and serial.
-3. Plug the data cable into the **main control board USB-C** once the ESP32 is seated on its headers. Advanced breakout build: use the Adafruit 5993, or the C3-Zero onboard USB-C before that breakout is wired — [hardware/wiring.md](hardware/wiring.md).
+3. Plug the data cable into the **Adafruit 5993** USB-C once its D+/D− are wired, or the C3-Zero onboard USB-C before that — [hardware/electronics.md → Wiring](hardware/electronics.md#wiring).
 
 ### Build, upload, serial
 
@@ -82,25 +44,44 @@ Pick the entry whose hardware ID shows Espressif's `VID:PID=303A:1001` (the
 ESP32-C3's native USB) or your board's USB-serial bridge — `pio device list`
 also lists Bluetooth serial ports, which are not the board.
 
-### Download release binaries
+### Done when
 
-Tagged releases publish stock bins on [GitHub Releases](https://github.com/jamro/tiny-engineer/releases). Offsets are defined per release in that tag’s `partitions.csv` and copied into `manifest.json` by [`.github/workflows/release.yml`](../.github/workflows/release.yml). On current `main`:
+Flash with the ESP32-C3-Zero **wired to the harness** (PCA9685 present). A bare module alone is not enough for these checks.
 
-| Asset | Flash offset |
+- Onboard RGB is **dim green** during init (not a repeating red blink).
+- Setup AP `TinyEngineer-XXXX` appears; open `http://192.168.4.1/config`, choose **Assembly support**, press **Move all to 90°** (servos move).
+- With `pio device monitor`: a normal boot (`TINY ENGINEER` … `PCA9685 found` … no hang). Preferences / empty NVS messages are not a flash failure.
+
+Fatal init hangs and blinks the RGB **red**. Count flashes before the long gap:
+
+| Blinks | Meaning |
 | --- | --- |
-| `tiny-engineer-<tag>-bootloader.bin` | `0x0` |
-| `tiny-engineer-<tag>-partitions.bin` | `0x8000` |
-| `tiny-engineer-<tag>-firmware.bin` | `0x10000` (`app0`) |
-| `tiny-engineer-<tag>-littlefs.bin` | `0x220000` (`spiffs`) |
+| 1 | PCA9685 not found on I2C `0x40` — PCA9685 not wired, or wiring / address |
+| 2 | MAX98357A / I2S init failed |
 
-All **four** files are required for a clean first flash or web install. App + LittleFS alone is enough only when bootloader and partition table are already on the chip. Each `v*` Release also attaches `manifest.json` for the web flasher. CI attaches the same four bin paths as the `firmware-<sha>` Actions artifact on PR and `main` builds (90-day retention). Pages deploy mirrors those assets for the browser installer (see [Web flash](#web-flash-default)).
+Details: [testing.md — boot-failure blink codes](testing.md#boot-failure-blink-codes).
+
+### If something looks wrong
+
+- **Bare ESP32-C3-Zero only:** the upload can still succeed. Firmware then halts looking for the PCA9685 (1 blink, ~3 s gap). No `TinyEngineer-XXXX` Wi‑Fi until the module is wired to the PCA9685. That is expected, not a bad flash.
+- **Serial monitor:** older builds may print Preferences `NOT_FOUND` on first boot (empty settings). That is not a failed flash. With `serial_log` off (default), most boot lines stay quiet. A fatal halt always prints `HALT: …` and `LED blinks: N` — see [boot-failure blink codes](testing.md#boot-failure-blink-codes).
+
+**Stop here.** Do not complete the setup wizard (home Wi-Fi, ranges, OLED, LED, speaker) until the robot is assembled — [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi). Then return to [getting-started](getting-started.md) and assemble.
+
+### Firmware version
+
+Robot builds bake `git describe --tags --always --dirty` into `FW_VERSION` via [`scripts/firmware_version.py`](../scripts/firmware_version.py) (env `esp32-c3-devkitm-1` only). The string appears on the serial banner (when `serial_log` is on), in `GET /health` as `version`, and in the web UI.
+
+- Tagged release, clean tree: exact tag (`v0.1.0`)
+- Dev build: `v0.1.0-<n>-g<sha>` (optional `-dirty`)
+- No git metadata: `unknown`
 
 ### Audio mods
 
-Leave `custom_audio_mod` empty in [`platformio.ini`](../platformio.ini) for the stock clips in [`assets/`](../assets/). Set it to a mod folder name to overlay that mod's WAVs, then flash firmware and the filesystem together:
+Leave `custom_audio_mod` empty in [`platformio.ini`](../platformio.ini) for the stock clips in [`assets/`](firmware.md#audio-clips-and-logo). Set it to a mod folder name to overlay that mod's WAVs, then flash firmware and the filesystem together:
 
 ```ini
-custom_audio_mod = halloween
+custom_audio_mod = <mod_name>   ; folder under mods/ with an assets/ directory
 ```
 
 ```bash
@@ -140,25 +121,3 @@ An update is written to the inactive slot and booted once; it becomes permanent 
 A filesystem update that fails midway reboots the robot; re-run `pio run -e ota -t otafs` or fall back to `pio run -e ota -t uploadfs` over USB.
 
 Partition changes, including a switch back to the default build, cannot be applied over the air. Flash those with `pio run -t upload` over USB.
-
-### Backfill a historical release (e.g. `v0.1.0`)
-
-Tagged releases created before the release workflow can be made flashable later.
-
-1. Build the four bins from **that tag’s commit** (`git switch --detach <tag>`, then `pio run` and `pio run -t buildfs`).
-2. Write a `manifest.json` (ESP Web Tools schema, `chipFamily: "ESP32-C3"`) whose `parts` point at  
-   `https://github.com/jamro/tiny-engineer/releases/download/<tag>/tiny-engineer-<tag>-{bootloader,partitions,firmware,littlefs}.bin`  
-   with offsets from **that tag’s** [`partitions.csv`](../partitions.csv) (plus bootloader `0x0`, partition table `0x8000`).  
-   Example for `v0.1.0` (dual-OTA layout on that tag): LittleFS / `spiffs` at **`0x2B0000`** (`2818048`), not the current `main` offset.
-3. Upload the four bins and `manifest.json` (exact asset name) to that Release (`gh release upload` or the GitHub UI).
-4. Redeploy Pages (**Actions → Pages → Run workflow**, or push a `web/**` change, or edit/publish a Release). The catalog script mirrors the new assets; then reload `/flash/`.
-
-Do **not** reuse current-`main` offsets for an old tag.
-
-### Done when (PlatformIO path)
-
-Same checks as [Done when (web path)](#done-when-web-path) (ESP32 on the main board). With serial:
-
-- Monitor shows a normal boot (`TINY ENGINEER` … `PCA9685 found` … no hang). Preferences / empty NVS messages are not a flash failure.
-- Onboard RGB is **dim green** during init
-- One servo moves via **Move all to 90°** or `POST /test/servo`

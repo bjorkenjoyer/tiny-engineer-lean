@@ -126,47 +126,19 @@ class AudioPackTests(unittest.TestCase):
             pack_audio(self.assets, self.dest, 1024)
 
     def test_mod_name_is_one_segment(self):
-        validate_mod_name("halloween")
+        validate_mod_name("my_mod")
         with self.assertRaises(AudioPackError):
             validate_mod_name("../assets")
         with self.assertRaises(AudioPackError):
-            validate_mod_name("Halloween")
+            validate_mod_name("My_Mod")
 
-    def test_halloween_overlay_fits_partition(self):
-        dest = self.root / "halloween-data"
-        dest.mkdir()
-        pack_audio(
-            ROOT / "assets",
-            dest,
-            spiffs_size_bytes(ROOT / "partitions.csv"),
-            ROOT / "mods" / "halloween" / "assets",
-        )
-        for name in STOCK_WAVS:
-            self.assertTrue((dest / name).is_file(), name)
-        self.assertPackedFrom(
-            dest / "bell.wav",
-            ROOT / "assets" / "bell.wav",
-        )
-        self.assertPackedFrom(
-            dest / "dead.wav",
-            ROOT / "assets" / "dead.wav",
-        )
-        for clip in ("welcome", "attention", "error", "abort"):
-            self.assertPackedFrom(
-                dest / f"{clip}.wav",
-                ROOT / "mods" / "halloween" / "assets" / f"{clip}.wav",
-            )
-            self.assertTrue((dest / f"{clip}.cue").is_file())
-        self.assertFalse((dest / "bell.cue").exists())
-        self.assertFalse((dest / "dead.cue").exists())
-
-    def test_halloween_overlay_fits_ota_partition(self):
-        pack_audio(
-            ROOT / "assets",
-            self.dest,
-            spiffs_size_bytes(ROOT / "partitions_ota.csv"),
-            ROOT / "mods" / "halloween" / "assets",
-        )
+    def test_stock_assets_fit_partitions(self):
+        for table in ("partitions.csv", "partitions_ota.csv"):
+            dest = self.root / table
+            dest.mkdir()
+            pack_audio(ROOT / "assets", dest, spiffs_size_bytes(ROOT / table))
+            for name in STOCK_WAVS:
+                self.assertTrue((dest / name).is_file(), f"{table}: {name}")
 
     def test_stock_wav_at_packed_rate_fails(self):
         write_wav(self.assets / "bell.wav", 500, rate=22050)

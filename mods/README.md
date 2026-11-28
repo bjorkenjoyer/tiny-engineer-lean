@@ -1,6 +1,6 @@
 # Mods
 
-Optional add-ons for Tiny Engineer. Stock robot parts live in [`3d_models/`](../3d_models/).
+Optional add-ons for Tiny Engineer. Stock robot parts live in [`3d_models/`](../3d_models/). Each mod is documented in a section of this file.
 
 A mod can hold models and anything else (notes, images, firmware snippets). Printable geometry and Fusion source stay under that mod’s `3d_models/` folder.
 
@@ -8,20 +8,19 @@ A mod can hold models and anything else (notes, images, firmware snippets). Prin
 
 ```text
 mods/<mod_name>/
-  README.md              # optional: what it is, non-model notes
   3d_models/
     cad/                 # Fusion source, when the mod has one
     parts/{servo_id}/    # exports; same idea as 3d_models/parts/
   ...                    # anything that is not a model
 ```
 
-`parts/{servo_id}/` mirrors stock: `3mf/`, `stl/`, and `step/`. Example: [`halloween/`](halloween/).
+`parts/{servo_id}/` mirrors stock: `3mf/`, `stl/`, and `step/`.
 
 ## Audio
 
-Optional speaker replacements live in `mods/<mod_name>/assets/`. Format matches stock: **44100 Hz, mono, 16-bit PCM**; the build downsamples to 22050 Hz. Firmware still plays `/welcome.wav` and the other root names. The build overlay copies stock [`assets/`](../assets/) first, then overwrites any basename the mod ships. A missing file stays the stock clip.
+Optional speaker replacements live in `mods/<mod_name>/assets/`. Format matches stock: **44100 Hz, mono, 16-bit PCM**; the build downsamples to 22050 Hz. Firmware still plays `/welcome.wav` and the other root names. The build overlay copies stock [`assets/`](../docs/firmware.md#audio-clips-and-logo) first, then overwrites any basename the mod ships. A missing file stays the stock clip.
 
-Stock image (no mod): **[Web flash](https://jamro.github.io/tiny-engineer/flash/)**. Audio mods need PlatformIO: set `custom_audio_mod = halloween` in [`platformio.ini`](../platformio.ini), then `pio run -t upload`. Empty option keeps stock. Details: [docs/flash.md](../docs/flash.md) (Advanced: PlatformIO).
+Audio mods: set `custom_audio_mod = <mod_name>` in [`platformio.ini`](../platformio.ini), then `pio run -t upload`. Empty option keeps stock. Details: [docs/flash.md](../docs/flash.md#audio-mods).
 
 Clips with phrase marks (`welcome`, `attention`, `error`, `abort`, `dead`) need a sibling `.cue` next to the replacement WAV. `bell` has no marks. A cue without its WAV is rejected. Lines are `key=ms` (`#` comments allowed). `end_ms` must be within 200 ms of the WAV duration, phases must increase, and a blink must sit inside its window. The pack step checks this before the image is built.
 
@@ -37,16 +36,16 @@ Firmware loads `/welcome.cue` (and the other clip names) from LittleFS at boot. 
 
 ## Workflow
 
-Design, timeline, `PRINT_LAYOUT`, export, and checklist: [docs/3d/adding-parts.md](../docs/3d/adding-parts.md).
+Design, timeline, `PRINT_LAYOUT`, export, and checklist: [docs/3d/cad.md → Adding parts to the CAD](../docs/3d/cad.md#adding-parts-to-the-cad).
 
 ## Commits
 
-`type(mods): summary`. Name the mod in the summary (`feat(mods): add desk clamp`). One scope for every mod. `feat(mods)` / `fix(mods)` do not version the stock CAD revision. Moving a mod into stock [`3d_models/cad/`](../3d_models/cad/) and [`3d_models/parts/`](../3d_models/parts/) is `feat(cad)`. Full rules: [CONTRIBUTING.md](../CONTRIBUTING.md).
+`type(mods): summary`. Name the mod in the summary (`feat(mods): add desk clamp`). One scope for every mod. `feat(mods)` / `fix(mods)` do not version the stock CAD revision. Moving a mod into stock [`3d_models/cad/`](../3d_models/cad/) and [`3d_models/parts/`](../3d_models/parts/) is `feat(cad)`. Full rules: [CLAUDE.md → Commits](../CLAUDE.md#commits).
 
 ## License
 
-CAD and manufacturing exports under `mods/<mod_name>/3d_models/{cad,parts}/` are [CERN-OHL-S-2.0](../3d_models/LICENSE). See [NOTICE](../3d_models/NOTICE) for warranty and product-notice requirements.
+CAD and manufacturing exports under `mods/<mod_name>/3d_models/{cad,parts}/` are [CERN-OHL-S-2.0](../LICENSES/CERN-OHL-S-2.0.txt). See [NOTICE](../3d_models/NOTICE) for warranty and product-notice requirements.
 
-When you distribute a Product based on a mod, cite that licence and use the mod’s own `3d_models` tree as the Source Location (for example `https://github.com/jamro/tiny-engineer/tree/main/mods/halloween/3d_models`).
+When you distribute a Product based on a mod, cite that licence and use the mod’s own `3d_models` tree as the Source Location.
 
 This README and other files beside `3d_models/` are documentation under the [MIT License](../LICENSE).

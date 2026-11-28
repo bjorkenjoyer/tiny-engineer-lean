@@ -11,9 +11,7 @@
   },
   "files": [
     "bin",
-    "src",
-    "LICENSE",
-    "README.md"
+    "src"
   ],
   "engines": {
     "node": ">=18"
@@ -23,9 +21,7 @@
     "robot",
     "hooks",
     "cli",
-    "cursor",
-    "claude-code",
-    "antigravity"
+    "claude-code"
   ],
   "repository": {
     "type": "git",

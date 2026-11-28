@@ -10,13 +10,13 @@ Optional auth: when an `access_token` is configured in settings, all JSON API ro
 
 When the robot is not yet provisioned (no connection mode chosen), control APIs (`/anim`, `/test/*`, `/play`) return **503** `{"ok":false,"error":"not provisioned"}`. Setup routes (`/`, `/config`, `/auth`, `/health`, `/settings`, `/setup/servo`, `/setup/led`, `/setup/audio`, `/setup/oled`, `/servos/park`) stay available on the setup AP. Connection mode is `wifi` or `usb` (`link_mode` in settings/auth/health). USB-only mode disables Wi‑Fi station and the HTTP API after reboot; control then uses the USB serial protocol ([serial.md](serial.md)).
 
-If boot WiFi credentials are missing, the device opens setup AP mode (`TinyEngineer-XXXX`) and serves a five-step setup wizard at `/config` (servo hub: guided calibration including a final "face me" pose, or skip / assembly centering — skip skips face me too — then OLED orientation, RGB LED, speaker test, then connection). If saved credentials fail, it reopens setup AP mode. The setup AP acts as a captive portal: DHCP sends the portal URL (option 114) and DNS answers every name with the AP IP, so a phone that joins the network opens the wizard on its own. Hardware tests: [`docs/hardware/testing.md`](hardware/testing.md). How to wire this API into AI tools: [`integration.md`](integration.md).
+If boot WiFi credentials are missing, the device opens setup AP mode (`TinyEngineer-XXXX`) and serves a five-step setup wizard at `/config` (servo hub: guided calibration including a final "face me" pose, or skip / assembly centering — skip skips face me too — then OLED orientation, RGB LED, speaker test, then connection). If saved credentials fail, it reopens setup AP mode. The setup AP acts as a captive portal: DHCP sends the portal URL (option 114) and DNS answers every name with the AP IP, so a phone that joins the network opens the wizard on its own. Hardware tests: [`docs/testing.md` → Bench tests](testing.md#bench-tests). How to wire this API into AI tools: [`integration.md`](integration.md).
 
 Firmware answers mDNS A and AAAA (IPv6 link-local) so macOS does not wait 2–3s on a missing AAAA. If a client still pauses on the hostname, force IPv4 (`curl -4`). The IP on the OLED skips DNS entirely.
 
 ## Outbound events
 
-The default build does not emit events. The WebSocket and serial paths stay up so an extension or a mod can publish. The only built-in producer is the push-button extension, off until `push_button` is enabled. Mods such as the [bell button](../mods/bell_button/README.md) use that extension.
+The default build does not emit events. The WebSocket and serial paths stay up so an extension or a mod can publish. The only built-in producer is the push-button extension, off until `push_button` is enabled.
 
 Producers publish a versioned JSON envelope to every connected WebSocket client and as one serial `Evt` frame. REST stays inbound-only; WebSocket client payloads are ignored. There is no replay of past events. Binary WebSocket frames are reserved for later audio streaming and are not sent yet.
 
@@ -217,7 +217,7 @@ curl http://tiny-engineer.local/settings
 | `servo_maxs` | Per-joint safe maximum degrees (stock defaults **100, 100, 100, 100, 100**). Each max must be greater than the matching min |
 | `rgb_order` | Onboard WS2812 wire-byte order (`RGB`, `RBG`, `GRB`, `GBR`, `BRG`, `BGR`). Default **`GRB`**. Survives factory reset |
 | `oled_rotate_180` | OLED 180° rotation (`true` → `setRotation(2)`). Default **`false`**. Setup AP only. Survives factory reset |
-| `face_pose` | Optional "face me" pose `[head, neck, body]` in animation units (`-1` = saved min, `0` = mid, `1` = saved max) that points the robot at the user. `[]` = not set (default). When set, `talking` and `attention` rest and move around it; when not set, those animations keep their stock rests. Relative to the saved servo ranges, so check it again after a servo calibration. Survives factory reset. See [robot-movement.md](robot-movement.md#face-me) |
+| `face_pose` | Optional "face me" pose `[head, neck, body]` in animation units (`-1` = saved min, `0` = mid, `1` = saved max) that points the robot at the user. `[]` = not set (default). When set, `talking` and `attention` rest and move around it; when not set, those animations keep their stock rests. Relative to the saved servo ranges, so check it again after a servo calibration. Survives factory reset. See [servos.md → Face me](hardware/servos.md#face-me) |
 | `reboot_required` | `true` once the saved `hostname`, `loading` or WiFi networks differ from what this boot started with; those apply only after a reboot |
 
 ### `POST /settings`
@@ -447,7 +447,7 @@ curl -X POST http://tiny-engineer.local/test/screen
 
 ### `POST /test/movement`
 
-All five servos: per-joint mid → +0.5 → −0.5 → mid of the saved min/max (`runServoTest()`). Needs a strong 5 V supply — see [power.md](hardware/power.md).
+All five servos: per-joint mid → +0.5 → −0.5 → mid of the saved min/max (`runServoTest()`). Needs a strong 5 V supply — see [electronics.md → Power](hardware/electronics.md#power).
 
 ```bash
 curl -X POST http://tiny-engineer.local/test/movement
@@ -697,7 +697,7 @@ Wrong fields return **400** and do not move any servo:
 | `invalid index` | `index` missing, not an integer, or outside `0`–`4` |
 | `invalid angle` | `angle` missing, not a number, or outside `0`–`180` |
 
-Assembled robot: firmware clamps to the NVS min/max from setup (stock defaults in [robot-movement.md](robot-movement.md)); this route still accepts 0–180 and clamps. For unclamped assembly moves, use setup AP `POST /setup/servo`.
+Assembled robot: firmware clamps to the NVS min/max from setup (stock defaults in [servos.md → Robot layout and movement](hardware/servos.md#robot-layout-and-movement)); this route still accepts 0–180 and clamps. For unclamped assembly moves, use setup AP `POST /setup/servo`.
 
 ### `GET /anim`
 
@@ -745,7 +745,7 @@ curl -X POST "http://tiny-engineer.local/anim?name=none"
 
 Eye detail below for `eyes_style=classic` (default). With `eyes_style=cover`, the same sequences drive full-half bars ([Cover eyes](#cover-eyes)). With `eyes_style=dots`, the same sequences drive 12×12 circles ([Dots eyes](#dots-eyes)). With `eyes_style=kawaii`, the same sequences move and blink a kawaii face whose expression follows the animation and whose mouth says the voice clips ([Kawaii eyes](#kawaii-eyes)). With `eyes_style=evil`, the same sequences drive solid white scowling silhouettes ([Evil eyes](#evil-eyes)). With `eyes_style=kaomoji`, faces follow [Kaomoji eyes](#kaomoji-eyes) instead of procedural blinks, glances, flicker, or X eyes. Servo/audio behavior is the same for every style.
 
-Durations and quoted lines below are the stock clips in [`assets/`](../assets/). A filesystem built with `custom_audio_mod` can replace some of those WAVs. Phrase timing then follows that clip's `.cue` file on LittleFS (`/welcome.cue` and the same pattern for `attention`, `error`, `abort`, and `dead`). See [flash.md](flash.md).
+Durations and quoted lines below are the stock clips in [`assets/`](firmware.md#audio-clips-and-logo). A filesystem built with `custom_audio_mod` can replace some of those WAVs. Phrase timing then follows that clip's `.cue` file on LittleFS (`/welcome.cue` and the same pattern for `attention`, `error`, `abort`, and `dead`). See [flash.md](flash.md).
 
 | `name` | Behavior |
 | --- | --- |
@@ -898,6 +898,6 @@ Transitions take **1 s** with smooth fade in/out (pulse modes start immediately,
 
 Switching between animations that share the same color (e.g. `typing` → `reading`) does not restart a fade.
 
-Boot uses dim green `(0, 32, 0)` as a status indicator during init. After `ROBOT READY`, the LED fades to white if `welcome` runs (Wi-Fi OK) or off if idle. Fatal PCA9685 / I2S errors hang and blink the LED red (1 = PCA9685 missing, 2 = I2S failed) — not animation-driven. See [boot-failure blink codes](hardware/testing.md#boot-failure-blink-codes).
+Boot uses dim green `(0, 32, 0)` as a status indicator during init. After `ROBOT READY`, the LED fades to white if `welcome` runs (Wi-Fi OK) or off if idle. Fatal PCA9685 / I2S errors hang and blink the LED red (1 = PCA9685 missing, 2 = I2S failed) — not animation-driven. See [boot-failure blink codes](testing.md#boot-failure-blink-codes).
 
 `POST /test/led` runs a hardware colour cycle and then restores the current animation LED state.

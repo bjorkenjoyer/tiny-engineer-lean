@@ -9,7 +9,7 @@ preset under 3d_models/parts/ gets correctly sized inserts:
   it whose opening is the part of the insert you actually see.
 
 Screen designs are plain-text files in 3d_models/laptop_screens/screens/*.screen
-(format: 3d_models/laptop_screens/README.md). Standard library only.
+(format: 3d_models/README.md, "Laptop screen inserts"). Standard library only.
 
     python3 scripts/laptop_screens.py           # rewrite the PDFs
     python3 scripts/laptop_screens.py --check   # fail if a PDF is stale
@@ -35,11 +35,10 @@ def out_pdf(sid):
     return OUT_DIR / f"laptop-screens-{sid}.pdf"
 
 
-WEB_DIR = ROOT / "web" / "screens"
 
 PT_PER_MM = 72 / 25.4
 A4_MM = (210.0, 297.0)
-PRESET_ORDER = ["sg90", "fs0307", "es9051", "hd1370a"]  # docs order; others follow
+PRESET_ORDER = ["sg90"]  # docs order; others follow
 
 
 class ScreensError(Exception):
@@ -454,7 +453,6 @@ def write_pdf(pages, title):
 
 MARGIN = 12.0
 GAP_X = 4.0
-LABEL_H = 4.0
 GREY = (0.45, 0.45, 0.45)
 CUT = (0.6, 0.6, 0.6)
 TEXT_PAD = 0.6  # mm inside the window, on top of half the pocket slack
@@ -466,14 +464,7 @@ PAPER_DIM = (0.45, 0.45, 0.45)
 # mid-pastel paper (luminance 0.6), so text survives yellow, blue or pink stock.
 TINT_TEXT_LUM = 0.08
 TINT_DIM_LUM = 0.2
-MODES = {
-    "colour": ("Printed background",
-               "Background and text in colour; a black-only printer prints them as greys. Most ink."),
-    "tinted": ("No background, colour text",
-               "Colour printer. Only the text prints, darkened to read on pale paper; the paper shows through."),
-    "paper": ("No background, black text",
-              "Any printer. Only the text prints, in black and grey; the paper shows through. Least ink."),
-}
+MODES = ("colour", "tinted", "paper")  # printed background; no background, colour text; no background, black text
 INKS = {"colour": lambda rgb, meta: rgb, "tinted": tinted_ink, "paper": paper_ink}
 
 
@@ -509,76 +500,17 @@ def draw_insert(page, x, y, geo, screen, mode):
     page.rect(x, y, w, h, stroke=CUT, width=0.1)
 
 
-def draw_scale_check(page, x, y):
-    page.rect(x, y, 10, 10, stroke=(0, 0, 0), width=0.2)
-    page.text(x + 1.2, y + 5.8, "10 mm", 2.4, rgb=GREY)
-    rx = x + 16
-    page.line(rx, y + 10, rx + 50, y + 10, width=0.2)
-    for mm in range(51):
-        tick = 3.0 if mm % 10 == 0 else 2.0 if mm % 5 == 0 else 1.2
-        page.line(rx + mm, y + 10, rx + mm, y + 10 - tick, width=0.12)
-    for mm in range(0, 51, 10):
-        page.text(rx + mm - 0.8, y + 5.6, str(mm), 2.2, rgb=GREY)
-    page.text(rx + 53, y + 4.4, "Square must measure 10 x 10 mm and the ruler 50 mm.", 2.6)
-    page.text(rx + 53, y + 8.6, "If not, reprint at 100% / Actual size (scaling off).", 2.6)
-
-
-def preset_pages(sid, name, geo, screens, mode):
-    """One print style for one preset: every design at least once, spares fill the last page."""
-    pages, start = [], 0
-    while start < len(screens):
-        page, slots = preset_page(sid, name, geo, screens, mode, start)
-        pages.append(page)
-        start += slots
-    return pages
-
-
-def preset_page(sid, name, geo, screens, mode, start):
+def preset_page(geo, screens):
+    """One A4 page: each design once per print style, side by side, nothing else."""
     page = Page()
     w, h = geo["insert"]
-    wx, wy, ww, wh = geo["window"]
-    heading, use = MODES[mode]
-    y = MARGIN + 6
-    page.text(MARGIN, y, f"Tiny Engineer - laptop screen inserts: {heading}", 6.0, font="F3")
-    y += 7.5
-    page.text(MARGIN, y, f"Servo preset: {name}  ({sid})", 4.6, font="F3")
-    page.text(A4_MM[0] - MARGIN - 52, y, "Print one page that suits your printer.", 2.8, rgb=GREY)
-    y += 6
-    page.text(MARGIN, y, use, 2.8, font="F3")
-    y += 4.2
-    page.text(MARGIN, y, (f"Insert {w:.1f} x {h:.1f} mm (cut on the grey line). Visible window "
-                          f"{ww:.1f} x {wh:.1f} mm, {wx:.1f} mm from the left and {wy:.1f} mm from "
-                          f"the top edge."), 2.8)
-    y += 4.2
-    page.text(MARGIN, y, ("Slide the paper insert, then a same-size piece of clear PET, into the lid "
-                          "pocket in front of LaptopScreen."), 2.8)
-    y += 4
-    draw_scale_check(page, MARGIN, y)
-    y += 16
-
-    cols = max(1, int((A4_MM[0] - 2 * MARGIN + GAP_X) // (w + GAP_X)))
-    rows = max(1, int((A4_MM[1] - MARGIN - y) // (h + LABEL_H + 2)))
-    grid_w = cols * w + (cols - 1) * GAP_X
-    x0 = (A4_MM[0] - grid_w) / 2
-    for i in range(cols * rows):
-        screen = screens[(start + i) % len(screens)]
-        r, c = divmod(i, cols)
-        ix, iy = x0 + c * (w + GAP_X), y + r * (h + LABEL_H + 2)
-        draw_insert(page, ix, iy, geo, screen, mode)
-        page.text(ix, iy + h + 2.8, f"{sid} - {screen['meta']['title']}", 2.4, rgb=GREY)
-    return page, cols * rows
-
-
-def web_data(report):
-    """Sizes and stock designs for the web generator (web/screens/)."""
-    sizes = [{"id": sid, "name": name,
-              "insert": [round(v, 2) for v in geo["insert"]],
-              "window": [round(v, 2) for v in geo["window"]],
-              "slack": round(geo["slack"], 2)} for sid, name, geo in report]
-    designs = [{"file": f.name, "source": f.read_text(encoding="utf-8")}
-               for f in sorted(SCREENS_DIR.glob("*.screen"))]
-    dump = lambda data: (json.dumps(data, indent=2) + "\n").encode()
-    return {WEB_DIR / "presets.json": dump(sizes), WEB_DIR / "designs.json": dump(designs)}
+    row_w = len(MODES) * w + (len(MODES) - 1) * GAP_X
+    x0 = (A4_MM[0] - row_w) / 2
+    for r, screen in enumerate(screens):
+        y = MARGIN + r * (h + GAP_X)
+        for c, mode in enumerate(MODES):
+            draw_insert(page, x0 + c * (w + GAP_X), y, geo, screen, mode)
+    return page
 
 
 def build():
@@ -586,10 +518,8 @@ def build():
     outputs, report = {}, []
     for sid, name in presets():
         geo = measure_preset(PARTS / sid)
-        pages = [p for mode in MODES for p in preset_pages(sid, name, geo, screens, mode)]
-        outputs[out_pdf(sid)] = write_pdf(pages, f"Tiny Engineer laptop screen inserts ({sid})")
+        outputs[out_pdf(sid)] = write_pdf([preset_page(geo, screens)], f"Tiny Engineer laptop screen inserts ({sid})")
         report.append((sid, name, geo))
-    outputs.update(web_data(report))
     return outputs, report
 
 

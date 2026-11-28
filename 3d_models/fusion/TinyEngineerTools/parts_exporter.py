@@ -160,15 +160,6 @@ def _restore_visibility(occ_state, body_state, layout_component, folder_on):
     layout_component.isBodiesFolderLightBulbOn = folder_on
 
 
-def _write_servo_readme(servo_dir, title, data):
-    lines = [f'# {title}', '']
-    for key, value in data.items():
-        lines.append(f'- `{key}`: {value}')
-    lines.append('')
-    with open(os.path.join(servo_dir, 'README.md'), 'w', encoding='utf-8') as file:
-        file.write('\n'.join(lines))
-
-
 def _choose_folder():
     dialog = ui.createFolderDialog()
     dialog.title = 'Select export folder'
@@ -488,7 +479,6 @@ def _export_parts(inputs, servos, servo_checks, part_checks, all_children):
             servo_dir, stl_dir, c3mf_dir, step_dir = _export_dirs(
                 folder, servo_id, want_stl, want_3mf, want_step
             )
-            _write_servo_readme(servo_dir, servo_name, servo_data)
             export_roots.append(servo_dir)
 
             if not visibility_ready:

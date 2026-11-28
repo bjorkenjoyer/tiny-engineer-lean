@@ -8,32 +8,32 @@ import {
 } from "../src/util/args.js";
 
 test("parseCommonArgs extracts --url and rest", () => {
-  assert.deepEqual(parseCommonArgs(["--url", "http://x", "cursor"]), {
+  assert.deepEqual(parseCommonArgs(["--url", "http://x", "claude-code"]), {
     help: false,
     quiet: false,
     url: "http://x",
     transport: undefined,
     port: undefined,
-    rest: ["cursor"],
+    rest: ["claude-code"],
   });
-  assert.deepEqual(parseCommonArgs(["--url=http://y", "cursor", "extra"]), {
+  assert.deepEqual(parseCommonArgs(["--url=http://y", "claude-code", "extra"]), {
     help: false,
     quiet: false,
     url: "http://y",
     transport: undefined,
     port: undefined,
-    rest: ["cursor", "extra"],
+    rest: ["claude-code", "extra"],
   });
 });
 
 test("parseCommonArgs extracts --transport and --port", () => {
-  assert.deepEqual(parseCommonArgs(["--transport", "serial", "--port", "/dev/tty", "cursor"]), {
+  assert.deepEqual(parseCommonArgs(["--transport", "serial", "--port", "/dev/tty", "claude-code"]), {
     help: false,
     quiet: false,
     url: undefined,
     transport: "serial",
     port: "/dev/tty",
-    rest: ["cursor"],
+    rest: ["claude-code"],
   });
 });
 
@@ -52,11 +52,11 @@ test("parseCommonArgs passthroughUnknown keeps --key=value in rest", () => {
 });
 
 test("parseCommonArgs accepts quiet before or after ide id", () => {
-  assert.equal(parseCommonArgs(["cursor", "-q"]).quiet, true);
-  assert.deepEqual(parseCommonArgs(["cursor", "-q"]).rest, ["cursor"]);
-  assert.equal(parseCommonArgs(["-q", "cursor"]).quiet, true);
-  assert.deepEqual(parseCommonArgs(["-q", "cursor"]).rest, ["cursor"]);
-  assert.equal(parseCommonArgs(["--silent", "--url", "http://x", "cursor"]).quiet, true);
+  assert.equal(parseCommonArgs(["claude-code", "-q"]).quiet, true);
+  assert.deepEqual(parseCommonArgs(["claude-code", "-q"]).rest, ["claude-code"]);
+  assert.equal(parseCommonArgs(["-q", "claude-code"]).quiet, true);
+  assert.deepEqual(parseCommonArgs(["-q", "claude-code"]).rest, ["claude-code"]);
+  assert.equal(parseCommonArgs(["--silent", "--url", "http://x", "claude-code"]).quiet, true);
 });
 
 test("parseAnimArgs requires name", () => {

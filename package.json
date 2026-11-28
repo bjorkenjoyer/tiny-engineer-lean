@@ -1,19 +1,15 @@
 {
   "name": "tiny-engineer",
   "version": "0.1.0",
-  "description": "Monorepo root for local/tarball npx. Prefer the published npm package tiny-engineer (packages/tiny-engineer-cli). Deprecated tiny-engineer-cursor bin kept for compat — see docs/integration.md.",
+  "description": "Monorepo root. The CLI lives in packages/tiny-engineer-cli (npm link it there).",
   "type": "module",
   "bin": {
-    "tiny-engineer": "./packages/tiny-engineer-cli/bin/tiny-engineer.js",
-    "tiny-engineer-cursor": "./packages/tiny-engineer-cursor/bin/tiny-engineer-cursor.js"
+    "tiny-engineer": "./packages/tiny-engineer-cli/bin/tiny-engineer.js"
   },
   "files": [
     "packages/tiny-engineer-cli/bin",
     "packages/tiny-engineer-cli/src",
-    "packages/tiny-engineer-cli/package.json",
-    "packages/tiny-engineer-cursor/bin",
-    "packages/tiny-engineer-cursor/src",
-    "packages/tiny-engineer-cursor/package.json"
+    "packages/tiny-engineer-cli/package.json"
   ],
   "engines": {
     "node": ">=18"

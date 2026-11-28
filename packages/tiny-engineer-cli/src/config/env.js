@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
 import { userEnvPath } from "./paths.js";
@@ -14,7 +13,7 @@ export const DEFAULT_URL = "http://tiny-engineer.local";
 export const DEFAULT_TRANSPORT = "http";
 
 /**
- * @typedef {"process" | "project" | "user" | "gemini"} ConnectionSource
+ * @typedef {"process" | "project" | "user"} ConnectionSource
  */
 
 /** @type {{ url: ConnectionSource | null, token: ConnectionSource | null }} */
@@ -99,7 +98,7 @@ export function loadDotEnvFile(filePath, source = "project") {
     const parsed = parseDotEnvLine(line);
     if (!parsed) continue;
     const [key, value] = parsed;
-    // Only skip project URL when process already holds a token (not user/gemini URL).
+    // Only skip project URL when process already holds a token (not user URL).
     if (key === URL_KEY && tokenInherited && source === "project") continue;
     if (process.env[key] === undefined) {
       process.env[key] = value;
@@ -132,7 +131,7 @@ export function listConnectionKeysInFile(filePath) {
 }
 
 /**
- * Load env from cwd, Claude project dir, user config, then Antigravity global.
+ * Load env from cwd, Claude project dir, then user config.
  * Earlier sources win (fill-if-unset).
  * @param {string} [cwd]
  */
@@ -159,8 +158,6 @@ export function loadDotEnv(cwd = process.cwd()) {
   if (claudeRoot) loadDir(claudeRoot);
 
   loadDotEnvFile(userEnvPath(), "user");
-
-  loadDotEnvFile(join(homedir(), ".gemini", "config", ".env"), "gemini");
 }
 
 /**

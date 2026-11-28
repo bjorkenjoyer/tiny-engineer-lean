@@ -45,8 +45,7 @@ Unified CLI for the Tiny Engineer desk robot.
 
 Commands:
   setup [ide...]          Project hooks + user config (URL/transport/token).
-                          --global writes Cursor hooks to ~/.cursor/hooks.json
-                          and Claude Code hooks to ~/.claude/settings.json
+                          --global writes Claude Code hooks to ~/.claude/settings.json
   uninstall [ide...]      Remove Tiny Engineer hook entries (keeps other hooks).
                           --global removes those user-hook entries
   doctor                  Check transport, URL/token, user config, hooks, health
@@ -81,11 +80,10 @@ Options (most commands):
 
 Config / auth:
   Connection prefs: user config env (~/.config/tiny-engineer/env; Windows %APPDATA%).
-  TINY_ENGINEER_AI_USAGE_LCD=1 shows remaining Cursor or Claude Code plan budget
-  on LCD1602 after a completed turn. setup asks only for those IDEs and prints
-  their sign-in steps. Antigravity has no budget monitor. Needs lcd1602 and lcd_cabinet.
-  setup/uninstall --global writes Cursor (~/.cursor/hooks.json) and Claude Code
-  (~/.claude/settings.json) user hooks. Antigravity and --all error (not supported).
+  TINY_ENGINEER_AI_USAGE_LCD=1 shows remaining Claude Code plan budget
+  on LCD1602 after a completed turn. setup asks and prints the sign-in steps.
+  Needs an LCD1602 and the lcd1602 extension.
+  setup/uninstall --global writes Claude Code user hooks (~/.claude/settings.json).
   Without --global, IDE hooks stay in the project.
   Load: flag > process env > project .env > user env > defaults.
   If TINY_ENGINEER_TOKEN is set, HTTP sends Authorization: Bearer <token>
@@ -101,19 +99,16 @@ Config / auth:
 Output:
   Colors/icons when stdout/stderr is a TTY (disabled by NO_COLOR or TERM=dumb).
   hook                    File touches on stderr; robot errors swallowed (exit 0).
-                          Antigravity always prints decision JSON on stdout.
   anim / play             Friendly one-line success; exit 1 on errors.
 
 Integrations (hook <ide>):
   ${integrations || "(none)"}
 
 Examples:
-  tiny-engineer setup cursor --yes
-  tiny-engineer setup cursor --yes --global
+  tiny-engineer setup claude-code --yes
   tiny-engineer setup claude-code --yes --global
-  tiny-engineer setup cursor --yes --transport serial
-  tiny-engineer uninstall cursor --yes
-  tiny-engineer uninstall cursor --yes --global
+  tiny-engineer setup claude-code --yes --transport serial
+  tiny-engineer uninstall claude-code --yes
   tiny-engineer uninstall claude-code --yes --global
   tiny-engineer doctor
   tiny-engineer anim ring
@@ -121,7 +116,7 @@ Examples:
   tiny-engineer settings set --lcd1602=true
   tiny-engineer ext lcd1602 text set --line1=HELLO --align=center
   tiny-engineer reset --yes
-  echo '{"hook_event_name":"stop"}' | tiny-engineer hook cursor
+  echo '{"hook_event_name":"Stop"}' | tiny-engineer hook claude-code
 `);
 }
 
@@ -148,7 +143,7 @@ async function runHook(out, argv, quietGlobal) {
   const ide = opts.rest[0];
   const available = listIntegrations().join(", ") || "(none)";
   if (!ide) {
-    localOut.error(`hook needs an integration id, e.g. tiny-engineer hook cursor (available: ${available})`);
+    localOut.error(`hook needs an integration id, e.g. tiny-engineer hook claude-code (available: ${available})`);
     process.exitCode = 1;
     return;
   }

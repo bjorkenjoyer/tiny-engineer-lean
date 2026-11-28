@@ -1,0 +1,16 @@
+# systemd user service for tiny-engineer-screen-lock. Install: docs/screen-lock.md
+[Unit]
+Description=Tiny Engineer: sleep on screen lock, wake on unlock
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/tiny-engineer-screen-lock
+# A user service does not read ~/.bashrc. Put node and tiny-engineer on PATH here
+# (mise shims below; adjust if you installed Node another way).
+Environment=PATH=%h/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

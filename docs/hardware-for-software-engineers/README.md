@@ -18,7 +18,7 @@ If you live in code, hardware docs can feel like a foreign API with no types and
 
 **What you'll get out of it:** read datasheets, schematics, and embedded docs without feeling like an outsider — whether you build this robot or the next board on your bench.
 
-**Honest expectation:** Tiny Engineer was never meant to be an entry-level electronics kit (no single-LED breadboard tutorial). Overall difficulty is **medium**. It can still be your **first hardware project** as a software engineer — if you read alongside the build, smoke-test the main control board on the desk (connect + flash) before closing the shell, and don't treat "first" as "trivial." Harness examples later in this guide are the advanced path for extra modules — [wiring.md](../hardware/wiring.md). See [difficulty by area](#honest-difficulty-by-area) below.
+**Honest expectation:** Tiny Engineer was never meant to be an entry-level electronics kit (no single-LED breadboard tutorial). Overall difficulty is **medium**. It can still be your **first hardware project** as a software engineer — if you read alongside the build, smoke-test the wired harness on the desk (connect + flash) before closing the shell, and don't treat "first" as "trivial." Harness: [electronics.md → Wiring](../hardware/electronics.md#wiring). See [difficulty by area](#honest-difficulty-by-area) below.
 
 ---
 
@@ -28,7 +28,7 @@ Tiny Engineer is one project in that line. I'd recommend this path to any softwa
 
 **What this is:** a bridge into electronics, microcontrollers, power, protocols, and mechanical build craft — taught with software-engineer mental models.
 
-**What this is not:** only a Tiny Engineer assembly manual. When you're ready to build step by step, use [getting-started.md](../getting-started.md) (checklist), [flash.md](../flash.md), and the [hardware reference](../hardware/README.md).
+**What this is not:** only a Tiny Engineer assembly manual. When you're ready to build step by step, use [getting-started.md](../getting-started.md) (checklist), [flash.md](../flash.md), and the [hardware reference](../hardware/electronics.md#overview).
 
 ---
 
@@ -48,7 +48,7 @@ Rough levels: **Easy** · **Medium** · **Medium–High** (for someone with no p
 | --- | --- | --- |
 | [Electricity & power domains](01-electricity-and-units.md) | Medium | Two voltage rails, common GND, VCC vs V+ — mistakes fry boards, not just fail tests |
 | [Microcontrollers & ESP32](02-microcontrollers-and-esp32.md) | Medium | Wi-Fi MCU, native USB, scarce GPIO, flash/LittleFS — more moving parts than Arduino Uno 101 |
-| [Wiring & schematics](03-wiring-craft-and-schematics.md) | Medium–High | Default board is plug-in. The advanced harness is six-ish modules, many nets, classic traps (swapped I2C, speaker on GND) |
+| [Wiring & schematics](03-wiring-craft-and-schematics.md) | Medium–High | The harness is six-ish modules, many nets, classic traps (swapped I2C, speaker on GND) |
 | [Buses: I2C, I2S, PWM](04-buses-and-protocols.md) | Medium | Three protocol types in one device; standard hobby stack, but not "one wire one LED" |
 | [Servos & mechanical motion](05-servos-and-mechanical-motion.md) | Medium–High | Five joints, horn alignment, mechanical limits, binding/stall — software clamps can't fix physics |
 | [3D printing & mechanical build](06-3d-printing-and-mechanical-build.md) | Medium | Many printed parts, tolerances, partial assembly docs; optional Fusion edits add learning curve |
@@ -83,7 +83,7 @@ If you've never touched a multimeter, budget extra time on [Ch. 01](01-electrici
 
 **Skip this if you:**
 - Already own a multimeter and use words like "pull-up" without Googling
-- Have built an ESP32 project before and just need the BOM — go to [shopping.md](../shopping.md) and [getting-started.md](../getting-started.md)
+- Have built an ESP32 project before and just need the BOM — go to [getting-started.md → Shopping list](../getting-started.md#shopping-list) and [getting-started.md](../getting-started.md)
 
 **Don't skip the difficulty section** if this is your first hardware build — [Honest difficulty by area](#honest-difficulty-by-area) sets expectations.
 
@@ -107,7 +107,7 @@ flowchart LR
 | --- | --- |
 | **This guide** | Bridging hardware/electronics concepts from a software background |
 | **[getting-started.md](../getting-started.md)** | Canonical build checklist (open leaf docs, return) |
-| **[hardware/](../hardware/README.md)** / [flash.md](../flash.md) | Looking up pins, wiring, power, flash, test procedures |
+| **[hardware/](../hardware/electronics.md#overview)** / [flash.md](../flash.md) | Looking up pins, wiring, power, flash, test procedures |
 
 ---
 
@@ -171,4 +171,4 @@ You've read enough when you can explain in plain language:
 
 Then open [getting-started.md](../getting-started.md) and work the checklist (shop → print → connect → flash → assemble → wizard → prove).
 
-**Reference:** [getting-started.md](../getting-started.md) · [hardware/README.md](../hardware/README.md) · [3d_models/README.md](../../3d_models/README.md)
+**Reference:** [getting-started.md](../getting-started.md) · [hardware/electronics.md → Overview](../hardware/electronics.md#overview) · [3d_models/README.md](../../3d_models/README.md)

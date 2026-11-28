@@ -28,7 +28,7 @@
  * @property {string} cliCommand Base command ending with `hook <ide>` (no event suffix)
  * @property {number} timeout
  * @property {string} [url]
- * @property {"project" | "user"} [scope] `user` is Cursor `~/.cursor/hooks.json` or Claude Code `~/.claude/settings.json` via `--global`
+ * @property {"project" | "user"} [scope] `user` is the IDE's home config (Claude Code `~/.claude/settings.json`) via `--global`
  * @property {string} [home] Home directory for user-scope paths (tests)
  */
 
@@ -54,8 +54,8 @@
  * Integration plugin contract. Each IDE implements this shape and registers in registry.js.
  *
  * @typedef {object} Integration
- * @property {string} id CLI id, e.g. "cursor"
- * @property {string} name Human label, e.g. "Cursor"
+ * @property {string} id CLI id, e.g. "claude-code"
+ * @property {string} name Human label, e.g. "Claude Code"
  * @property {boolean} [hardExitAfterPost]
  * @property {(argv: string[], stdinText: string) => HookInput | null} parseHook
  * @property {(input: HookInput) => string | null} mapToAnim

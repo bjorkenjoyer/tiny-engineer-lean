@@ -59,7 +59,7 @@ Walk through a bad scenario:
 | I2C NACK after motion | Brownout side effect, not bad address |
 | Audio crackle on loud sounds | Rail dip under combined load |
 
-Full numbers and architecture: [power.md](../hardware/power.md).
+Full numbers and architecture: [electronics.md → Power](../hardware/electronics.md#power).
 
 ---
 
@@ -80,7 +80,7 @@ Jumpering them = wrong domain crossover. See [Ch. 01](01-electricity-and-units.m
 
 ## USB-C — what it does and doesn't do
 
-The default robot connector is the main control board USB-C ([power.md](../hardware/power.md)). This list is the advanced Adafruit 5993 — [wiring.md](../hardware/wiring.md#usb-connector-5993).
+The robot connector is the Adafruit 5993 — [electronics.md → USB connector (5993)](../hardware/electronics.md#usb-connector-5993), [electronics.md → Power](../hardware/electronics.md#power).
 
 **Does:**
 - Bring USB-C connector to your wiring
@@ -100,7 +100,7 @@ Weak laptop port or thin cable → voltage drop → mystery failures. Use a know
 
 Thin/long power wires have resistance. At 1.5 A, even small R means measurable voltage lost *before* the load.
 
-**Mitigation:** shorter, thicker runs for 5 V servo power; star GND at the board USB-C (or at the 5993 on the advanced path); don't daisy-chain power through a single Dupont jumper for all servos.
+**Mitigation:** shorter, thicker runs for 5 V servo power; star GND at the 5993 USB-C; don't daisy-chain power through a single Dupont jumper for all servos.
 
 ---
 
@@ -128,7 +128,7 @@ Before applying power:
 5. **Servos unloaded** — horns free to move, not wedged against stops
 6. **One subsystem at a time** if debugging — see [Ch. 08](08-tools-debugging-and-embedded-workflow.md)
 
-Assembly checks: [main-control-board.md](../hardware/main-control-board.md). Advanced harness: [wiring.md](../hardware/wiring.md).
+Assembly checks: [electronics.md → Assembly checks](../hardware/electronics.md#assembly-checks).
 
 ---
 
@@ -160,10 +160,10 @@ flowchart TB
   PCApwr --> SERVOS
 ```
 
-Strong 5 V bring-up on the desk after [connecting the main control board](../hardware/main-control-board.md) and [flash](../flash.md) ([getting-started](../getting-started.md)) **before** closing the chest. Debugging power inside a sealed shell is dark work. Advanced harness: [wiring.md](../hardware/wiring.md).
+Strong 5 V bring-up on the desk after [wiring the harness](../hardware/electronics.md#wiring) and [flash](../flash.md) ([getting-started](../getting-started.md)) **before** closing the chest. Debugging power inside a sealed shell is dark work.
 
 ---
 
 **Next:** [Tools, debugging, and embedded workflow](08-tools-debugging-and-embedded-workflow.md)
 
-**Reference:** [hardware/power.md](../hardware/power.md) · [hardware/main-control-board.md](../hardware/main-control-board.md) · [hardware/wiring.md](../hardware/wiring.md)
+**Reference:** [hardware/electronics.md → Power](../hardware/electronics.md#power) · [hardware/electronics.md → Wiring](../hardware/electronics.md#wiring)

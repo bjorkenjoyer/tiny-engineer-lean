@@ -17,7 +17,7 @@ Tiny Engineer can be driven over USB CDC (same port used for flash) with a frame
 Resolution order: `--transport` → process/project/user `TINY_ENGINEER_TRANSPORT` → default `http`. No auto-probe between HTTP and serial. Project `.env` overrides user config when present.
 
 ```bash
-tiny-engineer setup cursor --yes --transport serial
+tiny-engineer setup claude-code --yes --transport serial
 # writes TINY_ENGINEER_TRANSPORT=serial to user config (optional TINY_ENGINEER_PORT)
 
 tiny-engineer anim ring --transport serial

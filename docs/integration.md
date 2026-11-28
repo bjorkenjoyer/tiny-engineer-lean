@@ -1,12 +1,12 @@
 # Integrating Tiny Engineer
 
-Tiny Engineer is a desk robot controlled over **Wi‑Fi HTTP** and/or **USB serial**. Prefer the unified **`tiny-engineer` CLI** for Cursor, Claude Code, and Antigravity hooks. For custom agents, other IDEs, or scripts, call the **REST API** or the serial protocol.
+Tiny Engineer is a desk robot controlled over **Wi‑Fi HTTP** and/or **USB serial**. Prefer the **`tiny-engineer` CLI** for Claude Code hooks. For other agents, IDEs, or scripts, call the **REST API** or the serial protocol.
 
 HTTP: robot on the same network; base URL `http://tiny-engineer.local` (or OLED IP). Full HTTP reference: [`api.md`](api.md). USB serial (corporate Wi‑Fi bans, USB-only mode): [`serial.md`](serial.md).
 
 | Path | Best for | How |
 |---|---|---|
-| **`tiny-engineer` CLI** (default) | Cursor, Claude Code, Antigravity hooks | `tiny-engineer setup` → `hook <ide>` → anim over HTTP or serial |
+| **`tiny-engineer` CLI** (default) | Claude Code hooks | `tiny-engineer setup` → `hook <ide>` → anim over HTTP or serial |
 | **REST API** (advanced) | Custom agents, other IDEs, CI | `POST /anim?name=…` ([`api.md`](api.md)) |
 | **USB serial** | No Wi‑Fi / USB-only device | `--transport serial` ([`serial.md`](serial.md)) |
 
@@ -33,37 +33,47 @@ Prerequisites: flash firmware, join 2.4 GHz Wi-Fi, confirm `http://tiny-engineer
 
 Package: [`packages/tiny-engineer-cli`](../packages/tiny-engineer-cli/). Bin name: **`tiny-engineer`**.
 
-Supported IDEs: **Cursor**, **Claude Code**, **Antigravity** — one CLI (`tiny-engineer setup` / `hook <ide>`). No separate per-IDE packages for new installs.
+Supported IDE: **Claude Code** (`tiny-engineer setup` / `hook claude-code`). The integration registry is kept open for more agents later; see [Adding an agent](#adding-an-agent-codex-mistral-vibe-).
 
 Maps IDE hook events to poses and POSTs `/anim`. Also installs/uninstalls hook entries, checks wiring (`doctor`), and can `anim` / `play` without writing your own HTTP client.
 
 ### Install / run
 
-Published on npm as [`tiny-engineer`](https://www.npmjs.com/package/tiny-engineer) (no repo clone).
+This fork runs the CLI from its own checkout, not from npm (the `tiny-engineer` package on npm is the upstream release). Link it once per machine, Linux or Windows:
 
 ```bash
-npx -y tiny-engineer --help
-npx -y tiny-engineer setup
-npx -y tiny-engineer setup cursor --yes
-npx -y tiny-engineer doctor
+cd packages/tiny-engineer-cli
+npm ci      # installs serialport and ws
+npm link    # puts `tiny-engineer` on PATH, pointing at this folder
 ```
 
-- Cold `npx` can be slow: `setup` writes hook **`timeout` ≥ 30**.
+`npm link` makes a global `tiny-engineer` that points at the checkout, so edits apply at once. With Node from mise, run `mise reshim` if the command is not found; after switching Node versions, run `npm link` again. Do not use `npx -y tiny-engineer`: it downloads the upstream package instead.
+
+```bash
+tiny-engineer --help
+tiny-engineer setup
+tiny-engineer setup claude-code --yes --global
+tiny-engineer doctor
+```
+
+- `setup` writes hook **`timeout` ≥ 30** and the command `tiny-engineer hook claude-code`.
 - Connection prefs (transport, URL, port, token) live in **user config** (`~/.config/tiny-engineer/env` on macOS/Linux, `%APPDATA%\tiny-engineer\env` on Windows; override with `TINY_ENGINEER_CONFIG_DIR`). Setup never edits project `.env`.
 - Load order: flag → process env → project `.env` (override) → user `env` → defaults. Setup and `doctor` warn when project `.env` overrides user config.
 - Optional: `--url http://192.168.x.x` (default `TINY_ENGINEER_URL`, else `http://tiny-engineer.local`).
 - Host transport: `--transport http|serial` or `TINY_ENGINEER_TRANSPORT` (setup writes this into user config). Default `http`. Distinct from the device AP **Connection** step (`link_mode`).
 - Auth (HTTP only): if the device has an `access_token`, set `TINY_ENGINEER_TOKEN` (process env, user config, or project `.env` override). The CLI sends `Authorization: Bearer …`. A user/process token is not sent when the URL came only from project `.env` (request continues without Bearer; stderr warns). Serial skips Bearer.
-- Prefer registry `npx` over `npx github:…` (SSH often fails in IDE hooks).
 
-**This firmware repo (local CLI development):**
+Without `npm link`, `node packages/tiny-engineer-cli/bin/tiny-engineer.js …` runs the same code. That checkout is the `dev` channel. A registry install is the `npm` channel. See [Serial host daemon](#serial-host-daemon).
 
-```bash
-node packages/tiny-engineer-cli/bin/tiny-engineer.js setup
-node packages/tiny-engineer-cli/bin/tiny-engineer.js doctor
-```
+### Commands
 
-That checkout is the `dev` channel. A registry install is the `npm` channel. See [Serial host daemon](#serial-host-daemon).
+| Area | Commands |
+| --- | --- |
+| Hooks / setup | `setup`, `uninstall`, `doctor`, `hook <ide>` |
+| Robot | `anim`, `play`, `settings`, `ext`, `test`, `servo`, `park`, `health`, `reset` |
+| Serial / events | `monitor`, `watch`, `port`, `daemon …`, `rules …` |
+
+Full flag list: `tiny-engineer --help` and `tiny-engineer daemon --help`.
 
 ### Serial host daemon
 
@@ -77,7 +87,7 @@ Serial commands (`anim`, `play`, `watch`, `monitor`, settings, doctor, hooks, an
 
 `tiny-engineer rules` maps a robot event to a host program. The file is `rules.json` beside the user env file. `rules add` does not run `daemon install`.
 
-The default build does not emit events. Some extensions and mods may. The `button.click` example needs a producer such as the push-button extension (off until enabled; see [`api.md`](api.md#outbound-events)). The [bell button](../mods/bell_button/README.md) mod uses that extension.
+The default build does not emit events. Some extensions and mods may. The `button.click` example needs a producer such as the push-button extension (off until enabled; see [`api.md`](api.md#outbound-events)).
 
 ```bash
 tiny-engineer rules add button.click -- /usr/bin/open -a Music
@@ -90,46 +100,26 @@ tiny-engineer rules remove 1
 ### Setup wizard
 
 ```bash
-npx -y tiny-engineer setup                  # interactive: pick IDEs
-npx -y tiny-engineer setup cursor --yes
-npx -y tiny-engineer setup cursor --yes --global   # Cursor user hooks, every project
-npx -y tiny-engineer setup claude-code --yes --global   # Claude Code user hooks, every project
-npx -y tiny-engineer setup --all --yes --url http://192.168.1.10
-npx -y tiny-engineer doctor
-npx -y tiny-engineer uninstall cursor --yes # remove only Tiny Engineer hook entries
-npx -y tiny-engineer uninstall cursor --yes --global
-npx -y tiny-engineer uninstall claude-code --yes --global
+tiny-engineer setup                  # interactive: pick IDEs
+tiny-engineer setup claude-code --yes            # project hooks
+tiny-engineer setup claude-code --yes --global   # user hooks, every project
+tiny-engineer setup --all --yes --url http://192.168.1.10
+tiny-engineer doctor
+tiny-engineer uninstall claude-code --yes # remove only Tiny Engineer hook entries
+tiny-engineer uninstall claude-code --yes --global
 ```
 
-`setup` merges hook commands into the project (Cursor `.cursor/hooks.json`, Claude Code `.claude/settings.json`, Antigravity `.agents/hooks.json`) using `npx -y tiny-engineer hook <ide>`, and writes connection prefs into **user config** (labeled as global vs project in the wizard). It does not delete foreign hooks and does not edit project `.env`. Uninstall removes hooks only (no `--purge-env`).
+`setup` merges hook commands into the project (`.claude/settings.json`) using `tiny-engineer hook <ide>`, and writes connection prefs into **user config** (labeled as global vs project in the wizard). It does not delete foreign hooks and does not edit project `.env`. Uninstall removes hooks only (no `--purge-env`).
 
-Interactive `setup` (no `--yes`) asks which IDE, then hook scope: `global` or `project`, default `global`. `--global` skips the scope question. `--global`, or answering `global`, writes Cursor hooks to `~/.cursor/hooks.json` and Claude Code hooks to `~/.claude/settings.json` instead of the project file, so they run in every local project. Antigravity, and `--all` (it includes Antigravity), exit with `not supported` and write nothing. `uninstall --global` removes Tiny Engineer entries from those user files only. Without `--global`, hooks stay project-local. Cursor runs user hooks and project hooks together when both files contain Tiny Engineer entries. Cursor user hooks start with cwd `~/.cursor/`, so a project `.env` is not loaded; the robot address still comes from user config. Hosted Cloud Agents do not load `~/.cursor/hooks.json`. Installing both `setup claude-code --global` and the Claude Code plugin fires each event twice. `TINY_ENGINEER_AI_USAGE_LCD=1` posts remaining plan budget to an enabled LCD1602 after a finished Cursor or Claude Code turn. `setup` asks for that flag only for those IDEs and prints their sign-in steps. Antigravity does not get the question. Cursor uses the account already signed in on the machine. Claude Code needs `/login` (not an API key).
+Interactive `setup` (no `--yes`) asks which IDE, then hook scope: `global` or `project`, default `global`. `--global` skips the scope question. `--global`, or answering `global`, writes hooks to `~/.claude/settings.json` instead of the project file, so they run in every local project. `uninstall --global` removes Tiny Engineer entries from that user file only. Without `--global`, hooks stay project-local. Claude Code runs user and project hooks together, so Tiny Engineer entries in both files fire each event twice. `TINY_ENGINEER_AI_USAGE_LCD=1` posts remaining plan budget to an enabled LCD1602 after a finished Claude Code turn. `setup` asks for that flag and prints the sign-in steps: Claude Code needs `/login` (not an API key).
 
-This firmware repo already ships configs pointing at the **local** CLI bin for developing the package.
-
-### Claude Code plugin (all projects)
-
-Instead of `setup` per project, Claude Code can install the hooks once for every project as a plugin. This repo is a Claude Code plugin marketplace ([`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)). The `tiny-engineer` plugin brings the same 13 hook events as `setup claude-code` plus the [`tiny-engineer-play`](#speaking-through-the-robot-skill) skill. Run in a terminal:
-
-```bash
-npm i -g tiny-engineer
-claude plugin marketplace add jamro/tiny-engineer --sparse .claude-plugin skills
-claude plugin install tiny-engineer@tiny-engineer
-```
-
-`--sparse` makes Claude Code check out only the two folders the plugin needs (a few KB) instead of the whole repo with CAD, PCB, and firmware sources (over 200 MB). Restart Claude Code afterwards. Turn the plugin off or on with `/plugin`.
-
-- The hooks run `tiny-engineer hook claude-code`, so the CLI must be on `PATH` (the `npm i -g` above, or a system package). Without it the hooks exit quietly and the robot stays still. They do not fall back to `npx`: Claude Code enforces no timeout on async hooks, and a stalled npm registry would leave one `npx` process behind per event. Connection prefs (URL, token, transport) come from the user config file described above, or from process env.
-- A project whose `.claude/settings.json` or `.claude/settings.local.json` already has Tiny Engineer hooks (from `setup`, or this repo's dev hooks) keeps those, and the plugin stays quiet there, so events never fire twice.
-- The skill is `/tiny-engineer:tiny-engineer-play` (plugin skills are namespaced). Claude also uses it when you ask the robot to say something.
+This repo ships no project hooks, so `setup --global` does not fire twice here.
 
 ### Hook smoke test
 
 ```bash
-echo '{"hook_event_name":"stop"}' | npx -y tiny-engineer hook cursor
+echo '{"hook_event_name":"Stop"}' | tiny-engineer hook claude-code
 ```
-
-Cursor deep dive (event table, sample `hooks.json`): [`hooks.md`](hooks.md).
 
 ### Manual anim / play
 
@@ -153,14 +143,39 @@ export TINY_ENGINEER_TOKEN=your-access-token
 claude
 ```
 
-**Claude Code:** the [Claude Code plugin](#claude-code-plugin-all-projects) includes this skill.
-
-**From a checkout.** The same skill works in Claude Code, Cursor, and Antigravity. A symlink follows whatever branch the checkout is on; copy the folder instead for a fixed version:
+Install it from the checkout. A symlink follows whatever branch the checkout is on; copy the folder instead for a fixed version:
 
 ```bash
-mkdir -p ~/.claude/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.claude/skills/                         # Claude Code
-mkdir -p ~/.cursor/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.cursor/skills/                         # Cursor
-mkdir -p ~/.gemini/antigravity/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.gemini/antigravity/skills/  # Antigravity
+mkdir -p ~/.claude/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.claude/skills/
+```
+
+### Adding an agent (Codex, Mistral Vibe, …)
+
+Each agent is a folder in [`packages/tiny-engineer-cli/src/integrations/`](../packages/tiny-engineer-cli/src/integrations/). Start from a copy of [`claude-code/`](../packages/tiny-engineer-cli/src/integrations/claude-code/) as `integrations/<id>/` and register it in [`registry.js`](../packages/tiny-engineer-cli/src/integrations/registry.js). The contract is the `Integration` type in [`types.js`](../packages/tiny-engineer-cli/src/integrations/types.js).
+
+| File | Role |
+| --- | --- |
+| `index.js` | Export an `Integration`: `id`, `name`, `parseHook`, `mapToAnim` |
+| `map.js` | Agent event / tool → animation name |
+
+Optional: `files.js` + `describeFiles` for stderr file logs; `respond` for stdout contracts; `hardExitAfterPost: true` if the agent leaves Node hanging after `fetch` (Claude Code does); `configRelativePath` / `planInstall` / `applyInstall` so `setup` can write the agent's hook config.
+
+1. **`parseHook(argv, stdinText)`** — return `HookInput` or `null` to skip. Hosts that need a stdout reply on every event should never return `null`.
+2. **`mapToAnim(input)`** — return pose name or `null`.
+3. **`respond(ctx)`** — Claude Code: no-op (stdout must stay empty). Hosts that expect a decision on stdout print it here, always.
+4. **`describeFiles(input, style)`** — stderr lines only; suppressed by `-q`.
+5. Unit-test `map.js` under `packages/tiny-engineer-cli/test/map-<id>.test.js`.
+
+```js
+// registry.js
+import { myAgent } from "./my-agent/index.js";
+// add [myAgent.id, myAgent] to the byId Map
+```
+
+```bash
+tiny-engineer hook <id>
+# or, if the host passes the event on argv:
+tiny-engineer hook <id> <EventName>
 ```
 
 ---
@@ -236,18 +251,12 @@ Full route list (tests, servo, web UI, `/play`): [`api.md`](api.md).
 
 ## Which to choose?
 
-- **Cursor / Claude Code / Antigravity** → unified CLI (`tiny-engineer setup`).
-- **Custom agent, other IDE, CI, or no Node** → REST (`POST /anim`).
+- **Claude Code** → CLI (`tiny-engineer setup`).
+- **Other agents (Codex, Mistral Vibe, …), CI, or no Node** → REST (`POST /anim`) until the CLI gets an integration for them.
 - Both paths hit the same firmware API; the CLI is a thin client.
-
----
-
-## Deprecated bins
-
-The old bins `tiny-engineer-cursor`, `tiny-engineer-antigravity`, and `tiny-engineer-claude-code` still run but are **deprecated**. Prefer `tiny-engineer` above. Migrate with `tiny-engineer setup`, then `tiny-engineer uninstall` to strip leftover hook entries. For custom mapping, use the [REST API](#2-rest-api-advanced--custom).
 
 ---
 
 ## Optional extras
 
-Same `POST /anim` API. On macOS you can run a small host helper that POSTs `sleep` / `wakeup` when the screen locks or unlocks: [`macos-lock-unlock.md`](macos-lock-unlock.md). The robot does not need it.
+Sleep / wake with your screen: on Linux and Windows a small host helper runs `tiny-engineer anim sleep` when the screen locks and `wakeup` when it unlocks: [`screen-lock.md`](screen-lock.md). The robot does not need it.

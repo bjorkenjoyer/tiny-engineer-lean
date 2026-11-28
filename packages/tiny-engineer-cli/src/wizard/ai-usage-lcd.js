@@ -1,17 +1,15 @@
-import { CLAUDE_BUDGET_LABEL, CURSOR_BUDGET_LABEL } from "../integrations/ai-usage-lcd.js";
+import { CLAUDE_BUDGET_LABEL } from "../integrations/ai-usage-lcd.js";
 
 /** IDEs whose hooks can post remaining plan budget to the LCD. */
-export const AI_USAGE_LCD_IDES = new Set(["cursor", "claude-code"]);
+export const AI_USAGE_LCD_IDES = new Set(["claude-code"]);
 
 /** @type {Record<string, string>} */
 const IDE_LABEL = {
-  cursor: "Cursor",
   "claude-code": "Claude Code",
 };
 
 /** @type {Record<string, string>} */
 const LCD_LABEL = {
-  cursor: CURSOR_BUDGET_LABEL,
   "claude-code": CLAUDE_BUDGET_LABEL,
 };
 
@@ -39,7 +37,7 @@ function ideLabel(id) {
 export function aiUsageLcdPrompt(ides) {
   const names = ides.map(ideLabel);
   const who = names.length > 1 ? names.join(" and ") : names[0];
-  return `\nAI budget on the LCD1602 after ${who} turns? Needs the lcd1602 extension and the lcd_cabinet mod.`;
+  return `\nAI budget on the LCD1602 after ${who} turns? Needs an LCD1602 on the I2C port and the lcd1602 extension.`;
 }
 
 /**
@@ -59,7 +57,7 @@ export function aiUsageLcdGuide(ides) {
   /** @type {string[]} */
   const lines = [
     "LCD AI budget is enabled. Finish these steps or the screen stays blank (the hook still exits 0):",
-    "1. On the robot, turn on the lcd1602 extension and fit the lcd_cabinet mod.",
+    "1. On the robot, connect an LCD1602 to the I2C port and turn on the lcd1602 extension.",
   ];
   let step = 2;
   for (const id of ides) {
@@ -78,12 +76,6 @@ export function aiUsageLcdGuide(ides) {
 
 /** @type {Record<string, string[]>} */
 const GUIDE = {
-  cursor: [
-    "Cursor sign-in. Tiny Engineer does not ask for a token.",
-    "   - Open Cursor, sign in under Settings → Account, then quit Cursor and open it again.",
-    '   - The hook reads the session already on this machine: CURSOR_SESSION_TOKEN if you set it, otherwise the macOS Keychain item "cursor-access-token", otherwise cursorAuth/accessToken in the Cursor or Cursor Nightly state database.',
-    "   - An API key is not a web session. If the LCD stays blank, sign in again in Cursor. Only if that login is still missing, set CURSOR_SESSION_TOKEN to the id::jwt session cookie. Do not commit it.",
-  ],
   "claude-code": [
     "Claude Code sign-in. Use /login, not an API key.",
     "   - In Claude Code run /login and finish the browser sign-in. This has to be a Claude.ai subscription login.",
