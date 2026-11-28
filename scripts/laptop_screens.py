@@ -35,7 +35,6 @@ def out_pdf(sid):
     return OUT_DIR / f"laptop-screens-{sid}.pdf"
 
 
-WEB_DIR = ROOT / "web" / "screens"
 
 PT_PER_MM = 72 / 25.4
 A4_MM = (210.0, 297.0)
@@ -514,18 +513,6 @@ def preset_page(geo, screens):
     return page
 
 
-def web_data(report):
-    """Sizes and stock designs for the web generator (web/screens/)."""
-    sizes = [{"id": sid, "name": name,
-              "insert": [round(v, 2) for v in geo["insert"]],
-              "window": [round(v, 2) for v in geo["window"]],
-              "slack": round(geo["slack"], 2)} for sid, name, geo in report]
-    designs = [{"file": f.name, "source": f.read_text(encoding="utf-8")}
-               for f in sorted(SCREENS_DIR.glob("*.screen"))]
-    dump = lambda data: (json.dumps(data, indent=2) + "\n").encode()
-    return {WEB_DIR / "presets.json": dump(sizes), WEB_DIR / "designs.json": dump(designs)}
-
-
 def build():
     screens = load_screens()
     outputs, report = {}, []
@@ -533,7 +520,6 @@ def build():
         geo = measure_preset(PARTS / sid)
         outputs[out_pdf(sid)] = write_pdf([preset_page(geo, screens)], f"Tiny Engineer laptop screen inserts ({sid})")
         report.append((sid, name, geo))
-    outputs.update(web_data(report))
     return outputs, report
 
 

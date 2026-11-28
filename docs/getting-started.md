@@ -54,8 +54,8 @@ flowchart LR
 
 ### 4. Flash
 
-- **Open:** **[Web flash](https://jamro.github.io/tiny-engineer/flash/)** (Chrome or Edge; USB-C **data** cable). Its visual prep shows the main control board — ignore it: plug USB into the **Adafruit 5993**, not the module. A bare module alone will not open the setup AP. Pick the latest release → Connect & install. No PlatformIO or repo clone needed for stock firmware. More detail / stuck / advanced: [flash.md](flash.md).
-- **Until:** stock firmware + audio on the module; setup AP **Assembly support** → **Move all to 90°** (or one servo moves). Do not finish the Wi-Fi wizard yet.
+- **Open:** [flash.md](flash.md): `pio run -t upload` from this repo (USB-C **data** cable into the **Adafruit 5993**, not the module). A bare module alone will not open the setup AP.
+- **Until:** firmware + audio on the module; setup AP **Assembly support** → **Move all to 90°** (or one servo moves). Do not finish the Wi-Fi wizard yet.
 - **Return** here. Keep electronics on the desk — do not seat them in the chest yet.
 
 ### 5. Assemble
@@ -96,10 +96,10 @@ curl -X POST "http://tiny-engineer.local/anim?name=ring"
 | How to wire the modules? | [hardware/wiring.md](hardware/wiring.md) |
 | What to print? | [3d_models/README.md](../3d_models/README.md) |
 | How to assemble printed parts? | [3d/assembly.md](3d/assembly.md) |
-| Flash / install stuck | [Web flash](https://jamro.github.io/tiny-engineer/flash/) · [flash.md](flash.md) |
+| Flash / install stuck | [flash.md](flash.md) |
 | `.local` slow or fails | OLED IP; `curl -4 http://…` |
 | OLED shows join AP / `192.168.4.1` | Wi-Fi not saved or STA failed — finish [assembly §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi) |
-| Welcome / ring silent (servos move) | Re-install the same release from [Web flash](https://jamro.github.io/tiny-engineer/flash/) (stock image includes audio). Advanced: [flash.md](flash.md) |
+| Welcome / ring silent (servos move) | Upload LittleFS once: `pio run -t uploadfs` ([flash.md](flash.md)) |
 | Hooks never move the robot | Node 18+, CLI linked (`npm link`), `tiny-engineer doctor` — see [integration.md](integration.md) |
 | Servos twitch / ESP32 resets on motion | Power budget — [hardware/power.md](hardware/power.md) |
 | Other boot / I2C / audio failures | [hardware/testing.md](hardware/testing.md) |

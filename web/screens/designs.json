@@ -1,6 +1,0 @@
-[
-  {
-    "file": "01-build.screen",
-    "source": "# title: Build output\n# background: #0d1117\n# foreground: #c9d1d9\n# paper-dim: dim\n# color dim: #6e7681\n# color ok: #3fb950\n# color cmd: #79c0ff\n# color warn: #d29922\n{cmd}~/tiny-engineer${/} pio run\n{dim}Processing esp32-c3-devkitm-1 (espressif32){/}\n{dim}-------------------------------------------{/}\nCompiling .pio/build/src/anim/poses.cpp.o\nCompiling .pio/build/src/http/routes.cpp.o\nCompiling .pio/build/src/servos/park.cpp.o\nLinking .pio/build/firmware.elf\n{warn}Checking size .pio/build/firmware.elf{/}\nRAM:   [==        ]  17.4% (57012 bytes)\nFlash: [=====     ]  52.1% (1023890 bytes)\nBuilding .pio/build/firmware.bin\n{ok}========== [SUCCESS] Took 12.84 seconds =========={/}\n{cmd}~/tiny-engineer${/} _\n"
-  }
-]

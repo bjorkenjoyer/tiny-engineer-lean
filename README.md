@@ -68,7 +68,7 @@ Details: [Integrations](docs/integration.md) · [HTTP API](docs/api.md) · [USB 
 | --- | --- |
 | Build the robot | [Getting started](docs/getting-started.md) |
 | Buy parts | [Shopping list](docs/shopping.md) |
-| Flash the board | **[Web flash](https://jamro.github.io/tiny-engineer/flash/)** · [Flash](docs/flash.md) |
+| Flash the board | [Flash](docs/flash.md) (`pio run -t upload`) |
 | Assemble the prints | [Assembly](docs/3d/assembly.md) |
 | Print the parts | [3D models](3d_models/README.md) |
 | Hook up an agent | [Integrations](docs/integration.md) |

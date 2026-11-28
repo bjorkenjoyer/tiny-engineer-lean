@@ -10,7 +10,7 @@ Pick a path. Depth lives in the linked pages.
 | **Buy parts** (breakout modules + cart) | [shopping.md](shopping.md) |
 | **Bridge into hardware/electronics** (software engineer background) | [hardware-for-software-engineers/README.md](hardware-for-software-engineers/README.md) — optional parallel reading; safety card lives on the checklist |
 | **Assemble printed parts** (mechanical procedure) | [3d/assembly.md](3d/assembly.md) |
-| **Flash firmware** | **[Web flash](https://jamro.github.io/tiny-engineer/flash/)** (default) · [flash.md](flash.md) (PlatformIO / mods / OTA) |
+| **Flash firmware** | [flash.md](flash.md) (PlatformIO / mods / OTA) |
 | **Electronics** (breakout harness) | [shopping.md](shopping.md) → [hardware/wiring.md](hardware/wiring.md) → [hardware/README.md](hardware/README.md) |
 | **Print / parts inventory** | [../3d_models/README.md](../3d_models/README.md) |
 | **Adapt CAD to a different servo** | [3d/parametric-design.md](3d/parametric-design.md) |
@@ -29,7 +29,6 @@ Pick a path. Depth lives in the linked pages.
 | **AI coding agents (repo rules)** | [CLAUDE.md](../CLAUDE.md) |
 | **Contribute** | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | **Share a finished build** | [Show and tell](https://github.com/jamro/tiny-engineer/discussions/categories/show-and-tell) — [how to post](../CONTRIBUTING.md#share-your-build) |
-| **Public landing content** (tinyengineer.dev `/`) | [`web/landing-page.md`](../web/landing-page.md) — messaging brief; visuals in [`web/STYLE.md`](../web/STYLE.md) |
 
 Also: [robot-movement.md](robot-movement.md) (servo axes and safe ranges); optional [screen-lock.md](screen-lock.md) (sleep/wake on screen lock, Linux and Windows); OLED eye styles / avoid I2S underrun when adding a face: [`src/display/eyes/styles/README.md`](../src/display/eyes/styles/README.md).
 
