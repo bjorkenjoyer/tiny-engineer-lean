@@ -8,13 +8,13 @@ A paper insert that turns the plain black `LaptopScreen` into a terminal showing
 | --- | --- |
 | `sg90` | [`laptop-screens-sg90.pdf`](laptop-screens-sg90.pdf) |
 
-It is A4 with one page per print style, the design repeated to fill each page:
+It is one A4 page with three inserts side by side, one per print style (left to right):
 
-- **Printed background** — each design on its own dark (or light) background. Most ink.
+- **Printed background** — the design on its own dark background. Most ink.
 - **No background, colour text** — only the text prints; each colour keeps its hue but is darkened so it reads on pale paper.
 - **No background, black text** — only the text prints, in black and grey. Least ink.
 
-Two questions pick the page: does your printer do colour, and do you want the background printed?
+Two questions pick the insert: does your printer do colour, and do you want the background printed?
 
 | Printer | Printed background | No background |
 | --- | --- | --- |
@@ -25,12 +25,11 @@ With no background the paper is the screen: green paper gives an old-LCD look, a
 
 ## Print, cut, install
 
-1. Open the PDF for your servo preset (table above) and print **the page for your printer and background** from the table above. A style with more designs than fit one page continues onto the next. Each insert is labelled with its preset.
-2. Print at **100% / Actual size**. Turn off "Fit to page" / "Shrink to printable area".
-3. Check the scale: the square at the top must measure **10 × 10 mm** and the ruler **50 mm**. If not, fix the print settings and reprint — a scaled insert will not fit the pocket.
-4. Cut along the thin grey outline. Snip the four corners slightly: the pocket has rounded corners.
-5. Cut a piece of clear PET (a drink bottle or blister pack works) to the same size.
-6. Slide the paper insert, printed side towards you, into the pocket on the underside of `LaptopCase` with the PET in front of it, then slide `LaptopScreen` in behind them as usual ([assembly §14](../../docs/3d/assembly.md#14-desk-props--laptop-mug-bell)). The top of the design goes to the top of the lid, away from the hinge.
+1. Print the PDF at **100% / Actual size**. Turn off "Fit to page" / "Shrink to printable area".
+2. Check the scale: each insert must measure **45.6 × 34.4 mm** ([Sizes](#sizes)). If not, fix the print settings and reprint — a scaled insert will not fit the pocket.
+3. Pick the insert for your printer and background (table above) and cut along its thin grey outline. Snip the four corners slightly: the pocket has rounded corners.
+4. Cut a piece of clear PET (a drink bottle or blister pack works) to the same size.
+5. Slide the paper insert, printed side towards you, into the pocket on the underside of `LaptopCase` with the PET in front of it, then slide `LaptopScreen` in behind them as usual ([assembly §14](../../docs/3d/assembly.md#14-desk-props--laptop-mug-bell)). The top of the design goes to the top of the lid, away from the hinge.
 
 The pocket has about **0.6 mm** of spare depth behind the lip. Plain 80 g/m² paper (~0.1 mm) plus thin bottle PET (~0.2–0.3 mm) fits. If it binds, leave out the PET or use thinner paper.
 
