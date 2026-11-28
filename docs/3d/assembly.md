@@ -4,9 +4,9 @@ How to join the printed parts and seat the five micro servos. Use **M2 screws** 
 
 Follow [getting-started.md](../getting-started.md) for overall build order; this file is the mechanical procedure. Start here **after** connecting and flashing.
 
-Screw lengths called out below (M2×4 / ×8 / ×16) match the reference list. If you substitute nearby lengths, **test-fit** first. Totals: [3d_models/README.md → Screws](../../3d_models/README.md#screws). Buyer cart: [shopping.md](../shopping.md).
+Screw lengths called out below (M2×4 / ×8 / ×16) match the reference list. If you substitute nearby lengths, **test-fit** first. Totals: [3d_models/README.md → Screws](../../3d_models/README.md#screws). Buyer cart: [getting-started.md → Shopping list](../getting-started.md#shopping-list).
 
-**Before you start:** the breakout harness is wired on the desk and firmware is flashed ([wiring.md](../hardware/wiring.md), then [flash.md](../flash.md)). Print the set for your servo model ([3d_models/README.md](../../3d_models/README.md)). All five servos are the same type; the printed pockets match that model.
+**Before you start:** the breakout harness is wired on the desk and firmware is flashed ([electronics.md → Wiring](../hardware/electronics.md#wiring), then [flash.md](../flash.md)). Print the set for your servo model ([3d_models/README.md](../../3d_models/README.md)). All five servos are the same type; the printed pockets match that model.
 
 **Left / right:** throughout this guide, “robot’s left” and “robot’s right” mean the **figure’s** sides — not your left/right as you face it.
 
@@ -150,7 +150,7 @@ This finishes the **main robot body**. Set it aside — next steps build the des
 
 ## 12. Electronics inside the desk
 
-This step mounts the harness you already wired and soldered on the desk ([wiring.md](../hardware/wiring.md)) and flashed ([flash.md](../flash.md)).
+This step mounts the harness you already wired and soldered on the desk ([electronics.md → Wiring](../hardware/electronics.md#wiring)) and flashed ([flash.md](../flash.md)).
 
 **Leave disconnected for now:**
 
@@ -174,7 +174,7 @@ Mount in that order — USB first, then PCA9685, then MAX98357A, then the speake
 2. Seat the **ESP32-C3-Zero** in the opening in the desk top from above. The pins must pass through the holes in the top; the module should sit flush in the recess and not stick up above the desk surface.
 3. From underneath, connect the gold-pin jumper cables to the ESP32.
 4. **Power/AP smoke test** (optional but recommended) before locking the module in:
-   - Confirm every wire is on the correct pin ([wiring](../hardware/wiring.md)). Servo plugs and the OLED come in [§15](#15-connect-servos-and-oled).
+   - Confirm every wire is on the correct pin ([wiring](../hardware/electronics.md#wiring)). Servo plugs and the OLED come in [§15](#15-connect-servos-and-oled).
    - Firmware should already be on the module.
    - Apply power on the **USB-C breakout**. The ESP32 LED should light and the module should start the **setup access point**.
    - If that looks good, **disconnect power**.
@@ -196,8 +196,8 @@ Mount in that order — USB first, then PCA9685, then MAX98357A, then the speake
 
 Easiest with the desk tipped onto its front wall so the servo headers face up, and the seated robot body beside it.
 
-1. Plug every servo lead into the PCA9685 and the OLED cable into the harness ([wiring.md](../hardware/wiring.md)). If a lead does not reach (common for the OLED and some servos), extend it with **~7–12 cm male–female jumper wires** from the [shopping list](../shopping.md#power-and-cables) — keep signal / 5 V / GND (and OLED I2C lines) matched end to end.
-2. Use the correct PCA9685 channel order ([pinout](../hardware/pinout.md#pca9685-channels-not-esp32-gpio)):
+1. Plug every servo lead into the PCA9685 and the OLED cable into the harness ([electronics.md → Wiring](../hardware/electronics.md#wiring)). If a lead does not reach (common for the OLED and some servos), extend it with **~7–12 cm male–female jumper wires** from the [shopping list](../getting-started.md#power-and-cables) — keep signal / 5 V / GND (and OLED I2C lines) matched end to end.
+2. Use the correct PCA9685 channel order ([pinout](../hardware/electronics.md#pca9685-channels-not-esp32-gpio)):
 
   | Channel | Joint        |
   | ------- | ------------ |
@@ -280,11 +280,11 @@ Wi-Fi is not editable from the normal Config page later — factory reset to cha
 | Topic                                | Doc                                                                                              |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | Overall build checklist              | [getting-started.md](../getting-started.md) (assemble is [§5](../getting-started.md#5-assemble)) |
-| Shopping list                        | [shopping.md](../shopping.md)                                                                    |
+| Shopping list                        | [getting-started.md → Shopping list](../getting-started.md#shopping-list)                                                                    |
 | Parts inventory / printables         | [3d_models/README.md](../../3d_models/README.md)                                                 |
 | Print parts                          | [getting-started §2](../getting-started.md#2-print)                                              |
-| Different servo size / CAD params    | [parametric-design.md](parametric-design.md)                                                     |
-| Servo axes and safe ranges           | [robot-movement.md](../robot-movement.md)                                                        |
-| Wire and flash (before this page)    | [hardware/wiring.md](../hardware/wiring.md) · [flash.md](../flash.md)                            |
+| Different servo size / CAD params    | [cad.md → Servo sizes and the Fusion add-in](cad.md#servo-sizes-and-the-fusion-add-in)                                                     |
+| Servo axes and safe ranges           | [servos.md → Robot layout and movement](../hardware/servos.md#robot-layout-and-movement)                                                        |
+| Wire and flash (before this page)    | [hardware/electronics.md → Wiring](../hardware/electronics.md#wiring) · [flash.md](../flash.md)                            |
 
 

@@ -15,7 +15,7 @@ A small robot on your desk. It moves, changes its face, and rings a bell as your
 | Thinks or waits | Looks up |
 | Finishes the task | Rings the bell |
 
-Open source. Print the body, wire the ESP32, servos, OLED, and speaker to three breakout modules ([wiring](docs/hardware/wiring.md)), flash it, and it joins your Wi-Fi.
+Open source. Print the body, wire the ESP32, servos, OLED, and speaker to three breakout modules ([wiring](docs/hardware/electronics.md#wiring)), flash it, and it joins your Wi-Fi.
 
 **Works with** Claude Code — via [`tiny-engineer setup`](docs/integration.md) — or any agent or script that can POST ([integration guide](docs/integration.md) · [HTTP API](docs/api.md)), including speech through [`POST /play`](docs/api.md#post-play).
 
@@ -23,9 +23,9 @@ Open source. Print the body, wire the ESP32, servos, OLED, and speaker to three 
 
 | | |
 | --- | --- |
-| **Parts (electronics + 5× SG90 Servos)** | [shopping list](docs/shopping.md): PCA9685, MAX98357A, and USB-C breakouts plus ESP32, servos, OLED, and speaker |
+| **Parts (electronics + 5× SG90 Servos)** | [shopping list](docs/getting-started.md#shopping-list): PCA9685, MAX98357A, and USB-C breakouts plus ESP32, servos, OLED, and speaker |
 | **Also needed** | 3D printer + filament; M2 screws; **5 V / ≥2 A** USB supply |
-| **Tools** | Soldering iron and wires for the breakout harness — [wiring](docs/hardware/wiring.md) |
+| **Tools** | Soldering iron and wires for the breakout harness — [wiring](docs/hardware/electronics.md#wiring) |
 | **Difficulty** | **Medium** - fair first hardware project for a software engineer, not a one-LED kit. Optional primer: [From Code to Circuits](docs/hardware-for-software-engineers/README.md) |
 
 **Print → Connect → Flash → Assemble** - step-by-step: **[Getting started](docs/getting-started.md)**.
@@ -66,14 +66,23 @@ Details: [Integrations](docs/integration.md) · [HTTP API](docs/api.md) · [USB 
 
 | You want to… | Start here |
 | --- | --- |
-| Build the robot | [Getting started](docs/getting-started.md) |
-| Buy parts | [Shopping list](docs/shopping.md) |
-| Flash the board | [Flash](docs/flash.md) (`pio run -t upload`) |
-| Assemble the prints | [Assembly](docs/3d/assembly.md) |
+| Build the robot (checklist, shopping list) | [Getting started](docs/getting-started.md) |
 | Print the parts | [3D models](3d_models/README.md) |
-| Hook up an agent | [Integrations](docs/integration.md) |
-| Call the HTTP API | [API](docs/api.md) |
-| Anything else | [Docs index](docs/README.md) |
+| Wire the electronics | [Electronics](docs/hardware/electronics.md) |
+| Servo ranges and axes | [Servos](docs/hardware/servos.md) |
+| Assemble the prints | [Assembly](docs/3d/assembly.md) |
+| Flash the board | [Flash](docs/flash.md) (`pio run -t upload`) |
+| Bench and software tests | [Testing](docs/testing.md) |
+| Hook up an agent (CLI, REST, adding a new agent) | [Integrations](docs/integration.md) |
+| Call the HTTP API | [API](docs/api.md) · add a setting: [Settings](docs/settings.md) |
+| USB serial transport | [Serial](docs/serial.md) |
+| Sleep / wake on screen lock | [Screen lock](docs/screen-lock.md) |
+| Change the firmware (extensions, eye styles, audio) | [Firmware internals](docs/firmware.md) |
+| Change the CAD | [CAD](docs/3d/cad.md) |
+| Optional mods | [Mods](mods/README.md) |
+| Learn the electronics from scratch | [Hardware for software engineers](docs/hardware-for-software-engineers/README.md) |
+
+**Source of truth:** pin constants in firmware (`include/pins.h`); electrical detail in [Electronics](docs/hardware/electronics.md); HTTP shapes in [API](docs/api.md).
 
 ## License
 

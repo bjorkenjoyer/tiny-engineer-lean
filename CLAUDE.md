@@ -52,7 +52,7 @@ When adding, removing, or changing method, path, or query params of any HTTP rou
 
 1. **Web UI API page** — [`ui/src/views/ApiReference.tsx`](ui/src/views/ApiReference.tsx): endpoint table and param lists for `/anim`, `/settings`, `/test/servo`
 2. **API reference** — [`docs/api.md`](docs/api.md)
-3. **Summaries** — if the endpoint list, params, or boot URLs changed: [`README.md`](README.md) and [`docs/hardware/testing.md`](docs/hardware/testing.md)
+3. **Summaries** — if the endpoint list, params, or boot URLs changed: [`README.md`](README.md) and [`docs/testing.md` → Bench tests](docs/testing.md#bench-tests)
 4. **Route table** — add the route to `kRoutes` in [`src/http/routes.cpp`](src/http/routes.cpp) with its access rule. 404 and 405 answers come from that table
 
 Web UI API page: one-line route descriptions only (except supported-parameter lists). Param values must match `docs/api.md` exactly.
@@ -74,9 +74,9 @@ Breaking rules, SemVer mapping, and examples: [CONTRIBUTING.md](CONTRIBUTING.md)
 - **HTTP routes** — add the route to `kRoutes` in `src/http/routes.cpp` with its `Access` level; `Refusal::check` enforces it. Routes with fields read a JSON body through `readJsonBody`; only `POST /anim` (`name`) and `/play` take other input, because the agent packages depend on them.
 - **Web UI** — Preact + TypeScript in `ui/src`, plain `preact` / `preact/hooks` imports (no compat). One component per file; shared components in `ui/src/components`, helpers in `ui/src/lib`. `npm run lint --prefix ui` runs `tsc` and type-checked ESLint, which forbids `.then` / `.catch` chains (use try/catch). Keep markup and class names when refactoring: the CSS styles them by class and id.
 - **Integrations** — add/extend package tests; prefer short timeouts and ignore network errors so a missing robot does not stall the agent.
-- **CAD** — edit `.f3d` **and** export affected `3mf`. Save the `.f3d` at the SG90 preset. CERN-OHL-S. Do not swap `AiEmblem.3mf` as branding. New parts: [docs/3d/adding-parts.md](docs/3d/adding-parts.md).
+- **CAD** — edit `.f3d` **and** export affected `3mf`. Save the `.f3d` at the SG90 preset. CERN-OHL-S. Do not swap `AiEmblem.3mf` as branding. New parts: [docs/3d/cad.md → Adding parts to the CAD](docs/3d/cad.md#adding-parts-to-the-cad).
 - **Mods** — optional add-ons under `mods/<mod_name>/`. Models live in `3d_models/{cad,parts}/`. Commit `type(mods)` and name the mod in the summary. `feat(mods)` / `fix(mods)` do not version stock CAD. See [mods/README.md](mods/README.md).
-- **Motion** — poses −1..1 mapped to saved min/max; see [docs/robot-movement.md](docs/robot-movement.md). Do not widen NVS servo clamps without testing on a real robot.
+- **Motion** — poses −1..1 mapped to saved min/max; see [docs/hardware/servos.md → Robot layout and movement](docs/hardware/servos.md#robot-layout-and-movement). Do not widen NVS servo clamps without testing on a real robot.
 - **OLED eye styles** — add/register under `src/display/eyes/styles/` ([docs/firmware.md](docs/firmware.md#oled-eye-styles)). Keep `draw` cheap so I2S audio does not underrun (slow/gappy speech, clipped welcome); see **Keep audio fed** in that README.
 - **Secrets** — no `.env`, tokens, or Wi-Fi passwords in logs or screenshots.
 
@@ -93,8 +93,8 @@ Breaking rules, SemVer mapping, and examples: [CONTRIBUTING.md](CONTRIBUTING.md)
 | HTTP API | [docs/api.md](docs/api.md) |
 | Drive robot from any IDE | [docs/integration.md](docs/integration.md) |
 | Settings layers | [docs/settings.md](docs/settings.md) |
-| Servo axes / ranges | [docs/robot-movement.md](docs/robot-movement.md) |
+| Servo axes / ranges | [docs/hardware/servos.md → Robot layout and movement](docs/hardware/servos.md#robot-layout-and-movement) |
 | Firmware internals: extensions, eye styles, audio underrun | [docs/firmware.md](docs/firmware.md#keep-audio-fed-i2s-underrun) |
 | Tests | [docs/testing.md](docs/testing.md) |
 | Humans contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Docs index | [docs/README.md](docs/README.md) |
+| Docs index | [README.md → Documentation](README.md#documentation) |

@@ -4,13 +4,13 @@ Printable parts and source CAD for the Tiny Engineer desk robot.
 
 ## Source CAD (edit / resize)
 
-The full assembly — all components composed — lives in [`cad/TinyEngineer.f3d`](cad/TinyEngineer.f3d) (Autodesk Fusion). Open that file to adjust the model or adapt it to different hardware sizing (e.g. different servos). Parametric servo sizes and the Fusion add-in: [docs/3d/parametric-design.md](../docs/3d/parametric-design.md).
+The full assembly — all components composed — lives in [`cad/TinyEngineer.f3d`](cad/TinyEngineer.f3d) (Autodesk Fusion). Open that file to adjust the model or adapt it to different hardware sizing (e.g. different servos). Parametric servo sizes and the Fusion add-in: [docs/3d/cad.md → Servo sizes and the Fusion add-in](../docs/3d/cad.md#servo-sizes-and-the-fusion-add-in).
 
-**Adding a new part** (parametric rules, timeline, `PRINT_LAYOUT`, Servo Configurator, export, optional mods): [docs/3d/adding-parts.md](../docs/3d/adding-parts.md). Optional / community mods: [`mods/`](../mods/).
+**Adding a new part** (parametric rules, timeline, `PRINT_LAYOUT`, Servo Configurator, export, optional mods): [docs/3d/cad.md → Adding parts to the CAD](../docs/3d/cad.md#adding-parts-to-the-cad). Optional / community mods: [`mods/`](../mods/).
 
 ## Printables
 
-Individual parts are exported under [`parts/{servo_id}/`](parts/). Match the folder to the servos you bought ([which servo](../docs/shopping.md)). `stl/` next to `3mf/` is the same mesh in binary STL. `step/` next to those is CAD interchange (BRep STEP), not a printable mesh for a home slicer.
+Individual parts are exported under [`parts/{servo_id}/`](parts/). Match the folder to the servos you bought ([which servo](../docs/getting-started.md#shopping-list)). `stl/` next to `3mf/` is the same mesh in binary STL. `step/` next to those is CAD interchange (BRep STEP), not a printable mesh for a home slicer.
 
 Print the **`.3mf` files in `parts/sg90/3mf/`**. They are ready to print in an orientation that does not need supports. **PLA** or **PETG**. Start with [Print first](#print-first).
 
@@ -18,10 +18,10 @@ Print the **`.3mf` files in `parts/sg90/3mf/`**. They are ready to print in an o
 
 **Home printers only.** Print these two small testers from that folder **before** the rest of the set. Do not print the full robot until both fit. Skip this step when ordering from a service (testers alone are rarely worth the min fee + shipping).
 
-1. **`ServoSizingTester.3mf`** — seat a real servo; do not force it. The body should slide, tabs sit, holes line up, and the shaft should have clearance. Tight or loose → sand/ream, or adjust servo CAD params ([parametric design](../docs/3d/parametric-design.md)).
-2. **`ScrewSizingTest.3mf`** — M2 screw pilot-hole tolerance. Each hole is marked with its diameter. Drive an M2 screw into each hole and pick the tightest size that still cuts a thread (does not spin freely / slide through). Set Fusion user parameter `screw_thread_diameter` to that marked value, then re-export before printing structural parts. Details: [M2 screw holes](../docs/3d/parametric-design.md#m2-screw-holes).
+1. **`ServoSizingTester.3mf`** — seat a real servo; do not force it. The body should slide, tabs sit, holes line up, and the shaft should have clearance. Tight or loose → sand/ream, or adjust servo CAD params ([parametric design](../docs/3d/cad.md#servo-sizes-and-the-fusion-add-in)).
+2. **`ScrewSizingTest.3mf`** — M2 screw pilot-hole tolerance. Each hole is marked with its diameter. Drive an M2 screw into each hole and pick the tightest size that still cuts a thread (does not spin freely / slide through). Set Fusion user parameter `screw_thread_diameter` to that marked value, then re-export before printing structural parts. Details: [M2 screw holes](../docs/3d/cad.md#m2-screw-holes).
 
-Assembly uses **M2 screws** that thread directly into the printed PLA/PETG — no glue, no heat-set inserts. Easy to dismount and modify later. Buyer cart (electronics + screw qty + supply): [docs/shopping.md](../docs/shopping.md). Overall build order: [docs/getting-started.md](../docs/getting-started.md). Mechanical procedure: [docs/3d/assembly.md](../docs/3d/assembly.md). Per-step lengths: [screw list](#screws) below.
+Assembly uses **M2 screws** that thread directly into the printed PLA/PETG — no glue, no heat-set inserts. Easy to dismount and modify later. Buyer cart (electronics + screw qty + supply): [docs/getting-started.md → Shopping list](../docs/getting-started.md#shopping-list). Overall build order: [docs/getting-started.md](../docs/getting-started.md). Mechanical procedure: [docs/3d/assembly.md](../docs/3d/assembly.md). Per-step lengths: [screw list](#screws) below.
 
 ### LampDiffuser (thin walls)
 
@@ -39,9 +39,9 @@ UI labels move between versions — search the setting name rather than hunting 
 
 ### Screws
 
-**Spec:** M2 screws, **pan-head or button-head** — heads normally sit on the plastic surface. `BottomCover` has recessed head pockets; use heads no larger than **4.0 mm diameter × 2.0 mm high** so the underside rests flat. CAD default pilot is **2.1 mm** (Fusion user parameter `screw_thread_diameter`); if your `ScrewSizingTest` winner differs, re-export at that diameter before printing structural parts. Details: [M2 screw holes](../docs/3d/parametric-design.md#m2-screw-holes).
+**Spec:** M2 screws, **pan-head or button-head** — heads normally sit on the plastic surface. `BottomCover` has recessed head pockets; use heads no larger than **4.0 mm diameter × 2.0 mm high** so the underside rests flat. CAD default pilot is **2.1 mm** (Fusion user parameter `screw_thread_diameter`); if your `ScrewSizingTest` winner differs, re-export at that diameter before printing structural parts. Details: [M2 screw holes](../docs/3d/cad.md#m2-screw-holes).
 
-**BOM for the SG90 build** (`parts/sg90/`). Buy quantities: [docs/shopping.md](../docs/shopping.md). Pilots are cut as deep as practical so nearby lengths often work too; if you already have different M2 lengths, test-fit before buying a full set. Per-step placement: [assembly guide](../docs/3d/assembly.md).
+**BOM for the SG90 build** (`parts/sg90/`). Buy quantities: [docs/getting-started.md → Shopping list](../docs/getting-started.md#shopping-list). Pilots are cut as deep as practical so nearby lengths often work too; if you already have different M2 lengths, test-fit before buying a full set. Per-step placement: [assembly guide](../docs/3d/assembly.md).
 
 **Per robot (qty is source of truth):**
 
@@ -180,16 +180,16 @@ The script re-measures every `parts/{servo_id}/stl/` folder that has a `LaptopSc
 
 Add-in code lives in [`fusion/TinyEngineerTools/`](fusion/TinyEngineerTools/). Folder name, `TinyEngineerTools.py`, and `TinyEngineerTools.manifest` must stay the same.
 
-Install, servo parameters, configurator, and export: [docs/3d/parametric-design.md](../docs/3d/parametric-design.md).
+Install, servo parameters, configurator, and export: [docs/3d/cad.md → Servo sizes and the Fusion add-in](../docs/3d/cad.md#servo-sizes-and-the-fusion-add-in).
 
 ## Next steps
 
 Return to the build checklist: [docs/getting-started.md](../docs/getting-started.md) ([§2 Print](../docs/getting-started.md#2-print) done). Connect and flash **before** opening the mechanical guide.
 
-1. Wire, then flash: [docs/hardware/wiring.md](../docs/hardware/wiring.md), [docs/flash.md](../docs/flash.md)
+1. Wire, then flash: [docs/hardware/electronics.md → Wiring](../docs/hardware/electronics.md#wiring), [docs/flash.md](../docs/flash.md)
 2. Assemble in one run: [docs/3d/assembly.md](../docs/3d/assembly.md)
-3. Servo axes and safe ranges: [docs/robot-movement.md](../docs/robot-movement.md)
-4. Bring-up and failures: [docs/hardware/testing.md](../docs/hardware/testing.md)
+3. Servo axes and safe ranges: [docs/hardware/servos.md → Robot layout and movement](../docs/hardware/servos.md#robot-layout-and-movement)
+4. Bring-up and failures: [docs/testing.md → Bench tests](../docs/testing.md#bench-tests)
 
 ## License
 

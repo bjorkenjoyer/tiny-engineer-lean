@@ -13,7 +13,7 @@ Firmware is Arduino on [PlatformIO](https://platformio.org/) ([pioarduino](https
 1. Install [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation.html) (or the PlatformIO IDE extension).
    Also install [Node.js](https://nodejs.org/) 20.19+ on 20.x, or 22.12+: `pio run` builds the web UI in [`ui/`](../ui/) with npm and embeds it in the firmware.
 2. Use a USB-C **data** cable. Charge-only cables fail upload and serial.
-3. Plug the data cable into the **Adafruit 5993** USB-C once its D+/D− are wired, or the C3-Zero onboard USB-C before that — [hardware/wiring.md](hardware/wiring.md).
+3. Plug the data cable into the **Adafruit 5993** USB-C once its D+/D− are wired, or the C3-Zero onboard USB-C before that — [hardware/electronics.md → Wiring](hardware/electronics.md#wiring).
 
 ### Build, upload, serial
 
@@ -59,12 +59,12 @@ Fatal init hangs and blinks the RGB **red**. Count flashes before the long gap:
 | 1 | PCA9685 not found on I2C `0x40` — PCA9685 not wired, or wiring / address |
 | 2 | MAX98357A / I2S init failed |
 
-Details: [hardware/testing.md — boot-failure blink codes](hardware/testing.md#boot-failure-blink-codes).
+Details: [testing.md — boot-failure blink codes](testing.md#boot-failure-blink-codes).
 
 ### If something looks wrong
 
 - **Bare ESP32-C3-Zero only:** the upload can still succeed. Firmware then halts looking for the PCA9685 (1 blink, ~3 s gap). No `TinyEngineer-XXXX` Wi‑Fi until the module is wired to the PCA9685. That is expected, not a bad flash.
-- **Serial monitor:** older builds may print Preferences `NOT_FOUND` on first boot (empty settings). That is not a failed flash. With `serial_log` off (default), most boot lines stay quiet. A fatal halt always prints `HALT: …` and `LED blinks: N` — see [boot-failure blink codes](hardware/testing.md#boot-failure-blink-codes).
+- **Serial monitor:** older builds may print Preferences `NOT_FOUND` on first boot (empty settings). That is not a failed flash. With `serial_log` off (default), most boot lines stay quiet. A fatal halt always prints `HALT: …` and `LED blinks: N` — see [boot-failure blink codes](testing.md#boot-failure-blink-codes).
 
 **Stop here.** Do not complete the setup wizard (home Wi-Fi, ranges, OLED, LED, speaker) until the robot is assembled — [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi). Then return to [getting-started](getting-started.md) and assemble.
 

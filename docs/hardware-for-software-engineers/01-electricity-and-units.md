@@ -93,7 +93,7 @@ Three ways beginners destroy boards. Each is a **wiring mistake**, not a firmwar
 | **Reversed polarity** | Swapped power + and − on a module | Dead module or MCU — may be instant |
 | **Logic overvoltage** | 5 V signal into ESP32 GPIO / 3.3 V input | Damaged pin or chip — flaky then dead |
 
-**Before first power-on:** visual check, then continuity test (power **off**) — no beep between 5V and GND; every module's GND tied together. Assembly checks: [wiring.md](../hardware/wiring.md).
+**Before first power-on:** visual check, then continuity test (power **off**) — no beep between 5V and GND; every module's GND tied together. Assembly checks: [electronics.md → Wiring](../hardware/electronics.md#wiring).
 
 ---
 
@@ -166,7 +166,7 @@ flowchart TB
   PCApwr --> SERVOS
 ```
 
-**5 V domain** — USB comes in through the Adafruit 5993 USB-C breakout ([wiring.md](../hardware/wiring.md#usb-connector-5993)) and feeds:
+**5 V domain** — USB comes in through the Adafruit 5993 USB-C breakout ([electronics.md → USB connector (5993)](../hardware/electronics.md#usb-connector-5993)) and feeds:
 - ESP32 **5V** input (then an onboard LDO drops to 3.3 V for the chip)
 - PCA9685 **5V** and **V+** (servo motor power)
 - MAX98357A **Vin** (audio amp)
@@ -188,10 +188,10 @@ Five PowerHD HD-1370A servos at stall draw on the order of **1.3–1.6 A**. **SG
 
 Every module — ESP32, PCA9685, OLED, amp, servos — ties GND to the same net. Power without shared GND is like deploying microservices that can't reach each other's network.
 
-Full stall math and symptom tables: [power.md](../hardware/power.md).
+Full stall math and symptom tables: [electronics.md → Power](../hardware/electronics.md#power).
 
 ---
 
 **Next:** [Microcontrollers and ESP32](02-microcontrollers-and-esp32.md)
 
-**Reference:** [hardware/power.md](../hardware/power.md) · [hardware/wiring.md](../hardware/wiring.md)
+**Reference:** [hardware/electronics.md → Power](../hardware/electronics.md#power) · [hardware/electronics.md → Wiring](../hardware/electronics.md#wiring)

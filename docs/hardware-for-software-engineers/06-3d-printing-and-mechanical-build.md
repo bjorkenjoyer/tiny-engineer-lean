@@ -62,7 +62,7 @@ The models are **prepared with clearance** so printed parts and hardware (servos
 
 **Screws:** assembly uses **M2** screws that thread directly into the printed plastic — no glue, no heat-set inserts. Shopping list (M2×4 / ×8 / ×16 + nuts; same lengths for every servo preset) lives in the [3D models README](../../3d_models/README.md#screws). Join order: [assembly guide](../3d/assembly.md). Test fit as you go.
 
-**If M2 screws feel loose (slide instead of cutting a thread):** print tolerances ate the pilot. Print [`ScrewSizingTest.3mf`](../../3d_models/README.md#print-first) first (alongside [`ServoSizingTester`](../../3d_models/README.md#print-first)), pick the labeled hole that bites firmly, set Fusion `screw_thread_diameter` to that diameter, and re-export. CAD default / shipped parts use **2.1 mm**. Full write-up: [M2 screw holes](../3d/parametric-design.md#m2-screw-holes).
+**If M2 screws feel loose (slide instead of cutting a thread):** print tolerances ate the pilot. Print [`ScrewSizingTest.3mf`](../../3d_models/README.md#print-first) first (alongside [`ServoSizingTester`](../../3d_models/README.md#print-first)), pick the labeled hole that bites firmly, set Fusion `screw_thread_diameter` to that diameter, and re-export. CAD default / shipped parts use **2.1 mm**. Full write-up: [M2 screw holes](../3d/cad.md#m2-screw-holes).
 
 ---
 
@@ -85,13 +85,13 @@ The models are **prepared with clearance** so printed parts and hardware (servos
 - Antenna keep-out adjustment
 - Desk/chair scale for your desk
 
-Parts use **M2** screws (`screw_thread_diameter` pilot). Servo pockets follow the selected Fusion preset, not one fixed body size. Swapping servos means picking a preset (or adding one) and reprinting — not just firmware. Servo user parameters, screw pilots, the Fusion add-in (configurator + exporter), and how to add a preset: [parametric design](../3d/parametric-design.md).
+Parts use **M2** screws (`screw_thread_diameter` pilot). Servo pockets follow the selected Fusion preset, not one fixed body size. Swapping servos means picking a preset (or adding one) and reprinting — not just firmware. Servo user parameters, screw pilots, the Fusion add-in (configurator + exporter), and how to add a preset: [parametric design](../3d/cad.md#servo-sizes-and-the-fusion-add-in).
 
 ### Export workflow
 
 1. Open `TinyEngineer.f3d` in Fusion (free personal license exists)
 2. Apply a servo preset; set `screw_thread_diameter` from your [`ScrewSizingTest`](../../3d_models/README.md#print-first) if needed
-3. Export with **Tiny Engineer Parts Exporter** into `parts/{servo_id}/3mf/` (see [parametric design](../3d/parametric-design.md))
+3. Export with **Tiny Engineer Parts Exporter** into `parts/{servo_id}/3mf/` (see [parametric design](../3d/cad.md#servo-sizes-and-the-fusion-add-in))
 4. Print testers first, then the rest, and test fit
 
 Manual single-body export is fine for a one-off tweak; keep the file under that servo’s `3mf/` folder, not a flat `3d_models/parts/` dump.
@@ -112,7 +112,7 @@ Step-by-step SOP: [assembly.md](../3d/assembly.md). Use that guide for the build
 
 ### Range of motion before closing shell
 
-Command each joint through safe range ([robot-movement.md](../robot-movement.md)). Listen for buzzing (stall). Adjust horns or setup-AP min/max (NVS) before trapping servos in plastic.
+Command each joint through safe range ([servos.md → Robot layout and movement](../hardware/servos.md#robot-layout-and-movement)). Listen for buzzing (stall). Adjust horns or setup-AP min/max (NVS) before trapping servos in plastic.
 
 ### USB and service access
 
@@ -142,4 +142,4 @@ Electronics can ship slow. Start printing **structural parts** (chest, head, cha
 
 **Next:** [Power budgets and safety](07-power-budgets-and-safety.md)
 
-**Reference:** [assembly.md](../3d/assembly.md) · [3d_models/README.md](../../3d_models/README.md) · [cad/TinyEngineer.f3d](../../3d_models/cad/TinyEngineer.f3d) · [parametric design](../3d/parametric-design.md) · [robot-movement.md](../robot-movement.md)
+**Reference:** [assembly.md](../3d/assembly.md) · [3d_models/README.md](../../3d_models/README.md) · [cad/TinyEngineer.f3d](../../3d_models/cad/TinyEngineer.f3d) · [parametric design](../3d/cad.md#servo-sizes-and-the-fusion-add-in) · [servos.md → Robot layout and movement](../hardware/servos.md#robot-layout-and-movement)

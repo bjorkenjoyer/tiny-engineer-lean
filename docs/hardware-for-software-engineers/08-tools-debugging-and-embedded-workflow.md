@@ -78,7 +78,7 @@ Don't assemble everything, power on, and hope. **Bisect** like a failing integra
 | 5. + I2S amp + speaker | Audio test endpoint or animation with sound |
 | 6. + mechanical shell | Range of motion, no binding |
 
-Failure table and expected boot sequence: [testing.md](../hardware/testing.md).
+Failure table and expected boot sequence: [testing.md](../testing.md#bench-tests).
 
 ---
 
@@ -142,4 +142,4 @@ You're ready for [getting-started.md § Prove it](../getting-started.md#7-prove-
 
 **Next:** [How it all fits together](09-how-it-all-fits-together.md)
 
-**Reference:** [hardware/testing.md](../hardware/testing.md) · [getting-started.md](../getting-started.md) · [integration.md](../integration.md)
+**Reference:** [testing.md → Bench tests](../testing.md#bench-tests) · [getting-started.md](../getting-started.md) · [integration.md](../integration.md)

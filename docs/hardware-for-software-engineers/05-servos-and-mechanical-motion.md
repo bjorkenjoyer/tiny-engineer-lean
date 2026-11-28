@@ -6,7 +6,7 @@
 
 ## What a hobby servo is
 
-A **position servo** (hobby analog micro servos in this build — [which servo](../3d/parametric-design.md)) contains:
+A **position servo** (hobby analog micro servos in this build — [which servo](../3d/cad.md#servo-sizes-and-the-fusion-add-in)) contains:
 
 - Motor
 - Gear train
@@ -72,7 +72,7 @@ Two layers of limits:
 | **Mechanical** | Horn hits shell, linkage binds, servo stalls | Your assembly |
 | **Safe software** | Clamped angles per joint | `SERVO_SPECS` in firmware |
 
-Always respect **safe ranges** for the assembled robot — [robot-movement.md](../robot-movement.md). `POST /test/movement` sweeps each joint inside its saved min/max; don't slam full electrical range into a built shell.
+Always respect **safe ranges** for the assembled robot — [servos.md → Robot layout and movement](../hardware/servos.md#robot-layout-and-movement). `POST /test/movement` sweeps each joint inside its saved min/max; don't slam full electrical range into a built shell.
 
 **Tune after assembly:** stock defaults are a narrow 80°–100° band; widen per joint in the setup AP guided calibration (saved to NVS) or reorient the horn — don't "just command less" in one script and forget. Stock defaults live in `SERVO_SPECS`; assembled motion uses the saved min/max.
 
@@ -108,7 +108,7 @@ flowchart LR
 4. Chip outputs 50 Hz PWM on channel 0–4
 5. Servo moves
 
-**Channel → joint mapping** (names only — angles in [robot-movement.md](../robot-movement.md)):
+**Channel → joint mapping** (names only — angles in [servos.md → Robot layout and movement](../hardware/servos.md#robot-layout-and-movement)):
 
 | Channel | Joint | Motion |
 | --- | --- | --- |
@@ -149,4 +149,4 @@ Software can clamp angles; it can't un-strip a gear. Don't wait until the chest 
 
 **Next:** [3D printing and mechanical build](06-3d-printing-and-mechanical-build.md)
 
-**Reference:** [robot-movement.md](../robot-movement.md) · [hardware/servos.md](../hardware/servos.md) · [api.md](../api.md)
+**Reference:** [servos.md → Robot layout and movement](../hardware/servos.md#robot-layout-and-movement) · [hardware/servos.md](../hardware/servos.md) · [api.md](../api.md)

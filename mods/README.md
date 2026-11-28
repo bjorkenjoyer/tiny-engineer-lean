@@ -36,7 +36,7 @@ Firmware loads `/welcome.cue` (and the other clip names) from LittleFS at boot. 
 
 ## Workflow
 
-Design, timeline, `PRINT_LAYOUT`, export, and checklist: [docs/3d/adding-parts.md](../docs/3d/adding-parts.md).
+Design, timeline, `PRINT_LAYOUT`, export, and checklist: [docs/3d/cad.md → Adding parts to the CAD](../docs/3d/cad.md#adding-parts-to-the-cad).
 
 ## Commits
 
@@ -192,7 +192,7 @@ Drop the printed plunger into the chimney, then connect the jumpers to the ESP32
 ![Finished bell button](bell_button/assembly_visuals/top_button.jpg)
 
 1. Place `Button` into the center opening (chimney) of `ButtonPocket` so it rests on the micro-switch plunger and sticks up through `Bell`.
-2. Connect one jumper to an ESP32-C3-Zero **GND** pad and the other to a free GPIO ([pinout](../docs/hardware/pinout.md#free--default-function-pads)). Default firmware pin is **GP20** — use that unless you pick another allowed pin.
+2. Connect one jumper to an ESP32-C3-Zero **GND** pad and the other to a free GPIO ([pinout](../docs/hardware/electronics.md#free--default-function-pads)). Default firmware pin is **GP20** — use that unless you pick another allowed pin.
 3. In the web UI open **Extensions**, turn **Push button** **on**, confirm the pin (default **GP20**; also allowed: GP6, GP7, GP21), and save. Without that toggle the switch does nothing. Change the pin there any time — move the signal wire to match.
 4. Open **Actions** and add two rules for **`button.down`** (fire-all: both run on every press):
 
@@ -257,7 +257,7 @@ Fusion source: [`3d_models/cad/TinyEngineerLcdCabinet.f3d`](lcd_cabinet/3d_model
 
 1. Print every part under [`3d_models/parts/all/`](lcd_cabinet/3d_models/parts/all/) (`3mf` or `stl`).
 2. Fit the printed parts together. Open [`TinyEngineerLcdCabinet.f3d`](lcd_cabinet/3d_models/cad/TinyEngineerLcdCabinet.f3d) and use it as the reference for how the pieces stack. Seat the LCD module in `DisplayCase` and close it with `DisplayCover`.
-3. Connect the LCD to the shared I2C bus, the same nets as the OLED ([pinout](../docs/hardware/pinout.md), [wiring](../docs/hardware/wiring.md)). Match the signal names, not the wire colors:
+3. Connect the LCD to the shared I2C bus, the same nets as the OLED ([pinout](../docs/hardware/electronics.md#pinout), [wiring](../docs/hardware/electronics.md#wiring)). Match the signal names, not the wire colors:
 
    | Waveshare pin | ESP32-C3-Zero |
    | --- | --- |

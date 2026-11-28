@@ -21,7 +21,7 @@ flowchart TB
   AMP --> SPK[Speaker]
 ```
 
-Pin numbers and timing: [interfaces.md](../hardware/interfaces.md).
+Pin numbers and timing: [electronics.md → Interfaces](../hardware/electronics.md#interfaces).
 
 ---
 
@@ -68,11 +68,11 @@ ESP32 is master: it generates clocks and **pushes**. The MAX98357A receives and 
 
 > **If you've written backend code…** I2C is REST. I2S is a one-way socket pumping PCM. While audio plays, samples go out at 22050 Hz until you stop.
 
-Firmware here: **22050 Hz**, 16-bit. Amp is mono; firmware writes the same sample to both stereo slots. GAIN and SD stay unwired and the module defaults apply — [wiring.md](../hardware/wiring.md).
+Firmware here: **22050 Hz**, 16-bit. Amp is mono; firmware writes the same sample to both stereo slots. GAIN and SD stay unwired and the module defaults apply — [electronics.md → Wiring](../hardware/electronics.md#wiring).
 
 **Trap:** speaker connects **SPK+** to **SPK−** only. **SPK− is not GND.** Tying it to ground can damage the amp. #1 audio wiring mistake.
 
-More: [interfaces.md](../hardware/interfaces.md) · [components.md](../hardware/components.md).
+More: [electronics.md → Interfaces](../hardware/electronics.md#interfaces) · [electronics.md → Components](../hardware/electronics.md#components).
 
 ---
 
@@ -84,7 +84,7 @@ Hobby **position servos** don't care about "what percent of the time it's on." T
 
 They expect about **50 repeats per second** (a 20 ms window). Inside that window, a HIGH of roughly **1–2 ms** sets the angle. Neutral is typically ~1.5 ms. The servo measures **time**, not voltage.
 
-Firmware maps 0–180° to **800–2200 µs** ([servos.md](../hardware/servos.md)). Mechanical safe ranges are tighter — [robot-movement.md](../robot-movement.md).
+Firmware maps 0–180° to **800–2200 µs** ([servos.md](../hardware/servos.md)). Mechanical safe ranges are tighter — [servos.md → Robot layout and movement](../hardware/servos.md#robot-layout-and-movement).
 
 **Why a PCA9685:** Wi-Fi + I2S + five servos on one chip makes timing jitter. The PCA9685 is a **PWM worker**: ESP32 sends an angle over I2C; the chip keeps emitting a clean 50 Hz pulse.
 
@@ -109,7 +109,7 @@ Joints and horns: [Ch. 05](05-servos-and-mechanical-motion.md).
 
 ## USB — one cable, two jobs
 
-The robot USB-C is an Adafruit 5993 breakout — [wiring.md](../hardware/wiring.md#usb-connector-5993). It does:
+The robot USB-C is an Adafruit 5993 breakout — [electronics.md → USB connector (5993)](../hardware/electronics.md#usb-connector-5993). It does:
 
 - **5 V power** — feeds the whole robot
 - **D+ / D−** — native USB to the ESP32 for flash and serial (`stdout`)
@@ -133,4 +133,4 @@ You'll never route I2S to the OLED. Similar names, different jobs.
 
 **Next:** [Servos and mechanical motion](05-servos-and-mechanical-motion.md)
 
-**Reference:** [hardware/interfaces.md](../hardware/interfaces.md) · [hardware/servos.md](../hardware/servos.md) · [api.md](../api.md)
+**Reference:** [hardware/electronics.md → Interfaces](../hardware/electronics.md#interfaces) · [hardware/servos.md](../hardware/servos.md) · [api.md](../api.md)

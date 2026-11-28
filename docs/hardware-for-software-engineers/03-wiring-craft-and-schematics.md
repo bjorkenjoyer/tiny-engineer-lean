@@ -18,7 +18,7 @@ This build uses Dupont on **servos**, **OLED**, and **ESP32** so those parts unp
 
 **Breadboard** — spring clips, no solder. Great for blinking an LED. Wires pop out. Too bulky for this robot.
 
-The robot is a soldered harness of breakout modules ([wiring.md](../hardware/wiring.md), [shopping](../shopping.md)). Those joints have to survive a small printed body. Vibration and tight space kill breadboard builds.
+The robot is a soldered harness of breakout modules ([electronics.md → Wiring](../hardware/electronics.md#wiring), [shopping](../getting-started.md#shopping-list)). Those joints have to survive a small printed body. Vibration and tight space kill breadboard builds.
 
 **Practical split:**
 - **Solder** the boards that stay in the robot: USB-C breakout, PCA9685 servo driver, audio amp, and the power/signal harness between them
@@ -47,7 +47,7 @@ You don't need a full EE schematic. You need the **block diagram** mindset:
 
 Tiny Engineer's map: [Tiny Engineer.drawio.png](../wiring/Tiny%20Engineer.drawio.png).
 
-> **If you've written backend code…** The PNG is an architecture diagram. [wiring.md](../hardware/wiring.md) is the connection table. [pinout.md](../hardware/pinout.md) is GPIO allocation. Same system, three views.
+> **If you've written backend code…** The PNG is an architecture diagram. [electronics.md → Wiring](../hardware/electronics.md#wiring) is the connection table. [electronics.md → Pinout](../hardware/electronics.md#pinout) is GPIO allocation. Same system, three views.
 
 **How to use the diagram:**
 1. Find the ESP32 box — trace I2C to PCA9685 and OLED
@@ -78,13 +78,13 @@ Bad solder looks dull and grainy (cold joint). Good joint is shiny and concave. 
 - Don't connect MAX98357A **SPK−** to GND (bridge-tied load — see [Ch. 04](04-buses-and-protocols.md))
 - Don't force a tight 3D-printed pocket onto a servo — ream or reprint instead
 
-Assembly checks before first power: [wiring.md](../hardware/wiring.md#assembly-checks) — read that when you're actually wiring, not this chapter.
+Assembly checks before first power: [electronics.md → Assembly checks](../hardware/electronics.md#assembly-checks) — read that when you're actually wiring, not this chapter.
 
 ---
 
 ## In Tiny Engineer
 
-The drawio and the steps below are the breakout harness: [Tiny Engineer.drawio.png](../wiring/Tiny%20Engineer.drawio.png) and [wiring.md](../hardware/wiring.md). This guide doesn't duplicate the connection table.
+The drawio and the steps below are the breakout harness: [Tiny Engineer.drawio.png](../wiring/Tiny%20Engineer.drawio.png) and [electronics.md → Wiring](../hardware/electronics.md#wiring). This guide doesn't duplicate the connection table.
 
 **Desk smoke order** (wiring mindset — after wire + flash, before the mechanical run):
 1. USB power + GND only → ESP32 boots (LED, serial)
@@ -99,4 +99,4 @@ The drawio and the steps below are the breakout harness: [Tiny Engineer.drawio.p
 
 **Next:** [Buses and protocols](04-buses-and-protocols.md)
 
-**Reference:** [hardware/wiring.md](../hardware/wiring.md) · [wiring/Tiny Engineer.drawio.png](../wiring/Tiny%20Engineer.drawio.png)
+**Reference:** [hardware/electronics.md → Wiring](../hardware/electronics.md#wiring) · [wiring/Tiny Engineer.drawio.png](../wiring/Tiny%20Engineer.drawio.png)

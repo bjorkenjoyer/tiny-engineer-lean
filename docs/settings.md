@@ -55,7 +55,7 @@ Per [HTTP API sync in `CLAUDE.md`](../CLAUDE.md#http-api-sync):
 
 1. [`docs/api.md`](api.md) — GET example JSON, field table, POST curl + param table, apply timing.
 2. [`README.md`](../README.md) — short mention if the Config/settings summary lists settings.
-3. [`docs/hardware/testing.md`](hardware/testing.md) — settings rows in the route table if present.
+3. [`docs/testing.md` → Bench tests](testing.md#bench-tests) — settings rows in the route table if present.
 
 ### 6. Build
 

@@ -41,7 +41,7 @@ Tiny Engineer needs Wi-Fi, five servos, a display, and audio on a desk robot bud
 
 Blink an LED? Firmware toggles one pin between 0 and 1. Same idea scales up: **communication protocols are patterns of zeros and ones on one or more pins over time** — serial (UART), I2C, SPI, I2S, even USB on this chip. Libraries hide the bit timing; underneath it's still GPIO-level signaling.
 
-You don't get unlimited pins. Each pin might be reserved for flash, USB, or boot strapping. Scarcity is real — see [pinout.md](../hardware/pinout.md) for the full map.
+You don't get unlimited pins. Each pin might be reserved for flash, USB, or boot strapping. Scarcity is real — see [electronics.md → Pinout](../hardware/electronics.md#pinout) for the full map.
 
 ---
 
@@ -82,7 +82,7 @@ Espressif makes many ESP32 variants. Tiny Engineer uses **ESP32-C3**:
 
 Not a generic breadboard devkit. It's a compact module with castellated edges, a ceramic antenna, and an onboard RGB LED.
 
-**PlatformIO naming trap:** `board = esp32-c3-devkitm-1` in `platformio.ini` is a **build target name**, not the physical board in your hand. The physical board is the C3-Zero. Same chip, different pin breakout — the project's [pinout.md](../hardware/pinout.md) and [components.md](../hardware/components.md) describe *this* board.
+**PlatformIO naming trap:** `board = esp32-c3-devkitm-1` in `platformio.ini` is a **build target name**, not the physical board in your hand. The physical board is the C3-Zero. Same chip, different pin breakout — the project's [electronics.md → Pinout](../hardware/electronics.md#pinout) and [electronics.md → Components](../hardware/electronics.md#components) describe *this* board.
 
 ### What the ESP32 does here
 
@@ -102,19 +102,19 @@ The firmware dedicates most exposed GPIOs. Rough mental map:
 - **GP2–GP4** — I2S (BCLK, LRC, DIN) to audio amp
 - **GP9** — BOOT button
 - **GP10** — onboard RGB LED
-- **GP18 / GP19** — native USB D− / D+ (Adafruit 5993 USB-C when assembled — [wiring.md](../hardware/wiring.md))
+- **GP18 / GP19** — native USB D− / D+ (Adafruit 5993 USB-C when assembled — [electronics.md → Wiring](../hardware/electronics.md#wiring))
 
 Many other GPIOs are used internally for flash and aren't available. Don't reassign USB pins if you flash over that cable.
 
-Full allocation: [pinout.md](../hardware/pinout.md).
+Full allocation: [electronics.md → Pinout](../hardware/electronics.md#pinout).
 
 ### USB: onboard vs robot connector
 
-The C3-Zero has a USB-C port on the module. **When the robot is assembled**, flash and serial go through the **Adafruit 5993 USB-C**, wired to GPIO18/19. One cable on the robot for power and programming — [wiring.md](../hardware/wiring.md).
+The C3-Zero has a USB-C port on the module. **When the robot is assembled**, flash and serial go through the **Adafruit 5993 USB-C**, wired to GPIO18/19. One cable on the robot for power and programming — [electronics.md → Wiring](../hardware/electronics.md#wiring).
 
 ### The RGB LED is your boot log
 
-Before Wi-Fi works, the LED tells you state: dim green while booting; a fatal init failure hangs and blinks red (1 = PCA9685 missing, 2 = I2S failed). It's the hardware equivalent of a health-check endpoint you can see without serial. Blink table: [hardware/testing.md](../hardware/testing.md#boot-failure-blink-codes).
+Before Wi-Fi works, the LED tells you state: dim green while booting; a fatal init failure hangs and blinks red (1 = PCA9685 missing, 2 = I2S failed). It's the hardware equivalent of a health-check endpoint you can see without serial. Blink table: [testing.md → Boot-failure blink codes](../testing.md#boot-failure-blink-codes).
 
 ### Ceramic antenna — don't bury it
 
@@ -128,4 +128,4 @@ Build, upload, monitor — copy-paste lives in [flash.md](../flash.md). This cha
 
 **Next:** [Wiring craft and schematics](03-wiring-craft-and-schematics.md)
 
-**Reference:** [hardware/components.md](../hardware/components.md) · [hardware/pinout.md](../hardware/pinout.md) · [flash.md](../flash.md)
+**Reference:** [hardware/electronics.md → Components](../hardware/electronics.md#components) · [hardware/electronics.md → Pinout](../hardware/electronics.md#pinout) · [flash.md](../flash.md)
