@@ -295,7 +295,7 @@ mods/<mod_name>/
 
 Mirror stock `3d_models` inside the mod (`cad` + `parts`). Keep CERN-OHL-S licensing consistent with [CERN-OHL-S-2.0](../../LICENSES/CERN-OHL-S-2.0.txt) when you distribute Products based on these designs. Each mod may include a short `README.md` describing what it fits and which `parts/{servo_id}/` folders were exported.
 
-Commit and PR title: `type(mods): summary` — name the mod in the summary. `feat(mods)` / `fix(mods)` do not version the stock CAD revision. Promoting a mod into stock `cad/` and `parts/` is `feat(cad)`. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Commit and PR title: `type(mods): summary` — name the mod in the summary. `feat(mods)` / `fix(mods)` do not version the stock CAD revision. Promoting a mod into stock `cad/` and `parts/` is `feat(cad)`. See [CLAUDE.md → Commits](../../CLAUDE.md#commits).
 
 ### Checklist
 
@@ -325,4 +325,4 @@ Commit and PR title: `type(mods): summary` — name the mod in the summary. `fea
 | Optional mods folder | [`mods/README.md`](../../mods/README.md) |
 | Mechanical assembly | [assembly.md](assembly.md) |
 | Trademark | [trademark policy](../../LICENSES/README.md#trademarks) |
-| Contribute / licenses | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
+| Licenses | [LICENSES/README.md](../../LICENSES/README.md) |

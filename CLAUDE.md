@@ -61,11 +61,27 @@ Web UI API page: one-line route descriptions only (except supported-parameter li
 
 Format: `type(scope): summary` (imperative, lowercase type, no trailing period; PR title same).
 
-Scopes: `firmware`, `http`, `settings`, `anim`, `servos`, `wifi`, `integrations`, `cad`, `mods`, `pcb`, `docs`, `scripts`, `ci`.  
+Scopes: `firmware`, `http`, `settings`, `anim`, `servos`, `wifi`, `integrations`, `cad`, `mods`, `docs`, `scripts`, `ci`.  
 `integrations` = anything under `packages/` or `skills/`. Do not add a new scope per package.  
 `mods` = anything under `mods/`. Name the mod in the summary. Do not add a new scope per mod.
 
-Breaking rules, SemVer mapping, and examples: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+| Type | SemVer |
+| --- | --- |
+| `feat` | MINOR |
+| `fix` | PATCH |
+| `feat!:` / `fix!:` or footer `BREAKING CHANGE:` | MAJOR |
+| `docs`, `style`, `test`, `chore`, `ci`, `refactor` (unless breaking) | no bump |
+
+**Breaking** here means: removed or renamed HTTP route or query param; NVS key rename that drops existing settings; pinout change; default servo range change that invalidates calibration; hook CLI flag or event rename. Mark it with `!` on the type and a `BREAKING CHANGE:` footer. CAD-only `feat(cad)` / `fix(cad)` version the hardware design; promoting a mod into stock `cad/` and `parts/` is `feat(cad)`.
+
+```
+feat(anim): add dead pose
+fix(cad): add screw hole to desk pad
+feat(http)!: drop query alias on /anim
+
+BREAKING CHANGE: POST /anim no longer accepts the old `n` alias; use `name`.
+```
 
 ## By change type (short)
 
@@ -76,7 +92,7 @@ Breaking rules, SemVer mapping, and examples: [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Integrations** — add/extend package tests; prefer short timeouts and ignore network errors so a missing robot does not stall the agent.
 - **CAD** — edit `.f3d` **and** export affected `3mf`. Save the `.f3d` at the SG90 preset. CERN-OHL-S. Do not swap `AiEmblem.3mf` as branding. New parts: [docs/3d/cad.md → Adding parts to the CAD](docs/3d/cad.md#adding-parts-to-the-cad).
 - **Mods** — optional add-ons under `mods/<mod_name>/`. Models live in `3d_models/{cad,parts}/`. Commit `type(mods)` and name the mod in the summary. `feat(mods)` / `fix(mods)` do not version stock CAD. See [mods/README.md](mods/README.md).
-- **Motion** — poses −1..1 mapped to saved min/max; see [docs/hardware/servos.md → Robot layout and movement](docs/hardware/servos.md#robot-layout-and-movement). Do not widen NVS servo clamps without testing on a real robot.
+- **Motion** — poses −1..1 mapped to saved min/max; see [docs/hardware/servos.md → Robot layout and movement](docs/hardware/servos.md#robot-layout-and-movement). Do not widen NVS servo clamps without testing on a real robot. Setup AP `POST /setup/servo` may use 0–180° to find limits; assembled motion must not.
 - **OLED eye styles** — add/register under `src/display/eyes/styles/` ([docs/firmware.md](docs/firmware.md#oled-eye-styles)). Keep `draw` cheap so I2S audio does not underrun (slow/gappy speech, clipped welcome); see **Keep audio fed** in that README.
 - **Secrets** — no `.env`, tokens, or Wi-Fi passwords in logs or screenshots.
 
@@ -96,5 +112,5 @@ Breaking rules, SemVer mapping, and examples: [CONTRIBUTING.md](CONTRIBUTING.md)
 | Servo axes / ranges | [docs/hardware/servos.md → Robot layout and movement](docs/hardware/servos.md#robot-layout-and-movement) |
 | Firmware internals: extensions, eye styles, audio underrun | [docs/firmware.md](docs/firmware.md#keep-audio-fed-i2s-underrun) |
 | Tests | [docs/testing.md](docs/testing.md) |
-| Humans contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Licences and trademark | [LICENSES/README.md](LICENSES/README.md) |
 | Docs index | [README.md → Documentation](README.md#documentation) |

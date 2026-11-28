@@ -39,7 +39,7 @@ Canonical mechanical design source:
 
 Optional mod CAD and exports use that mod’s `3d_models` tree (for example `https://github.com/jamro/tiny-engineer/tree/main/mods/lcd_cabinet/3d_models`).
 
-When distributing a specific revision, link to the corresponding tagged release or commit (for example, `https://github.com/jamro/tiny-engineer/tree/v0.1.0/3d_models`).
+When distributing a specific revision, link to the corresponding tagged release or commit (for example, `https://github.com/jamro/tiny-engineer/tree/v0.1.0/3d_models`). Keep [3d_models/NOTICE](../3d_models/NOTICE) Source Location accurate for the revision you ship.
 
 ## Trademarks
 
@@ -82,4 +82,4 @@ Without prior written permission, do not:
 
 ## Machine-readable license mapping
 
-Per-path SPDX annotations are in [REUSE.toml](../REUSE.toml).
+Per-path SPDX annotations are in [REUSE.toml](../REUSE.toml). New hardware paths need a matching `[[annotations]]` block there.

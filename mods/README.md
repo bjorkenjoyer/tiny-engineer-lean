@@ -40,7 +40,7 @@ Design, timeline, `PRINT_LAYOUT`, export, and checklist: [docs/3d/cad.md → Add
 
 ## Commits
 
-`type(mods): summary`. Name the mod in the summary (`feat(mods): add desk clamp`). One scope for every mod. `feat(mods)` / `fix(mods)` do not version the stock CAD revision. Moving a mod into stock [`3d_models/cad/`](../3d_models/cad/) and [`3d_models/parts/`](../3d_models/parts/) is `feat(cad)`. Full rules: [CONTRIBUTING.md](../CONTRIBUTING.md).
+`type(mods): summary`. Name the mod in the summary (`feat(mods): add desk clamp`). One scope for every mod. `feat(mods)` / `fix(mods)` do not version the stock CAD revision. Moving a mod into stock [`3d_models/cad/`](../3d_models/cad/) and [`3d_models/parts/`](../3d_models/parts/) is `feat(cad)`. Full rules: [CLAUDE.md → Commits](../CLAUDE.md#commits).
 
 ## Bell button
 

@@ -68,6 +68,14 @@ Details: [testing.md — boot-failure blink codes](testing.md#boot-failure-blink
 
 **Stop here.** Do not complete the setup wizard (home Wi-Fi, ranges, OLED, LED, speaker) until the robot is assembled — [assembly.md §20](3d/assembly.md#20-setup-wizard-and-first-boot-on-wi-fi). Then return to [getting-started](getting-started.md) and assemble.
 
+### Firmware version
+
+Robot builds bake `git describe --tags --always --dirty` into `FW_VERSION` via [`scripts/firmware_version.py`](../scripts/firmware_version.py) (env `esp32-c3-devkitm-1` only). The string appears on the serial banner (when `serial_log` is on), in `GET /health` as `version`, and in the web UI.
+
+- Tagged release, clean tree: exact tag (`v0.1.0`)
+- Dev build: `v0.1.0-<n>-g<sha>` (optional `-dirty`)
+- No git metadata: `unknown`
+
 ### Audio mods
 
 Leave `custom_audio_mod` empty in [`platformio.ini`](../platformio.ini) for the stock clips in [`assets/`](firmware.md#audio-clips-and-logo). Set it to a mod folder name to overlay that mod's WAVs, then flash firmware and the filesystem together:
