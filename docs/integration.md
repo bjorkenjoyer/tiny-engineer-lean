@@ -101,27 +101,9 @@ tiny-engineer uninstall claude-code --yes --global
 
 `setup` merges hook commands into the project (`.claude/settings.json`) using `tiny-engineer hook <ide>`, and writes connection prefs into **user config** (labeled as global vs project in the wizard). It does not delete foreign hooks and does not edit project `.env`. Uninstall removes hooks only (no `--purge-env`).
 
-Interactive `setup` (no `--yes`) asks which IDE, then hook scope: `global` or `project`, default `global`. `--global` skips the scope question. `--global`, or answering `global`, writes hooks to `~/.claude/settings.json` instead of the project file, so they run in every local project. `uninstall --global` removes Tiny Engineer entries from that user file only. Without `--global`, hooks stay project-local. Claude Code runs user and project hooks together, so Tiny Engineer entries in both files (or `setup --global` plus the plugin) fire each event twice. `TINY_ENGINEER_AI_USAGE_LCD=1` posts remaining plan budget to an enabled LCD1602 after a finished Claude Code turn. `setup` asks for that flag and prints the sign-in steps: Claude Code needs `/login` (not an API key).
+Interactive `setup` (no `--yes`) asks which IDE, then hook scope: `global` or `project`, default `global`. `--global` skips the scope question. `--global`, or answering `global`, writes hooks to `~/.claude/settings.json` instead of the project file, so they run in every local project. `uninstall --global` removes Tiny Engineer entries from that user file only. Without `--global`, hooks stay project-local. Claude Code runs user and project hooks together, so Tiny Engineer entries in both files fire each event twice. `TINY_ENGINEER_AI_USAGE_LCD=1` posts remaining plan budget to an enabled LCD1602 after a finished Claude Code turn. `setup` asks for that flag and prints the sign-in steps: Claude Code needs `/login` (not an API key).
 
 This repo ships no project hooks, so `setup --global` does not fire twice here.
-
-### Claude Code plugin (all projects)
-
-Instead of `setup` per project, Claude Code can install the hooks once for every project as a plugin. This repo is a Claude Code plugin marketplace ([`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)). The `tiny-engineer` plugin brings the same 13 hook events as `setup claude-code` plus the [`tiny-engineer-play`](#speaking-through-the-robot-skill) skill. Add it from your local checkout, so nothing is downloaded. Run in a terminal, from the repo root:
-
-```bash
-# first: npm ci && npm link in packages/tiny-engineer-cli (see Install / run)
-claude plugin marketplace add "$PWD"
-claude plugin install tiny-engineer@tiny-engineer
-```
-
-On Windows (PowerShell) use `claude plugin marketplace add "$PWD"` too, or the full path of the checkout. Restart Claude Code afterwards. Turn the plugin off or on with `/plugin`. After you pull changes to `.claude-plugin/` or `skills/`, run `claude plugin marketplace update tiny-engineer` and restart Claude Code.
-
-- Pick one: the plugin **or** `setup --global`. Both together fire each event twice. To switch to the plugin, first run `tiny-engineer uninstall claude-code --yes --global`.
-
-- The hooks run `tiny-engineer hook claude-code`, so the CLI must be on `PATH` (the `npm link` from [Install / run](#install--run)). Without it the hooks exit quietly and the robot stays still. They never fall back to `npx`. Connection prefs (URL, token, transport) come from the user config file described above, or from process env.
-- A project whose `.claude/settings.json` or `.claude/settings.local.json` already has Tiny Engineer hooks (from `setup`) keeps those, and the plugin stays quiet there, so events never fire twice.
-- The skill is `/tiny-engineer:tiny-engineer-play` (plugin skills are namespaced). Claude also uses it when you ask the robot to say something.
 
 ### Hook smoke test
 
@@ -151,9 +133,7 @@ export TINY_ENGINEER_TOKEN=your-access-token
 claude
 ```
 
-**Claude Code:** the [Claude Code plugin](#claude-code-plugin-all-projects) includes this skill.
-
-**From a checkout.** A symlink follows whatever branch the checkout is on; copy the folder instead for a fixed version:
+Install it from the checkout. A symlink follows whatever branch the checkout is on; copy the folder instead for a fixed version:
 
 ```bash
 mkdir -p ~/.claude/skills && ln -s "$PWD/skills/tiny-engineer-play" ~/.claude/skills/
@@ -232,7 +212,7 @@ Full route list (tests, servo, web UI, `/play`): [`api.md`](api.md).
 
 ## Which to choose?
 
-- **Claude Code** → CLI (`tiny-engineer setup`) or the plugin.
+- **Claude Code** → CLI (`tiny-engineer setup`).
 - **Other agents (Codex, Mistral Vibe, …), CI, or no Node** → REST (`POST /anim`) until the CLI gets an integration for them.
 - Both paths hit the same firmware API; the CLI is a thin client.
 
