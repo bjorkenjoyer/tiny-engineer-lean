@@ -41,14 +41,13 @@ Connection prefs (transport, URL, port, token) live in **user config** (`~/.conf
 
 Load order: flag → process env → project `.env` → user `env` → defaults. Host transport: `--transport http|serial` or `TINY_ENGINEER_TRANSPORT` (default `http`).
 
-A user/process `TINY_ENGINEER_TOKEN` is **not** sent as `Authorization: Bearer` when the URL came only from project `.env` (request continues without Bearer; stderr warns). Serial skips Bearer. Details: [integration guide](https://github.com/jamro/tiny-engineer/blob/main/docs/integration.md).
+A user/process `TINY_ENGINEER_TOKEN` is **not** sent as `Authorization: Bearer` when the URL came only from project `.env` (request continues without Bearer; stderr warns). Serial skips Bearer. Details: [integration guide](../../docs/integration.md).
 
 ## Docs
 
-- [Integration guide](https://github.com/jamro/tiny-engineer/blob/main/docs/integration.md) (`setup` / hooks / daemon / rules)
-- [USB serial](https://github.com/jamro/tiny-engineer/blob/main/docs/serial.md) (daemon, monitor, flash yield)
-- [HTTP API](https://github.com/jamro/tiny-engineer/blob/main/docs/api.md) (custom agents / advanced)
-- [CLI release process](https://github.com/jamro/tiny-engineer/blob/main/docs/cli-release.md) (maintainers: npm publish, separate from firmware `v*` tags)
+- [Integration guide](../../docs/integration.md) (`setup` / hooks / daemon / rules)
+- [USB serial](../../docs/serial.md) (daemon, monitor, flash yield)
+- [HTTP API](../../docs/api.md) (custom agents / advanced)
 
 ## License
 

@@ -1,8 +1,8 @@
 {
   "name": "tiny-engineer",
   "owner": {
-    "name": "Krzysztof Jamroz",
-    "url": "https://github.com/jamro/tiny-engineer"
+    "name": "bjorkenjoyer",
+    "url": "https://github.com/bjorkenjoyer/tiny-engineer-lean"
   },
   "description": "Claude Code plugins for the Tiny Engineer desk robot",
   "plugins": [
@@ -17,7 +17,7 @@
         "hooks",
         "tts"
       ],
-      "homepage": "https://github.com/jamro/tiny-engineer/blob/main/docs/integration.md",
+      "homepage": "https://github.com/bjorkenjoyer/tiny-engineer-lean/blob/main/docs/integration.md",
       "license": "MIT",
       "skills": [
         "./"
